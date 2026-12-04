@@ -1,8 +1,8 @@
-const CACHE_NAME = 'gymlog-cache-v5';
+const CACHE_NAME = 'gymlog-cache-v5b';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json?v=5',
+  './manifest.json',
   './apple-touch-icon-v5.png',
   './icon-192-v5.png',
   './icon-512-v5.png',
@@ -52,7 +52,7 @@ self.addEventListener('fetch', (event) => {
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('./manifest.json?v=5', copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put('./manifest.json', copy));
           }
           return res;
         })

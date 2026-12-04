@@ -1,10 +1,10 @@
 {
-  "id": "./index.html",
+  "id": "./",
   "version": 5,
   "name": "GymLog",
   "short_name": "GymLog",
   "description": "Diario di allenamento offline con confronti settimanali, esercizi unilaterali, area addominali e statistiche.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",

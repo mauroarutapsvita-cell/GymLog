@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <title>GymLog</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#121212">
+<meta name="theme-color" content="#111214">
 <meta name="color-scheme" content="dark">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4">
+<link rel="manifest" href="manifest.json?v=5">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-v5.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192-v5.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -46,7 +46,7 @@ h1,h2,h3,p{margin:0}
 /* Layout */
 main{padding:14px 14px calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px);max-width:640px;margin:0 auto}
 .h2{font-size:21px;font-weight:800;letter-spacing:-.2px;margin-bottom:2px}
-.sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:22px 0 8px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:20px 0 8px}
 .sec-head .h2{font-size:17px;margin:0}
 .card{background:var(--card);border-radius:16px;padding:14px;margin:10px 0;border:1px solid var(--line)}
 .card.compact{padding:12px 14px}
@@ -54,16 +54,17 @@ main{padding:14px 14px calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px);m
 .lbl-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .lbl-row .lbl{margin:0}
 
-/* Bottom nav */
-.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);
+/* Bottom nav (4 tab: Allenati, Addominali, Scheda, Statistiche) */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);
   background:rgba(20,22,26,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom);height:calc(var(--nav-h) + env(safe-area-inset-bottom))}
 .bottomnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   color:var(--mut);font-size:11px;font-weight:700;letter-spacing:.1px}
 .bottomnav button.active{color:var(--acc)}
-.nav-dot{position:absolute;top:9px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;
+.nav-dot{position:absolute;top:9px;right:calc(50% - 17px);width:8px;height:8px;border-radius:50%;
   background:var(--acc);box-shadow:0 0 0 3px #14161a;display:none}
-.has-draft .nav-dot{display:block}
+.has-draft .nav-dot-train{display:block}
+.has-abs-draft .nav-dot-abs{display:block}
 
 /* Buttons */
 .btn{min-height:48px;padding:0 16px;border-radius:13px;font-weight:700;font-size:15px;background:var(--card2);
@@ -85,20 +86,31 @@ main{padding:14px 14px calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px);m
 .iconbtn.danger{color:#ff8a8e}
 .ibtns{display:flex;gap:5px;align-items:center}
 
-/* Banners */
+/* Banners (Install & Update prompt) */
 .banner{background:#212910;border:1px solid #41521a;border-radius:14px;padding:11px 12px;margin-bottom:12px;
   font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .banner.info{background:#162232;border-color:#2a486d}
+.banner.upd{background:#242d10;border-color:var(--acc)}
 .banner .btn{min-height:36px;font-size:13px;padding:0 12px;flex-shrink:0}
 .banner-x{width:30px;height:30px;border-radius:8px;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
 
-/* Day list (Allenati) */
+/* Day list */
 .daybtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;
   background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 15px;margin:8px 0}
 .daybtn:active{background:var(--card2)}
 .daybtn .dn{font-size:18px;font-weight:800}
 .daybtn .go{color:var(--acc);display:flex;align-items:center}
 .ex-list{margin-top:3px;line-height:1.35}
+
+/* Weekly Frequency Strip (Addominali) */
+.wk-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px}
+.wk-day{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;
+  border-radius:11px;background:var(--card2);border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--mut)}
+.wk-day.today{border-color:#535a68;color:var(--txt)}
+.wk-day.hit{background:#242e11;border-color:var(--acc);color:var(--acc)}
+.wk-dot{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.05);font-size:11px}
+.wk-day.hit .wk-dot{background:var(--acc);color:var(--acc-ink)}
 
 /* Weekly History Accordion */
 .week-acc{background:var(--card);border:1px solid var(--line);border-radius:15px;margin:8px 0;overflow:hidden}
@@ -118,50 +130,56 @@ main{padding:14px 14px calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px);m
 .filter-chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
 .fchip{padding:5px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--mut)}
 .fchip.on{border-color:var(--acc);color:var(--acc);background:#232c10}
-.empty{text-align:center;color:var(--mut);padding:24px 12px}
+.empty{text-align:center;color:var(--mut);padding:22px 12px}
 
-/* Plan (Compatto + Espandi giorno + Modifica dedicata) */
+/* Accordion Cards (Scheda + Impostazioni + Addominali) */
 .plan-card{background:var(--card);border:1px solid var(--line);border-radius:15px;margin:8px 0;overflow:hidden;transition:border-color .15s}
 .plan-card.editing{border-color:rgba(198,255,61,.55)}
+.plan-card.danger-acc{border-color:#4b2327}
 .plan-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:13px 14px;text-align:left}
 .plan-head:active{background:rgba(255,255,255,.02)}
+.plan-head-l{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.acc-ic{width:34px;height:34px;border-radius:10px;background:var(--card2);border:1px solid var(--line);
+  color:var(--txt);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.acc-ic.danger{background:#2d1619;border-color:#5b262c;color:#ff8a8e}
 .plan-head-info{min-width:0;flex:1}
-.plan-head h3{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plan-head h3{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .plan-preview{font-size:12px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.plan-body{border-top:1px solid var(--line);padding:8px 14px 12px}
-.plan-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 8px}
+.plan-body{border-top:1px solid var(--line);padding:10px 14px 12px}
+.plan-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 8px}
 .plan-toolbar-left{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ex-compact{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.05)}
 .ex-compact:first-of-type{border-top:0}
 .ex-c-name{font-size:15px;font-weight:600;min-width:0;flex:1;word-break:break-word}
-.ex-c-meta{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.ex-c-meta{display:flex;align-items:center;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
 .ex-target{font-size:13px;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
 .exrow-edit{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)}
 .exrow-edit .exinfo{min-width:0;flex:1}
 .exrow-edit .exn{font-weight:700;font-size:15px;word-break:break-word}
 .exrow-edit .iconbtn{width:34px;height:34px}
 
-/* Session (Visualizzazione allenamento compatta + modifica dedicata) */
+/* Session */
 .sesshead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .sh-title{font-size:19px;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .in{width:100%;min-height:46px;background:#111214;border:1.5px solid var(--line);border-radius:11px;
-  padding:0 10px;font-size:18px;font-weight:700;text-align:center;outline:none;transition:border-color .15s}
+  padding:0 8px;font-size:18px;font-weight:700;text-align:center;outline:none;transition:border-color .15s}
 .in:focus{border-color:var(--acc)}
 .in.err{border-color:var(--down)!important;background:#261416}
 .in.date,.in.txt{text-align:left;font-size:16px;font-weight:600;padding:0 12px}
 .in.note-in{text-align:left;font-size:15px;font-weight:500;min-height:40px;padding:6px 12px;margin-top:8px}
-.sess-meta-row{display:flex;gap:8px;align-items:center}
-.sess-meta-row .in.date{flex:1}
+.in.uni-in{font-size:16px;padding:0 4px;min-height:44px}
 .ex-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .ex-head-l{min-width:0;flex:1}
 .ex-head h3{font-size:17px;font-weight:800}
-.ex-subline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
-.pill{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.ex-subline{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:3px}
+.pill{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap}
 .pill.weekly{background:#1a2838;color:#8cc4ff}
 .pill.peak{background:#2a2a12;color:var(--acc)}
 .pill.type{background:#272034;color:#cfa9ff}
+.pill.uni{background:#192e2b;color:#62e6cf}
 .pill.oneoff{background:#2c2417;color:var(--warn)}
+.pill.abs-tag{background:#2a2414;color:#ffd066}
 .peak-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 11px;border-radius:9px;
   background:var(--card2);border:1.5px solid var(--line);font-size:12px;font-weight:700;color:var(--mut)}
 .peak-toggle.on{border-color:var(--acc);background:#262c12;color:var(--acc)}
@@ -180,19 +198,22 @@ main{padding:14px 14px calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px);m
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .chip{background:#16181c;border:1px solid var(--line);border-radius:7px;padding:3px 7px;font-size:13px;font-weight:600}
 
-/* Set grid (compatta di default, colonna elimina visibile solo in modalità modifica) */
+/* Set grid (standard & unilaterale SX/DX) */
 .setgrid-h,.setrow{display:grid;grid-template-columns:32px 1fr 1fr 1.1fr;gap:6px;align-items:center}
-.ex-editing .setgrid-h,.ex-editing .setrow{grid-template-columns:32px 1fr 1fr 1.05fr 30px}
-.setgrid-h{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;text-align:center;margin-top:6px}
+.ex-editing .setgrid-h,.ex-editing .setrow{grid-template-columns:32px 1fr 1fr 1.05fr 28px}
+.setgrid-h.uni,.setrow.uni{grid-template-columns:28px 1fr .82fr .82fr 1fr;gap:5px}
+.ex-editing .setgrid-h.uni,.ex-editing .setrow.uni{grid-template-columns:28px .95fr .78fr .78fr .95fr 26px;gap:4px}
+.setgrid-h{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;text-align:center;margin-top:6px}
 .setrow{margin:6px 0;padding:2px 0;border-radius:9px;transition:background .15s}
 .setrow.done{background:rgba(61,220,132,.07)}
-.sn{width:32px;height:32px;border-radius:50%;background:var(--card2);border:1.5px solid var(--line);
-  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--mut)}
+.sn{width:30px;height:30px;border-radius:50%;background:var(--card2);border:1.5px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--mut)}
+.setrow.uni .sn{width:28px;height:28px}
 .setrow.done .sn{background:var(--up);border-color:var(--up);color:#041f10}
-.rmrow{width:30px;height:32px;border-radius:8px;color:var(--down);display:flex;align-items:center;justify-content:center}
+.rmrow{width:28px;height:30px;border-radius:8px;color:var(--down);display:flex;align-items:center;justify-content:center}
 .rmrow:active{background:rgba(255,90,95,.14)}
 .rmrow:disabled{opacity:.22;pointer-events:none}
-.delta{display:inline-block;font-size:12px;font-weight:800;padding:3px 6px;border-radius:7px;text-align:center;line-height:1.2}
+.delta{display:inline-block;font-size:11px;font-weight:800;padding:3px 6px;border-radius:7px;text-align:center;line-height:1.2}
 .delta.up{background:rgba(61,220,132,.16);color:var(--up)}
 .delta.down{background:rgba(255,90,95,.16);color:var(--down)}
 .delta.eq{background:rgba(138,144,155,.18);color:var(--eq)}
@@ -225,17 +246,17 @@ main{padding:14px 14px calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px);m
 .sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.68);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
   display:flex;align-items:flex-end;justify-content:center}
 .sheet.hidden{display:none}
-.sheet-body{width:100%;max-width:640px;max-height:90vh;overflow:auto;background:#191b1f;border-radius:22px 22px 0 0;
+.sheet-body{width:100%;max-width:640px;max-height:88vh;overflow:auto;background:#191b1f;border-radius:22px 22px 0 0;
   padding:18px 16px calc(env(safe-area-inset-bottom) + 18px);border:1px solid var(--line)}
 .sheet-body h3{font-size:19px;font-weight:800;margin-bottom:12px}
-.field{margin-bottom:14px}
+.field{margin-bottom:13px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg label{position:relative}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg span{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:60px;padding:8px;
+.seg span{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:58px;padding:8px;
   border-radius:12px;background:var(--card2);border:1.5px solid var(--line);font-weight:700;font-size:14px}
 .seg3{grid-template-columns:repeat(3,1fr)}
-.seg3 span{font-size:13px;padding:6px 4px;min-height:74px}
+.seg3 span{font-size:13px;padding:6px 4px;min-height:70px}
 .seg span small{font-weight:500;color:var(--mut);font-size:11px;margin-top:2px}
 .seg input:checked + span{border-color:var(--acc);background:#262c12;color:var(--acc)}
 .seg input:checked + span small{color:#b6d86a}
@@ -257,8 +278,28 @@ main{padding:14px 14px calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px);m
   font-size:14px;font-weight:600;color:var(--txt);text-align:left}
 .confirm-msg{font-size:14px;color:var(--mut);line-height:1.45;margin-bottom:14px}
 
+/* Custom Exercise Picker (Statistiche) */
+.picker-btn{width:100%;min-height:50px;background:#111214;border:1.5px solid var(--line);border-radius:12px;
+  padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
+.picker-btn:active{border-color:var(--acc)}
+.picker-main{min-width:0;flex:1}
+.picker-name{font-size:16px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.picker-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}
+.search-box{position:relative;margin-bottom:12px}
+.search-box .svg-ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.search-box input{padding-left:38px!important;min-height:44px;font-size:15px}
+.pk-group{margin:10px 0 6px}
+.pk-group-h{font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.7px;padding:2px 4px 6px}
+.pk-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;
+  border-radius:12px;background:var(--card2);border:1.5px solid transparent;margin:5px 0;text-align:left}
+.pk-item.sel{border-color:var(--acc);background:#232b12}
+.pk-item-l{min-width:0;flex:1}
+.pk-item-n{font-size:15px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-item-r{display:flex;align-items:center;gap:6px;flex-shrink:0;color:var(--mut);font-size:12px;font-weight:600}
+.pk-item.sel .pk-item-r{color:var(--acc)}
+
 /* Stats Help Modal */
-.help-list{display:flex;flex-direction:column;gap:10px;margin:8px 0 14px}
+.help-list{display:flex;flex-direction:column;gap:9px;margin:8px 0 14px}
 .help-item{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
 .help-item b{display:block;font-size:14px;color:var(--txt);margin-bottom:3px}
 .help-item p{font-size:13px;color:var(--mut);line-height:1.4}
@@ -271,18 +312,15 @@ main{padding:14px 14px calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px);m
   display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px}
 
 /* Stats & Native SVG Chart */
-.select{width:100%;min-height:48px;background:#111214;border:1.5px solid var(--line);border-radius:12px;padding:0 36px 0 12px;
-  font-size:16px;font-weight:600;appearance:none;-webkit-appearance:none;
-  background-image:linear-gradient(45deg,transparent 50%,#949aa6 50%),linear-gradient(135deg,#949aa6 50%,transparent 50%);
-  background-position:calc(100% - 22px) 21px,calc(100% - 16px) 21px;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
 .metric{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
 .metric button{min-height:44px;border-radius:11px;background:var(--card2);border:1.5px solid var(--line);
   font-weight:700;font-size:13px;padding:6px 8px;line-height:1.2;text-align:center}
 .metric button.on{border-color:var(--acc);color:var(--acc);background:#262c12}
 .metric button.locked{opacity:.48;border-style:dashed}
-.switch{display:flex;align-items:center;gap:12px;margin-top:12px;padding:11px 12px;border-radius:11px;background:var(--card2);cursor:pointer}
+.switch{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px 12px;border-radius:11px;background:var(--card2);cursor:pointer}
 .switch input{width:22px;height:22px;accent-color:var(--acc);flex-shrink:0}
-.switch span{font-size:14px;font-weight:600}
+.switch span{font-size:14px;font-weight:600;line-height:1.3}
+.switch small{display:block;font-size:12px;font-weight:500;color:var(--mut)}
 .chartbox{position:relative;width:100%}
 .chart-svg{width:100%;height:auto;display:block;touch-action:pan-y;user-select:none}
 .chart-tip{min-height:36px;margin-bottom:6px;padding:6px 10px;border-radius:10px;background:var(--card2);
@@ -302,19 +340,13 @@ main{padding:14px 14px calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px);m
 .pk{color:var(--acc);display:inline-flex;vertical-align:middle;margin-right:4px}
 .tbl tr.gap td{background:rgba(255,90,95,.10);color:#ff9a9d;font-size:12px;font-weight:600;text-align:center;padding:7px 4px}
 
-/* Settings (Gerarchia a sezioni ordinate) */
-.set-group{margin:16px 0 8px}
-.set-group-h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--mut);
-  text-transform:uppercase;letter-spacing:.8px;padding:0 4px 6px}
-.set-card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden}
-.set-card.danger-zone{border-color:#4b2327}
-.set-row{padding:14px;border-top:1px solid var(--line)}
-.set-row:first-child{border-top:0}
-.set-row-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.set-row h3{font-size:16px;font-weight:700}
-.set-row p{margin-top:4px;font-size:13px;color:var(--mut);line-height:1.4}
-.set-actions{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
-.set-actions .btn{flex:1;min-width:120px}
+/* Settings inner rows */
+.set-sub{padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}
+.set-sub:first-child{border-top:0;padding-top:2px}
+.set-sub h4{font-size:14px;font-weight:700;margin:0 0 3px}
+.set-sub p{font-size:13px;color:var(--mut);line-height:1.4}
+.set-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.set-actions .btn{flex:1;min-width:110px}
 .stack .btn{width:100%;margin-top:10px}
 .note{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.4}
 
@@ -351,7 +383,8 @@ body.onboarding .bottomnav,body.onboarding #gear,body.onboarding #timerTop{displ
 </header>
 <main id="view"></main>
 <nav class="bottomnav" id="nav">
-  <button data-act="tab" data-tab="train"><span class="nav-dot" title="Allenamento in corso"></span><span class="nav-ic" data-ic="dumbbell"></span>Allenati</button>
+  <button data-act="tab" data-tab="train"><span class="nav-dot nav-dot-train" title="Allenamento in corso"></span><span class="nav-ic" data-ic="dumbbell"></span>Allenati</button>
+  <button data-act="tab" data-tab="abs"><span class="nav-dot nav-dot-abs" title="Seduta addominali in corso"></span><span class="nav-ic" data-ic="core"></span>Addominali</button>
   <button data-act="tab" data-tab="plan"><span class="nav-ic" data-ic="clipboard"></span>Scheda</button>
   <button data-act="tab" data-tab="stats"><span class="nav-ic" data-ic="trendingUp"></span>Statistiche</button>
 </nav>
@@ -364,9 +397,12 @@ body.onboarding .bottomnav,body.onboarding #gear,body.onboarding #timerTop{displ
 (function(){
 'use strict';
 
+var APP_VER=5;
+
 /* ============ Icone SVG vettoriali minimal (stile Lucide) ============ */
 var ICONS={
   dumbbell:'<path d="M14.4 14.4 9.6 9.6"/><path d="M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z"/><path d="m21.5 21.5-1.4-1.4"/><path d="M3.9 3.9 2.5 2.5"/><path d="M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z"/>',
+  core:'<rect x="4" y="3" width="16" height="18" rx="4"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/>',
   clipboard:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h4"/>',
   trendingUp:'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
   settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
@@ -396,7 +432,7 @@ var ICONS={
   upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
   refresh:'<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
   share:'<path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/>',
-  play:'<polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/>'
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'
 };
 function ic(name,size){
   var s=size||18;
@@ -404,7 +440,7 @@ function ic(name,size){
 }
 
 /* ============ Utilità ============ */
-var KEY='gymlog_v1', DKEY='gymlog_draft_v1', INST_DISMISS='gymlog_inst_hide_v1';
+var KEY='gymlog_v1', DKEY='gymlog_draft_v1', ADKEY='gymlog_abs_draft_v1', INST_DISMISS='gymlog_inst_hide_v1';
 function $(s,r){return (r||document).querySelector(s);}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -425,6 +461,7 @@ function toUTC(s){var p=s.split('-').map(Number);return Date.UTC(p[0],p[1]-1,p[2
 function wIdx(s){return Math.floor((toUTC(s)/86400000-4)/7);}
 function wStart(i){return addDays('1970-01-05',i*7);}
 function dow(s){return ['dom','lun','mar','mer','gio','ven','sab'][new Date(toUTC(s)).getUTCDay()];}
+function diffDays(a,b){return Math.round((toUTC(b)-toUTC(a))/86400000);}
 function addDays(s,n){var d=new Date(toUTC(s)+n*86400000);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}
 function fmtDate(s){var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0].slice(2);}
 function fmtShort(s){var p=s.split('-');return p[2]+'/'+p[1];}
@@ -438,7 +475,70 @@ function weekLabel(w){
 }
 function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show');},2800);}
 
-/* ============ Modali personalizzati (Conferma & Menu contestuale) ============ */
+/* ============ Aggiornamento App (SW + Controllo versione manifest) ============ */
+var swReg=null, updateReady={avail:false,ver:null,dismissed:false};
+function markUpdateAvailable(ver){
+  updateReady.avail=true;
+  if(ver) updateReady.ver=ver;
+  updateReady.dismissed=false;
+  if(db&&db.onboarded&&!ui.draft&&!ui.absDraft) render(true);
+}
+async function checkForUpdate(manual){
+  if(location.protocol.indexOf('http')!==0){
+    if(manual) toast('Controllo aggiornamenti attivo solo su link HTTPS');
+    return;
+  }
+  if(!navigator.onLine){
+    if(manual) toast('Sei offline: impossibile controllare aggiornamenti');
+    return;
+  }
+  try{
+    if(swReg){
+      await swReg.update();
+      if(swReg.waiting){
+        markUpdateAvailable(APP_VER+1);
+        if(manual) toast('Nuova versione pronta per l\'aggiornamento');
+        return;
+      }
+    }
+    var res=await fetch('./manifest.json?t='+Date.now(),{cache:'no-store'});
+    if(res&&res.ok){
+      var mf=await res.json();
+      if(mf&&Number(mf.version)>APP_VER){
+        markUpdateAvailable(Number(mf.version));
+        if(manual) toast('Trovata versione v'+mf.version);
+        return;
+      }
+    }
+    if(manual) toast('Stai già usando l\'ultima versione (v'+APP_VER+')');
+  }catch(e){
+    if(manual) toast('Impossibile verificare aggiornamenti');
+  }
+}
+async function applyAppUpdate(){
+  toast('Aggiornamento in corso…');
+  try{
+    if(swReg&&swReg.waiting){
+      swReg.waiting.postMessage({type:'SKIP_WAITING'});
+      setTimeout(function(){location.reload();},900);
+      return;
+    }
+    if(window.caches){
+      var keys=await caches.keys();
+      await Promise.all(keys.map(function(k){return caches.delete(k);}));
+    }
+    if(swReg) await swReg.update();
+  }catch(e){}
+  location.reload();
+}
+function updateBannerHTML(){
+  if(!updateReady.avail||updateReady.dismissed) return '';
+  return '<div class="banner upd"><span><b>Nuova versione disponibile'+(updateReady.ver?' (v'+updateReady.ver+')':'')+'</b> · Vuoi aggiornare l\'app?</span>'+
+    '<button class="btn primary" data-act="apply-update">Aggiorna ora</button>'+
+    '<button class="banner-x" data-act="dismiss-update" aria-label="Più tardi">'+ic('x',15)+'</button></div>';
+}
+
+/* ============ Modali personalizzati ============ */
 var pendingConfirm=null;
 function openSheet(html){
   $('#sheetBody').innerHTML=html;
@@ -470,7 +570,7 @@ var deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){
   e.preventDefault();
   deferredPrompt=e;
-  if(ui&&!ui.draft&&ui.tab==='train'&&db&&db.onboarded) render(true);
+  if(ui&&!ui.draft&&!ui.absDraft&&ui.tab==='train'&&db&&db.onboarded) render(true);
 });
 window.addEventListener('appinstalled',function(){
   deferredPrompt=null;
@@ -500,16 +600,16 @@ function openInstallGuide(){
   }
   var h='<h3>Installa GymLog su '+(env.isIOS?'iPhone / iPad':'questo dispositivo')+'</h3>';
   if(!env.isHTTP){
-    h+='<div class="warnbox"><b>Attenzione:</b> stai aprendo il file in locale (<code>'+esc(location.protocol)+'</code>). Su iOS l\'installazione come app offline richiede un link <b>HTTPS</b> (es. GitHub Pages).</div>';
+    h+='<div class="warnbox"><b>Attenzione:</b> stai aprendo il file in locale (<code>'+esc(location.protocol)+'</code>). Su iOS/Android l\'installazione offline richiede un link <b>HTTPS</b> (es. GitHub Pages).</div>';
   }
   if(env.isIOS){
     if(!env.isIOSSafari){
-      h+='<div class="warnbox">Su iPhone/iPad l\'installazione completa funziona al meglio da <b>Safari</b>. Copia questo indirizzo e aprilo in Safari.</div>';
+      h+='<div class="warnbox">Su iPhone/iPad l\'installazione completa funziona al meglio da <b>Safari</b>.</div>';
     }
     h+='<ol class="steps">'+
       '<li><span class="step-n">1</span><div>Tocca il pulsante <b>Condividi</b> <span style="color:var(--blue)">'+ic('share',16)+'</span> nella barra di Safari.</div></li>'+
       '<li><span class="step-n">2</span><div>Scorri il menu e tocca <b>"Aggiungi alla schermata Home"</b>.</div></li>'+
-      '<li><span class="step-n">3</span><div>Tocca <b>"Aggiungi"</b> in alto a destra: l\'app apparirà sulla Home e funzionerà anche offline.</div></li>'+
+      '<li><span class="step-n">3</span><div>Tocca <b>"Aggiungi"</b> in alto a destra: l\'app funzionerà a schermo intero anche offline.</div></li>'+
       '</ol>';
   }else{
     h+='<ol class="steps">'+
@@ -543,9 +643,12 @@ function fmtClock(ms){
   var s=Math.max(0,Math.ceil(ms/1000));
   return Math.floor(s/60)+':'+pad(s%60);
 }
+function isInActiveWorkout(){
+  return db&&db.onboarded&&((ui.tab==='train'&&!!ui.draft)||(ui.tab==='abs'&&!!ui.absDraft));
+}
 function updateTimerUI(){
   var top=$('#timerTop'), bar=$('#timerBar'), disp=$('#timerDisp');
-  var showTop=db&&db.onboarded&&ui.tab==='train'&&!!ui.draft;
+  var showTop=isInActiveWorkout();
   if(top){
     top.style.display=showTop?'inline-flex':'none';
     top.classList.toggle('running',timer.running);
@@ -601,12 +704,32 @@ function resetTimer(){
   clearInterval(timer.iv); timer.iv=null;
   updateTimerUI();
 }
+function timerBarHTML(){
+  return '<div id="timerBar" class="timerbar" style="display:'+(timer.open?'flex':'none')+'">'+
+    '<div class="t-disp" id="timerDisp">'+fmtClock(timer.remMs)+'</div>'+
+    '<div class="t-btns">'+
+      '<button class="t-chip" data-act="t-set" data-s="60">1:00</button>'+
+      '<button class="t-chip" data-act="t-set" data-s="90">1:30</button>'+
+      '<button class="t-chip" data-act="t-set" data-s="120">2:00</button>'+
+      '<button class="t-chip" data-act="t-set" data-s="180">3:00</button>'+
+      '<button class="t-chip" data-act="t-adj" data-s="-15">−15s</button>'+
+      '<button class="t-chip" data-act="t-adj" data-s="15">+15s</button>'+
+      '<button class="t-chip primary" id="timerPlay" data-act="t-play">'+(timer.running?'Pausa':'Avvia')+'</button>'+
+      '<button class="t-chip" data-act="t-reset" aria-label="Reset">'+ic('refresh',14)+'</button>'+
+    '</div></div>';
+}
 
-/* ============ Dati + Doppio Backup Automatico (IndexedDB + Cloud GitHub Gist) ============ */
+/* ============ Dati + IndexedDB + Cloud GitHub Gist ============ */
 var db;
 var syncState={status:'idle',timer:null,busy:false};
+function ensureAbs(obj){
+  if(!obj.abs||typeof obj.abs!=='object') obj.abs={exercises:[],logs:[]};
+  if(!Array.isArray(obj.abs.exercises)) obj.abs.exercises=[];
+  if(!Array.isArray(obj.abs.logs)) obj.abs.logs=[];
+  return obj;
+}
 function makeEmpty(){
-  return {version:4,demo:false,onboarded:false,updatedAt:new Date().toISOString(),settings:{},plan:[],sessions:[]};
+  return ensureAbs({version:APP_VER,demo:false,onboarded:false,updatedAt:new Date().toISOString(),settings:{},plan:[],sessions:[]});
 }
 function openIDB(){
   return new Promise(function(res,rej){
@@ -643,8 +766,9 @@ function reqPersistStorage(){
 function cleanPayloadForBackup(src){
   var sets=Object.assign({},src.settings||{});
   delete sets.sync;
-  return {app:'gymlog',version:4,updatedAt:src.updatedAt||new Date().toISOString(),onboarded:!!src.onboarded,
-    plan:src.plan,sessions:src.sessions,settings:sets};
+  ensureAbs(src);
+  return {app:'gymlog',version:APP_VER,updatedAt:src.updatedAt||new Date().toISOString(),onboarded:!!src.onboarded,
+    plan:src.plan,sessions:src.sessions,abs:src.abs,settings:sets};
 }
 function getSyncCfg(){return (db&&db.settings&&db.settings.sync&&db.settings.sync.token)?db.settings.sync:null;}
 function updateSyncUI(){
@@ -729,7 +853,7 @@ async function cloudFetchGist(token,gistId){
 }
 async function cloudPull(silent){
   var cfg=getSyncCfg(); if(!cfg||!cfg.gistId||!navigator.onLine||syncState.busy) return false;
-  if(silent&&ui&&ui.draft&&draftHasData()) return false;
+  if(silent&&ui&&((ui.draft&&draftHasData(ui.draft))||(ui.absDraft&&draftHasData(ui.absDraft)))) return false;
   syncState.busy=true; updateSyncUI();
   try{
     var remote=await cloudFetchGist(cfg.token,cfg.gistId);
@@ -738,8 +862,8 @@ async function cloudPull(silent){
     if(!silent||(rTime>lTime&&!cfg.dirty)){
       var keepSync=db.settings.sync;
       var newSets=Object.assign({},remote.settings||{},{sync:keepSync});
-      db={version:4,demo:false,onboarded:true,updatedAt:rTime||new Date().toISOString(),
-        settings:newSets,plan:remote.plan,sessions:remote.sessions};
+      db=ensureAbs({version:APP_VER,demo:false,onboarded:true,updatedAt:rTime||new Date().toISOString(),
+        settings:newSets,plan:remote.plan,sessions:remote.sessions,abs:remote.abs});
       keepSync.lastSync=new Date().toISOString();
       keepSync.dirty=false;
       sortSessions();
@@ -770,12 +894,12 @@ async function cloudConnect(token){
     if(!db.settings) db.settings={};
     if(gistId){
       var remote=await cloudFetchGist(token,gistId);
-      var hasLocal=db.plan.length>0||db.sessions.length>0;
+      var hasLocal=db.plan.length>0||db.sessions.length>0||db.abs.exercises.length>0||db.abs.logs.length>0;
       var applyRemote=function(){
         db.settings.sync={token:token,gistId:gistId,lastSync:new Date().toISOString(),dirty:false};
         var keepSync=db.settings.sync;
-        db={version:4,demo:false,onboarded:true,updatedAt:remote.updatedAt||new Date().toISOString(),
-          settings:Object.assign({},remote.settings||{},{sync:keepSync}),plan:remote.plan,sessions:remote.sessions};
+        db=ensureAbs({version:APP_VER,demo:false,onboarded:true,updatedAt:remote.updatedAt||new Date().toISOString(),
+          settings:Object.assign({},remote.settings||{},{sync:keepSync}),plan:remote.plan,sessions:remote.sessions,abs:remote.abs});
         sortSessions();
         try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}
         idbSave(db);
@@ -783,14 +907,11 @@ async function cloudConnect(token){
         toast('Cloud collegato e dati ripristinati');
         render(false);
       };
-      if(!hasLocal){
-        applyRemote();
-        return;
-      }
+      if(!hasLocal){applyRemote();return;}
       syncState.busy=false; updateSyncUI();
       openConfirm({
         title:'Backup trovato su GitHub',
-        summary:remote.plan.length+' giorni · '+remote.sessions.length+' allenamenti trovati nel tuo account.',
+        summary:remote.plan.length+' giorni · '+remote.sessions.length+' sedute · '+(remote.abs?remote.abs.logs.length:0)+' addominali.',
         message:'Vuoi ripristinare i dati dal Cloud su questo dispositivo?',
         confirmText:'Ripristina dal Cloud',
         cancelText:'Mantieni locali',
@@ -802,11 +923,7 @@ async function cloudConnect(token){
       db.settings.sync={token:token,gistId:'',lastSync:'',dirty:true};
       syncState.busy=false;
       var ok=await cloudPush(true);
-      if(ok){
-        closeSheet();
-        toast('Cloud automatico attivato');
-        render(true);
-      }
+      if(ok){closeSheet();toast('Cloud automatico attivato');render(true);}
     }
   }catch(e){
     syncState.status='err';
@@ -828,16 +945,18 @@ function load(){
       var o=JSON.parse(raw);
       if(!o||!Array.isArray(o.plan)||!Array.isArray(o.sessions)) throw new Error('bad');
       if(!o.settings||typeof o.settings!=='object') o.settings={};
+      ensureAbs(o);
       var hasUserPlan=o.plan.some(function(x){return !x.demo;});
       var hasUserSess=o.sessions.some(function(x){return !x.demo;});
-      if(o.demo&&!hasUserPlan&&!hasUserSess){db=makeEmpty();save(true);return;}
+      var hasAbs=o.abs.exercises.length>0||o.abs.logs.length>0;
+      if(o.demo&&!hasUserPlan&&!hasUserSess&&!hasAbs){db=makeEmpty();save(true);return;}
       if(o.demo){
         o.plan=o.plan.filter(function(x){return !x.demo;});
         o.sessions=o.sessions.filter(function(x){return !x.demo;});
         o.demo=false;
       }
-      if(o.onboarded===undefined) o.onboarded=(o.plan.length>0||o.sessions.length>0||!!o.settings.bw);
-      o.version=4;
+      if(o.onboarded===undefined) o.onboarded=(o.plan.length>0||o.sessions.length>0||hasAbs||!!o.settings.bw);
+      o.version=APP_VER;
       db=o; return;
     }catch(e){
       try{localStorage.setItem(KEY+'_corrupt_'+Date.now(),raw);}catch(e2){}
@@ -852,66 +971,116 @@ function save(skipCloud){
   idbSave(db);
   if(!skipCloud) scheduleCloudPush();
 }
-function sortSessions(){db.sessions.sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);});}
+function sortSessions(){
+  db.sessions.sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);});
+  ensureAbs(db);
+  db.abs.logs.sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);});
+}
 
-/* ============ Logica di calcolo e confronto ============ */
+/* ============ Logica di calcolo (incluso supporto Monopodalico / Unilaterale SX & DX) ============ */
 function typeOf(x){return x==='bw'||x==='iso'?x:'weights';}
 function bodyW(){var b=db&&db.settings?Number(db.settings.bw):0;return b>0?b:0;}
 function fld(t){return typeOf(t)==='iso'?'secs':'reps';}
-function sv(s,t){return s&&typeof s==='object'?Number(s[fld(t)]):NaN;}
-function newSet(t){return typeOf(t)==='iso'?{kg:'',secs:'',done:false}:{kg:'',reps:'',done:false};}
-function validSets(sets,t){
+function fldL(t){return fld(t)+'L';}
+function fldR(t){return fld(t)+'R';}
+function isUniSet(s,t){return s&&typeof s==='object'&&(s[fldL(t)]!==undefined||s[fldR(t)]!==undefined);}
+function svL(s,t){return s&&typeof s==='object'?Number(s[fldL(t)]):NaN;}
+function svR(s,t){return s&&typeof s==='object'?Number(s[fldR(t)]):NaN;}
+function sv(s,t,uni){
+  if(!s||typeof s!=='object') return NaN;
+  if(uni||isUniSet(s,t)){
+    var l=svL(s,t), r=svR(s,t);
+    if(isFinite(l)&&l>0&&isFinite(r)&&r>0) return r2((l+r)/2);
+  }
+  return Number(s[fld(t)]);
+}
+function svTot(s,t,uni){
+  if(!s||typeof s!=='object') return 0;
+  if(uni||isUniSet(s,t)){
+    var l=svL(s,t), r=svR(s,t);
+    if(isFinite(l)&&l>0&&isFinite(r)&&r>0) return l+r;
+  }
+  var v=Number(s[fld(t)]);
+  return isFinite(v)&&v>0?v:0;
+}
+function newSet(t,uni){
+  var f=fld(t), o={kg:'',done:false};
+  if(uni){o[f+'L']='';o[f+'R']='';}
+  else o[f]='';
+  return o;
+}
+function validSets(sets,t,uni){
   return (sets||[]).filter(function(s){
     if(!s||typeof s!=='object') return false;
-    var v=sv(s,t), k=Number(s.kg);
-    return isFinite(v)&&v>0&&isFinite(k)&&k>=0;
+    var k=Number(s.kg); if(!isFinite(k)||k<0) return false;
+    if(uni||isUniSet(s,t)){
+      var l=svL(s,t), r=svR(s,t);
+      return isFinite(l)&&l>0&&isFinite(r)&&r>0;
+    }
+    var v=Number(s[fld(t)]);
+    return isFinite(v)&&v>0;
   });
 }
-function maxKg(sets,t){var v=validSets(sets,t);return v.length?Math.max.apply(null,v.map(function(s){return Number(s.kg);})):0;}
-function maxVal(sets,t){var v=validSets(sets,t);return v.length?Math.max.apply(null,v.map(function(s){return sv(s,t);})):0;}
-function sumVal(sets,t){return validSets(sets,t).reduce(function(a,s){return a+sv(s,t);},0);}
-function setE1RM(kg,reps){if(!(kg>0&&reps>0))return 0;return reps===1?kg:r2(kg*(1+reps/30));}
-function maxE1RM(sets,t){
-  var v=validSets(sets,t); if(!v.length) return 0;
-  return Math.max.apply(null,v.map(function(s){return setE1RM(Number(s.kg),sv(s,t));}));
+function maxKg(sets,t,uni){var v=validSets(sets,t,uni);return v.length?Math.max.apply(null,v.map(function(s){return Number(s.kg);})):0;}
+function maxVal(sets,t,uni){var v=validSets(sets,t,uni);return v.length?Math.max.apply(null,v.map(function(s){return sv(s,t,uni);})):0;}
+function sumVal(sets,t,uni){return validSets(sets,t,uni).reduce(function(a,s){return a+svTot(s,t,uni);},0);}
+function sideTotals(sets,t){
+  var l=0, r=0;
+  validSets(sets,t,true).forEach(function(s){l+=svL(s,t);r+=svR(s,t);});
+  return {l:l,r:r};
 }
-function primary(sets,t){return typeOf(t)==='weights'?maxKg(sets,t):maxVal(sets,t);}
-/* Volume:
-   - weights: somma(kg × rip)
-   - bw: se peso corporeo impostato → somma((PC + zavorra) × rip); se solo zavorra > 0 → somma(zavorra × rip); altrimenti rip totali
-   - iso: secondi totali */
-function bwWeightedVol(sets){
+function setE1RM(kg,reps){if(!(kg>0&&reps>0))return 0;return reps===1?kg:r2(kg*(1+reps/30));}
+function maxE1RM(sets,t,uni){
+  var v=validSets(sets,t,uni); if(!v.length) return 0;
+  return Math.max.apply(null,v.map(function(s){return setE1RM(Number(s.kg),sv(s,t,uni));}));
+}
+function primary(sets,t,uni){return typeOf(t)==='weights'?maxKg(sets,t,uni):maxVal(sets,t,uni);}
+function bwWeightedVol(sets,uni){
   var bw=bodyW();
-  return validSets(sets,'bw').reduce(function(a,s){
-    var k=Number(s.kg), r=sv(s,'bw');
+  return validSets(sets,'bw',uni).reduce(function(a,s){
+    var k=Number(s.kg), r=svTot(s,'bw',uni);
     return a+r*(bw>0?(bw+k):k);
   },0);
 }
-function vol(sets,t){
+function vol(sets,t,uni){
   t=typeOf(t); var bw=bodyW();
-  return validSets(sets,t).reduce(function(a,s){
-    var k=Number(s.kg), v=sv(s,t);
+  return validSets(sets,t,uni).reduce(function(a,s){
+    var k=Number(s.kg), v=svTot(s,t,uni);
     if(t==='iso') return a+v;
     if(t==='bw') return a+v*(bw>0?(bw+k):(k>0?k:1));
     return a+k*v;
   },0);
 }
-function kgs(sets,t){return validSets(sets,t).reduce(function(a,s){return a+Number(s.kg)*sv(s,t);},0);}
+function kgs(sets,t,uni){return validSets(sets,t,uni).reduce(function(a,s){return a+Number(s.kg)*svTot(s,t,uni);},0);}
 function unitP(t){t=typeOf(t);return t==='iso'?'s':(t==='bw'?'rip':'kg');}
 function volUnit(t){t=typeOf(t);return t==='iso'?'s':'kg·rip';}
 function primLabel(t){t=typeOf(t);return t==='iso'?'Tempo max':(t==='bw'?'Ripetizioni max (REP max)':'Carico max');}
 function volName(t){t=typeOf(t);return t==='iso'?'Tempo totale':'Volume';}
 function typeName(t){t=typeOf(t);return t==='iso'?'Isometria':(t==='bw'?'Corpo libero':'Con carico');}
-function setText(s,t){
-  t=typeOf(t); var k=Number(s.kg), v=sv(s,t);
+function setText(s,t,uni){
+  t=typeOf(t); var k=Number(s.kg);
+  if(uni||isUniSet(s,t)){
+    var l=svL(s,t), r=svR(s,t);
+    var side=l+'/'+r;
+    if(t==='iso') return side+' s'+(k>0?' · '+fmtN(k)+' kg':'');
+    if(t==='bw') return side+' rip'+(k>0?' · +'+fmtN(k)+' kg':'');
+    return fmtN(k)+' kg × '+side;
+  }
+  var v=Number(s[fld(t)]);
   if(t==='iso') return v+' s'+(k>0?' · '+fmtN(k)+' kg':'');
   if(t==='bw') return v+' rip'+(k>0?' · +'+fmtN(k)+' kg':'');
   return fmtN(k)+' kg × '+v;
 }
-function toStrSet(s,t){
+function toStrSet(s,t,uni){
   t=typeOf(t); var k=Number(s.kg), f=fld(t), o={done:false};
   o.kg=(t!=='weights'&&!(k>0))?'':fmtN(k);
-  o[f]=s[f]==null?'':String(s[f]);
+  if(uni||isUniSet(s,t)){
+    var l=s[f+'L'], r=s[f+'R'];
+    o[f+'L']=l!=null?String(l):(s[f]!=null?String(s[f]):'');
+    o[f+'R']=r!=null?String(r):(s[f]!=null?String(s[f]):'');
+  }else{
+    o[f]=s[f]==null?'':String(s[f]);
+  }
   return o;
 }
 function findEntry(session,name,t){
@@ -921,7 +1090,7 @@ function findEntry(session,name,t){
     if(norm(e.name)!==n) continue;
     var et=typeOf(e.type);
     if(t!==undefined&&typeOf(t)!==et) continue;
-    if(validSets(e.sets,et).length) return e;
+    if(validSets(e.sets,et,!!e.unilateral).length) return e;
   }
   return null;
 }
@@ -952,6 +1121,20 @@ function getReference(name,mode,date,excludeId,type){
   return {kind:peak?'peak':'weekly',exact:false,session:fb.s,entry:fb.e,weeksAgo:wk-fb.w,gap:gap,
     label:peak?'Ultimo picco/dato disponibile':'Ultima sessione disponibile'};
 }
+/* Riferimento multifrequenza per Addominali: confronta con la seduta immediatamente precedente (anche nella stessa settimana!) */
+function getAbsReference(name,date,excludeId,type){
+  var c=[];
+  db.abs.logs.forEach(function(s){
+    if(s.id===excludeId) return;
+    if(s.date>date) return;
+    var e=findEntry(s,name,type); if(e) c.push({s:s,e:e});
+  });
+  if(!c.length) return null;
+  c.sort(function(a,b){return a.s.date<b.s.date?1:(a.s.date>b.s.date?-1:0);});
+  var hit=c[0];
+  return {kind:'weekly',exact:true,abs:true,session:hit.s,entry:hit.e,daysAgo:diffDays(hit.s.date,date),
+    label:'Seduta precedente'};
+}
 function suggestPeak(name,date,excludeId,type){
   var wk=wIdx(date), lastPkW=null;
   db.sessions.forEach(function(s){
@@ -966,7 +1149,7 @@ function suggestPeak(name,date,excludeId,type){
 function deltaInfo(dk,dr,u,curKg,curV,refKg,refV,type){
   var parts=[];
   if(dk) parts.push(sgn(dk)+' kg');
-  if(dr) parts.push((dr>0?'+':'')+dr+' '+(u||'rep'));
+  if(dr) parts.push(sgn(dr)+' '+(u||'rep'));
   if(!parts.length) return {cls:'eq',text:'='};
   if(dk>0&&dr>=0) return {cls:'up',text:parts.join(' · ')};
   if(dk===0&&dr>0) return {cls:'up',text:parts.join(' · ')};
@@ -978,14 +1161,40 @@ function deltaInfo(dk,dr,u,curKg,curV,refKg,refV,type){
   }
   return {cls:dk>0?'up':'mix',text:parts.join(' · ')};
 }
+function deltaInfoUni(dk,dL,dR,u,curKg,curAvg,refKg,refAvg,type){
+  var parts=[];
+  if(dk) parts.push(sgn(dk)+' kg');
+  if(dL||dR){
+    if(dL===dR) parts.push((dL>0?'+':'')+dL+' '+(u||'rep')+'/lato');
+    else{
+      var sp=[];
+      if(dL) sp.push('SX '+(dL>0?'+':'')+dL);
+      if(dR) sp.push('DX '+(dR>0?'+':'')+dR);
+      parts.push(sp.join(' '));
+    }
+  }
+  if(!parts.length) return {cls:'eq',text:'='};
+  var dAvg=r2((dL+dR)/2);
+  if(dk>0&&dAvg>=0) return {cls:'up',text:parts.join(' · ')};
+  if(dk===0&&dL>=0&&dR>=0&&dAvg>0) return {cls:'up',text:parts.join(' · ')};
+  if(dk<0&&dAvg<=0) return {cls:'down',text:parts.join(' · ')};
+  if(dk===0&&dL<=0&&dR<=0&&dAvg<0) return {cls:'down',text:parts.join(' · ')};
+  if(type==='weights'&&curKg>0&&refKg>0){
+    var e1=setE1RM(curKg,curAvg), e0=setE1RM(refKg,refAvg);
+    return {cls:e1>e0?'up':(e1<e0?'mix':'eq'),text:parts.join(' · ')};
+  }
+  return {cls:dk>0?'up':(dAvg>0?'up':'mix'),text:parts.join(' · ')};
+}
 
 /* ============ Stato UI ============ */
 var ui={
-  tab:'train',prev:'train',draft:null,refs:[],obStep:1,
+  tab:'train',prev:'train',draft:null,absDraft:null,refs:[],obStep:1,
   openPlanDay:null,editPlanDay:null,
+  absEditPlan:false,
   exEdit:{},sessNoteOpen:false,
-  openWeeks:{},histDay:'all',
-  stats:{key:null,metric:'max',peakOnly:false,tipIdx:null}
+  openWeeks:{},openAbsWeeks:{},histDay:'all',
+  openSetSec:null,
+  stats:{key:null,src:'main',metric:'max',peakOnly:false,tipIdx:null}
 };
 
 /* ============ Configurazione iniziale (Onboarding) ============ */
@@ -994,7 +1203,7 @@ function viewOnboarding(){
   var dots='<div class="ob-steps"><span class="ob-dot '+(step>=1?'on':'')+'"></span><span class="ob-dot '+(step>=2?'on':'')+'"></span></div>';
   if(step===1){
     return '<div class="ob-wrap">'+dots+
-      '<div class="ob-hero"><img class="ob-logo" src="icon-192.png?v=4" alt="GymLog">'+
+      '<div class="ob-hero"><img class="ob-logo" src="icon-192-v5.png" alt="GymLog">'+
       '<h2>Benvenuto in GymLog</h2>'+
       '<p class="muted">Configura in pochi secondi il tuo diario di allenamento.</p></div>'+
       '<form class="card" data-submit="ob-step1">'+
@@ -1020,10 +1229,10 @@ function viewOnboarding(){
 }
 
 /* ============ Render principale ============ */
-var TITLES={train:'Allenati',plan:'Scheda',stats:'Statistiche',settings:'Impostazioni'};
+var TITLES={train:'Allenati',abs:'Addominali',plan:'Scheda',stats:'Statistiche',settings:'Impostazioni'};
 function initStaticIcons(){
   var navIcs=document.querySelectorAll('.nav-ic[data-ic]');
-  for(var i=0;i<navIcs.length;i++) navIcs[i].innerHTML=ic(navIcs[i].dataset.ic,21);
+  for(var i=0;i<navIcs.length;i++) navIcs[i].innerHTML=ic(navIcs[i].dataset.ic,20);
 }
 function render(keepScroll){
   var y=window.scrollY;
@@ -1031,21 +1240,26 @@ function render(keepScroll){
   document.body.classList.toggle('onboarding',isOb);
   if(isOb){
     $('#ttl').textContent='GymLog';
-    document.body.classList.remove('has-savebar','has-draft');
+    document.body.classList.remove('has-savebar','has-draft','has-abs-draft');
     $('#view').innerHTML=viewOnboarding();
     updateTimerUI();
     updateSyncUI();
     window.scrollTo(0,0);
     return;
   }
-  $('#ttl').textContent=(ui.tab==='train'&&ui.draft)?'Allenamento':TITLES[ui.tab];
+  var title=TITLES[ui.tab];
+  if(ui.tab==='train'&&ui.draft) title='Allenamento';
+  if(ui.tab==='abs'&&ui.absDraft) title='Seduta Core';
+  $('#ttl').textContent=title;
   $('#gear').innerHTML=ui.tab==='settings'?ic('x',20):ic('settings',20);
   var btns=document.querySelectorAll('#nav button');
   for(var i=0;i<btns.length;i++) btns[i].classList.toggle('active',btns[i].dataset.tab===ui.tab);
-  document.body.classList.toggle('has-savebar',ui.tab==='train'&&!!ui.draft);
+  document.body.classList.toggle('has-savebar',isInActiveWorkout());
   document.body.classList.toggle('has-draft',!!ui.draft);
+  document.body.classList.toggle('has-abs-draft',!!ui.absDraft);
   var out, after=null;
   if(ui.tab==='train') out=viewTrain();
+  else if(ui.tab==='abs') out=viewAbs();
   else if(ui.tab==='plan') out=viewPlan();
   else if(ui.tab==='stats'){var r=viewStats();out=r.html;after=r.after;}
   else out=viewSettings();
@@ -1056,15 +1270,53 @@ function render(keepScroll){
   window.scrollTo(0,keepScroll?y:0);
 }
 
-/* ============ Tab ALLENATI (con Ultimi Allenamenti raggruppati per settimana + menu contestuale) ============ */
+/* ============ Helper Accordion Storico Settimanale (condiviso tra Allenati e Addominali) ============ */
+function renderWeeklyHistory(items,openMap,toggleAct,openAct,menuAct,emptyTxt){
+  if(!items.length) return emptyTxt?'<div class="empty">'+emptyTxt+'</div>':'';
+  var groups={}, wOrder=[];
+  items.forEach(function(s){
+    var w=wIdx(s.date);
+    if(!groups[w]){groups[w]=[];wOrder.push(w);}
+    groups[w].push(s);
+  });
+  var h='';
+  wOrder.forEach(function(w,idx){
+    var isOpen=openMap[w]!==undefined?openMap[w]:(idx===0);
+    var list=groups[w];
+    h+='<div class="week-acc">'+
+      '<button class="week-head" data-act="'+toggleAct+'" data-w="'+w+'" aria-expanded="'+(isOpen?'true':'false')+'">'+
+        '<span class="week-title">'+esc(weekLabel(w))+'</span>'+
+        '<span class="week-meta"><span class="week-count">'+list.length+'</span>'+ic(isOpen?'chevU':'chevD',18)+'</span>'+
+      '</button>';
+    if(isOpen){
+      h+='<div class="week-body">';
+      list.forEach(function(s){
+        var title=s.dayName||('Core · '+s.entries.map(function(e){return e.name;}).slice(0,2).join(', ')+(s.entries.length>2?'…':''));
+        h+='<div class="hist-item">'+
+          '<button class="histmain" data-act="'+openAct+'" data-id="'+esc(s.id)+'">'+
+            '<b>'+esc(title)+'</b>'+
+            '<span class="muted small hist-sub">'+fmtDate(s.date)+' ('+dow(s.date)+') · '+s.entries.length+' esercizi'+
+            (s.note?'<span>'+ic('note',13)+'</span>':'')+'</span>'+
+          '</button>'+
+          '<button class="iconbtn subtle" data-act="'+menuAct+'" data-id="'+esc(s.id)+'" aria-label="Opzioni seduta">'+ic('moreV',18)+'</button>'+
+        '</div>';
+      });
+      h+='</div>';
+    }
+    h+='</div>';
+  });
+  return h;
+}
+
+/* ============ Tab ALLENATI ============ */
 function lastSessionDate(dayId){
   var d=null;
   db.sessions.forEach(function(s){if(s.dayId===dayId&&(!d||s.date>d)) d=s.date;});
   return d;
 }
 function viewTrain(){
-  if(ui.draft) return viewSession();
-  var h='', env=envInfo();
+  if(ui.draft) return viewActiveDraft(ui.draft,false);
+  var h=updateBannerHTML(), env=envInfo();
   if(!env.isStandalone&&!env.dismissed&&(env.isIOS||env.canPrompt)){
     h+='<div class="banner info"><span><b>Installa GymLog</b> sulla Home per usarla a schermo intero e offline.</span>'+
       '<button class="btn primary" data-act="install-guide">'+(env.canPrompt?'Installa':'Guida')+'</button>'+
@@ -1083,7 +1335,6 @@ function viewTrain(){
       '</div><span class="go">'+ic('chevR',20)+'</span></button>';
   });
 
-  /* Ultimi allenamenti raggruppati per settimana in accordion */
   var all=db.sessions.slice().sort(function(a,b){return a.date<b.date?1:(a.date>b.date?-1:0);});
   if(all.length){
     h+='<div class="sec-head"><h2 class="h2">Storico allenamenti</h2><span class="muted small">'+all.length+' totali</span></div>';
@@ -1097,52 +1348,96 @@ function viewTrain(){
       h+='</div>';
     }
     var filtered=ui.histDay!=='all'?all.filter(function(s){return (s.dayName||'Allenamento')===ui.histDay;}):all;
-    var groups={}, wOrder=[];
-    filtered.forEach(function(s){
-      var w=wIdx(s.date);
-      if(!groups[w]){groups[w]=[];wOrder.push(w);}
-      groups[w].push(s);
-    });
-    wOrder.forEach(function(w,idx){
-      /* Di default apre la prima settimana (più recente) se l'utente non ha ancora interagito con quella settimana */
-      var isOpen=ui.openWeeks[w]!==undefined?ui.openWeeks[w]:(idx===0);
-      var list=groups[w];
-      h+='<div class="week-acc">'+
-        '<button class="week-head" data-act="toggle-week" data-w="'+w+'" aria-expanded="'+(isOpen?'true':'false')+'">'+
-          '<span class="week-title">'+esc(weekLabel(w))+'</span>'+
-          '<span class="week-meta"><span class="week-count">'+list.length+'</span>'+ic(isOpen?'chevU':'chevD',18)+'</span>'+
-        '</button>';
-      if(isOpen){
-        h+='<div class="week-body">';
-        list.forEach(function(s){
-          h+='<div class="hist-item">'+
-            '<button class="histmain" data-act="open-session" data-id="'+esc(s.id)+'">'+
-              '<b>'+esc(s.dayName||'Allenamento')+'</b>'+
-              '<span class="muted small hist-sub">'+fmtDate(s.date)+' ('+dow(s.date)+') · '+s.entries.length+' esercizi'+
-              (s.note?'<span>'+ic('note',13)+'</span>':'')+'</span>'+
-            '</button>'+
-            '<button class="iconbtn subtle" data-act="session-menu" data-id="'+esc(s.id)+'" aria-label="Opzioni allenamento">'+ic('moreV',18)+'</button>'+
-          '</div>';
-        });
-        h+='</div>';
-      }
-      h+='</div>';
-    });
+    h+=renderWeeklyHistory(filtered,ui.openWeeks,'toggle-week','open-session','session-menu','');
   }
   return h;
 }
-function openSessionMenu(id){
-  var s=findSession(id); if(!s) return;
-  openSheet('<h3>'+esc(s.dayName||'Allenamento')+'</h3>'+
+
+/* ============ Nuova Sezione DEDICATA: ADDOMINALI (Multifrequenza) ============ */
+function viewAbs(){
+  if(ui.absDraft) return viewActiveDraft(ui.absDraft,true);
+  ensureAbs(db);
+  var h=updateBannerHTML();
+  var today=todayStr(), curW=wIdx(today), mon=wStart(curW);
+  var hitDates={}, weekCount=0;
+  db.abs.logs.forEach(function(l){
+    if(wIdx(l.date)===curW){hitDates[l.date]=true;weekCount++;}
+  });
+  var dayLbls=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
+  var strip='';
+  for(var d=0;d<7;d++){
+    var ds=addDays(mon,d);
+    var isHit=!!hitDates[ds], isTod=(ds===today);
+    strip+='<div class="wk-day'+(isHit?' hit':'')+(isTod?' today':'')+'"><span>'+dayLbls[d]+'</span>'+
+      '<span class="wk-dot">'+(isHit?ic('check',12):ds.slice(8))+'</span></div>';
+  }
+  h+='<div class="card compact">'+
+    '<div class="lbl-row"><span class="lbl">Frequenza settimanale Core</span><span class="week-count">'+weekCount+' / sett.</span></div>'+
+    '<div class="wk-strip">'+strip+'</div>'+
+    '<button class="btn primary big full" data-act="start-abs" style="margin-top:12px">'+ic('plus',18)+'Registra seduta Addominali</button>'+
+  '</div>';
+
+  /* Lista compatta degli esercizi addominali con icona modifica dedicata */
+  var exs=db.abs.exercises, isEdit=!!ui.absEditPlan;
+  h+='<section class="plan-card'+(isEdit?' editing':'')+'" style="margin-top:12px">'+
+    '<div class="plan-head" style="cursor:default">'+
+      '<div class="plan-head-l"><span class="acc-ic">'+ic('core',17)+'</span>'+
+      '<div class="plan-head-info"><h3>Esercizi Addominali</h3>'+
+      '<div class="plan-preview">'+exs.length+' esercizi configurati · multifrequenza</div></div></div>'+
+      '<button class="iconbtn '+(isEdit?'active-edit':'')+'" data-act="toggle-abs-edit" aria-label="Modifica esercizi addominali">'+ic(isEdit?'check':'edit',17)+'</button>'+
+    '</div>'+
+    '<div class="plan-body">';
+  if(!exs.length){
+    h+='<div class="muted small" style="padding:6px 0">Nessun esercizio addominale ancora. Tocca il pulsante qui sotto per iniziare (es. Plank, Crunch, Leg Raise, Side Plank…).</div>'+
+      '<button class="btn small full" data-act="add-abs-ex">'+ic('plus',15)+'Aggiungi esercizio Core</button>';
+  }else if(!isEdit){
+    exs.forEach(function(e){
+      h+='<div class="ex-compact">'+
+        '<span class="ex-c-name">'+esc(e.name)+'</span>'+
+        '<span class="ex-c-meta">'+
+          '<span class="ex-target">'+esc(e.sets)+' × '+esc(e.reps||'—')+(typeOf(e.type)==='iso'&&e.reps?' s':'')+'</span>'+
+          (e.unilateral?'<span class="pill uni">SX/DX</span>':'')+
+          '<span class="pill type">'+typeName(e.type)+'</span>'+
+        '</span></div>';
+    });
+  }else{
+    exs.forEach(function(e,k){
+      h+='<div class="exrow-edit"><div class="exinfo"><div class="exn">'+esc(e.name)+'</div>'+
+        '<div class="muted small">'+esc(e.sets)+' × '+esc(e.reps||'—')+(typeOf(e.type)==='iso'&&e.reps?' s':'')+' · <span class="pill type">'+typeName(e.type)+'</span>'+(e.unilateral?' <span class="pill uni">SX/DX</span>':'')+'</div></div>'+
+        '<div class="ibtns">'+
+          '<button class="iconbtn" data-act="mv-abs-ex" data-id="'+esc(e.id)+'" data-dir="-1" '+(k===0?'disabled':'')+' aria-label="Su">'+ic('chevU',15)+'</button>'+
+          '<button class="iconbtn" data-act="mv-abs-ex" data-id="'+esc(e.id)+'" data-dir="1" '+(k===exs.length-1?'disabled':'')+' aria-label="Giù">'+ic('chevD',15)+'</button>'+
+          '<button class="iconbtn" data-act="edit-abs-ex" data-id="'+esc(e.id)+'" aria-label="Modifica">'+ic('edit',15)+'</button>'+
+          '<button class="iconbtn danger" data-act="del-abs-ex" data-id="'+esc(e.id)+'" aria-label="Elimina">'+ic('trash',15)+'</button>'+
+        '</div></div>';
+    });
+    h+='<button class="btn small full" data-act="add-abs-ex">'+ic('plus',15)+'Aggiungi esercizio Core</button>';
+  }
+  h+='</div></section>';
+
+  /* Storico sedute Addominali raggruppate per settimana */
+  var allLogs=db.abs.logs.slice().sort(function(a,b){return a.date<b.date?1:(a.date>b.date?-1:0);});
+  if(allLogs.length){
+    h+='<div class="sec-head"><h2 class="h2">Storico Addominali</h2><span class="muted small">'+allLogs.length+' sedute</span></div>';
+    h+=renderWeeklyHistory(allLogs,ui.openAbsWeeks,'toggle-abs-week','open-abs-log','abs-log-menu','');
+  }
+  return h;
+}
+
+function openSessionMenu(id,isAbs){
+  var s=isAbs?findAbsLog(id):findSession(id); if(!s) return;
+  var title=isAbs?'Seduta Addominali':(s.dayName||'Allenamento');
+  openSheet('<h3>'+esc(title)+'</h3>'+
     '<p class="muted small" style="margin:-6px 0 12px">'+fmtDate(s.date)+' ('+dow(s.date)+') · '+s.entries.length+' esercizi</p>'+
     '<div class="menu-list">'+
-      '<button class="menu-item" data-act="menu-open-session" data-id="'+esc(s.id)+'">'+ic('edit',18)+'<span>Apri e modifica allenamento</span></button>'+
-      '<button class="menu-item danger" data-act="menu-del-session" data-id="'+esc(s.id)+'">'+ic('trash',18)+'<span>Elimina allenamento</span></button>'+
+      '<button class="menu-item" data-act="'+(isAbs?'menu-open-abs':'menu-open-session')+'" data-id="'+esc(s.id)+'">'+ic('edit',18)+'<span>Apri e modifica seduta</span></button>'+
+      '<button class="menu-item danger" data-act="'+(isAbs?'menu-del-abs':'menu-del-session')+'" data-id="'+esc(s.id)+'">'+ic('trash',18)+'<span>Elimina seduta</span></button>'+
     '</div>'+
     '<button class="btn full" data-act="close-sheet">Chiudi</button>');
 }
 
-/* --- Sessione attiva (compatta + icona modifica dedicata per esercizio) --- */
+/* --- Sessione attiva (condivisa tra Allenamento principale e Seduta Addominali) --- */
+function curDraft(){return ui.tab==='abs'?ui.absDraft:ui.draft;}
 function buildDraft(day,session,date){
   var entries=[];
   if(day){
@@ -1150,10 +1445,11 @@ function buildDraft(day,session,date){
       var se=null;
       if(session) session.entries.forEach(function(e){if(norm(e.name)===norm(ex.name)) se=e;});
       var t=typeOf(se?se.type:ex.type);
-      var sets=se?se.sets.map(function(x){return toStrSet(x,t);}):[];
-      while(sets.length<ex.sets) sets.push(newSet(t));
+      var uni=se?(se.unilateral!==undefined?!!se.unilateral:!!ex.unilateral):!!ex.unilateral;
+      var sets=se?se.sets.map(function(x){return toStrSet(x,t,uni);}):[];
+      while(sets.length<ex.sets) sets.push(newSet(t,uni));
       var isPeak=se?(!!se.isPeak):(ex.mode==='peak'?suggestPeak(ex.name,date,session?session.id:null,t):false);
-      entries.push({name:ex.name,mode:ex.mode,type:t,isPeak:isPeak,note:se&&se.note?se.note:'',
+      entries.push({name:ex.name,mode:ex.mode,type:t,unilateral:uni,isPeak:isPeak,note:se&&se.note?se.note:'',
         targetSets:ex.sets,targetReps:ex.reps,oneOff:false,sets:sets});
     });
   }
@@ -1161,9 +1457,9 @@ function buildDraft(day,session,date){
     session.entries.forEach(function(se){
       var found=entries.some(function(e){return norm(e.name)===norm(se.name);});
       if(!found){
-        var t=typeOf(se.type);
-        entries.push({name:se.name,mode:se.mode||'weekly',type:t,isPeak:!!se.isPeak,note:se.note||'',
-          targetSets:se.sets.length,targetReps:'',oneOff:!!se.oneOff,sets:se.sets.map(function(x){return toStrSet(x,t);})});
+        var t=typeOf(se.type), uni=!!se.unilateral;
+        entries.push({name:se.name,mode:se.mode||'weekly',type:t,unilateral:uni,isPeak:!!se.isPeak,note:se.note||'',
+          targetSets:se.sets.length,targetReps:'',oneOff:!!se.oneOff,sets:se.sets.map(function(x){return toStrSet(x,t,uni);})});
       }
     });
   }
@@ -1172,128 +1468,210 @@ function buildDraft(day,session,date){
   return {id:session?session.id:null,dayId:day?day.id:(session?session.dayId:null),
     dayName:day?day.name:(session?session.dayName:'Allenamento'),date:date,note:session&&session.note?session.note:'',entries:entries};
 }
+function buildAbsDraft(log,date){
+  ensureAbs(db);
+  var entries=[];
+  db.abs.exercises.forEach(function(ex){
+    var se=null;
+    if(log) log.entries.forEach(function(e){if(norm(e.name)===norm(ex.name)) se=e;});
+    var t=typeOf(se?se.type:ex.type);
+    var uni=se?(se.unilateral!==undefined?!!se.unilateral:!!ex.unilateral):!!ex.unilateral;
+    var sets=se?se.sets.map(function(x){return toStrSet(x,t,uni);}):[];
+    while(sets.length<ex.sets) sets.push(newSet(t,uni));
+    entries.push({name:ex.name,mode:'weekly',type:t,unilateral:uni,isPeak:false,note:se&&se.note?se.note:'',
+      targetSets:ex.sets,targetReps:ex.reps,oneOff:false,sets:sets});
+  });
+  if(log){
+    log.entries.forEach(function(se){
+      if(!entries.some(function(e){return norm(e.name)===norm(se.name);})){
+        var t=typeOf(se.type), uni=!!se.unilateral;
+        entries.push({name:se.name,mode:'weekly',type:t,unilateral:uni,isPeak:false,note:se.note||'',
+          targetSets:se.sets.length,targetReps:'',oneOff:!!se.oneOff,sets:se.sets.map(function(x){return toStrSet(x,t,uni);})});
+      }
+    });
+  }
+  ui.exEdit={};
+  ui.sessNoteOpen=!!(log&&log.note);
+  return {id:log?log.id:null,abs:true,dayName:'Seduta Addominali',date:date,note:log&&log.note?log.note:'',entries:entries};
+}
 function findDay(id){for(var i=0;i<db.plan.length;i++) if(db.plan[i].id===id) return db.plan[i];return null;}
 function findSession(id){for(var i=0;i<db.sessions.length;i++) if(db.sessions[i].id===id) return db.sessions[i];return null;}
-function persistDraft(){
-  clearTimeout(persistDraft._t);
-  persistDraft._t=setTimeout(function(){
-    try{ if(ui.draft) localStorage.setItem(DKEY,JSON.stringify(ui.draft)); else localStorage.removeItem(DKEY);}catch(e){}
+function findAbsLog(id){ensureAbs(db);for(var i=0;i<db.abs.logs.length;i++) if(db.abs.logs[i].id===id) return db.abs.logs[i];return null;}
+function persistDraft(isAbs){
+  var key=isAbs?ADKEY:DKEY, obj=isAbs?ui.absDraft:ui.draft;
+  clearTimeout(persistDraft['_t_'+key]);
+  persistDraft['_t_'+key]=setTimeout(function(){
+    try{ if(obj) localStorage.setItem(key,JSON.stringify(obj)); else localStorage.removeItem(key);}catch(e){}
   },200);
 }
-function clearDraft(){ui.draft=null;ui.exEdit={};try{localStorage.removeItem(DKEY);}catch(e){}}
-function draftHasData(){
-  if(!ui.draft) return false;
-  if(ui.draft.note) return true;
-  return ui.draft.entries.some(function(e){
+function clearDraft(isAbs){
+  if(isAbs){ui.absDraft=null;try{localStorage.removeItem(ADKEY);}catch(e){}}
+  else{ui.draft=null;try{localStorage.removeItem(DKEY);}catch(e){}}
+  ui.exEdit={};
+}
+function draftHasData(d){
+  if(!d) return false;
+  if(d.note) return true;
+  return d.entries.some(function(e){
     if(e.note||e.oneOff) return true;
-    return e.sets.some(function(s){var f=fld(e.type);return s.kg!==''||s[f]!=='';});
+    var f=fld(e.type);
+    return e.sets.some(function(s){
+      if(e.unilateral) return s.kg!==''||s[f+'L']!==''||s[f+'R']!=='';
+      return s.kg!==''||s[f]!=='';
+    });
   });
 }
 
-function refHTML(ref,t){
+function refHTML(ref,t,uni,d){
   if(!ref) return '<div class="ref none">Nessun dato di riferimento precedente.</div>';
-  var rs=validSets(ref.entry.sets,t);
-  var wa=ref.weeksAgo;
-  var when=fmtDate(ref.session.date)+' ('+dow(ref.session.date)+') · '+(wa===1?'sett. scorsa':wa+' sett. fa');
+  var rs=validSets(ref.entry.sets,t,uni||!!ref.entry.unilateral);
+  var when;
+  if(ref.abs){
+    var da=ref.daysAgo;
+    when=fmtDate(ref.session.date)+' ('+dow(ref.session.date)+') · '+(da===0?'oggi':(da===1?'ieri':da+' giorni fa'));
+  }else{
+    var wa=ref.weeksAgo;
+    when=fmtDate(ref.session.date)+' ('+dow(ref.session.date)+') · '+(wa===1?'sett. scorsa':wa+' sett. fa');
+  }
   var h='<div class="ref"><div class="ref-top"><span class="badge '+(ref.exact?ref.kind:'fallback')+'">'+esc(ref.label)+'</span>'+
     '<span class="refdate">'+when+'</span></div>';
-  if(!ref.exact){
-    var tw=wStart(wIdx(ui.draft.date)-ref.gap);
+  if(!ref.exact&&!ref.abs){
+    var tw=wStart(wIdx(d.date)-ref.gap);
     h+='<div class="refdate" style="margin-top:3px">Nessun dato nella sett. dal '+fmtShort(tw)+': uso l\'ultimo disponibile.</div>';
   }
-  h+='<div class="chips">'+rs.map(function(s){return '<span class="chip">'+esc(setText(s,t))+'</span>';}).join('')+'</div>';
+  h+='<div class="chips">'+rs.map(function(s){return '<span class="chip">'+esc(setText(s,t,uni))+'</span>';}).join('')+'</div>';
   if(ref.entry.note) h+='<div class="refnote">'+ic('note',13)+'<span>'+esc(ref.entry.note)+'</span></div>';
   h+='</div>';
   return h;
 }
 function deltaHTML(i,j){
-  var ref=ui.refs[i]; if(!ref) return '';
-  var e=ui.draft.entries[i], t=typeOf(e.type), f=fld(t);
-  var rs=validSets(ref.entry.sets,t)[j];
+  var d=curDraft(), ref=ui.refs[i]; if(!d||!ref) return '';
+  var e=d.entries[i], t=typeOf(e.type), f=fld(t), uni=!!e.unilateral;
+  var rs=validSets(ref.entry.sets,t,!!ref.entry.unilateral)[j];
   if(!rs) return '<span class="delta none">nuova</span>';
-  var kg=num(e.sets[j].kg), v=num(e.sets[j][f]);
-  if(isNaN(v)||v<=0) return '';
+  var kg=num(e.sets[j].kg);
   if(isNaN(kg)){ if(t==='weights') return ''; kg=0; }
-  var rk=Number(rs.kg), rv=sv(rs,t);
-  var di=deltaInfo(r2(kg-rk),v-rv,t==='iso'?'s':'rep',kg,v,rk,rv,t);
+  var rk=Number(rs.kg);
+  if(uni){
+    var l=num(e.sets[j][f+'L']), r=num(e.sets[j][f+'R']);
+    if(isNaN(l)||l<=0||isNaN(r)||r<=0) return '';
+    var rl=isUniSet(rs,t)?svL(rs,t):Number(rs[f]);
+    var rr=isUniSet(rs,t)?svR(rs,t):Number(rs[f]);
+    var diu=deltaInfoUni(r2(kg-rk),l-rl,r-rr,t==='iso'?'s':'rep',kg,(l+r)/2,rk,(rl+rr)/2,t);
+    return '<span class="delta '+diu.cls+'">'+diu.text+'</span>';
+  }
+  var v=num(e.sets[j][f]);
+  if(isNaN(v)||v<=0) return '';
+  var rv=sv(rs,t,!!ref.entry.unilateral);
+  var di=deltaInfo(r2(kg-rk),r2(v-rv),t==='iso'?'s':'rep',kg,v,rk,rv,t);
   return '<span class="delta '+di.cls+'">'+di.text+'</span>';
 }
 function curSets(i){
-  var e=ui.draft.entries[i], t=typeOf(e.type), f=fld(t), out=[];
+  var d=curDraft(); if(!d) return [];
+  var e=d.entries[i], t=typeOf(e.type), f=fld(t), uni=!!e.unilateral, out=[];
   e.sets.forEach(function(s){
-    var k=num(s.kg), v=num(s[f]);
-    if(isNaN(v)||v<=0) return;
+    var k=num(s.kg);
     if(isNaN(k)){ if(t==='weights') return; k=0; }
-    var o={kg:k}; o[f]=v; out.push(o);
+    if(uni){
+      var l=num(s[f+'L']), r=num(s[f+'R']);
+      if(isNaN(l)||l<=0||isNaN(r)||r<=0) return;
+      var ou={kg:k}; ou[f+'L']=l; ou[f+'R']=r; ou[f]=r2((l+r)/2); out.push(ou);
+    }else{
+      var v=num(s[f]);
+      if(isNaN(v)||v<=0) return;
+      var o={kg:k}; o[f]=v; out.push(o);
+    }
   });
   return out;
 }
 function dlt(d,u){return ' <span class="delta '+cls(d)+'">'+(d===0?'=':sgn(d)+(u?' '+u:''))+'</span>';}
 function sumHTML(i){
-  var e=ui.draft.entries[i], ref=ui.refs[i], t=typeOf(e.type);
+  var d=curDraft(); if(!d) return '';
+  var e=d.entries[i], ref=ui.refs[i], t=typeOf(e.type), uni=!!e.unilateral;
   var cur=curSets(i);
   if(!cur.length) return '';
-  var m=primary(cur,t), u=unitP(t), h;
+  var m=primary(cur,t,uni), u=unitP(t), h;
+  var rUni=ref?!!ref.entry.unilateral:false;
   if(t==='iso'){
-    var ml=maxKg(cur,t), rl=ref?maxKg(ref.entry.sets,t):0, loaded=ml>0||rl>0;
-    h='Tempo max <b>'+fmtN(m)+' s</b>'+(ref?dlt(r2(m-primary(ref.entry.sets,t)),'s'):'');
+    var ml=maxKg(cur,t,uni), rl=ref?maxKg(ref.entry.sets,t,rUni):0, loaded=ml>0||rl>0;
+    h='Tempo max <b>'+fmtN(m)+' s</b>'+(ref?dlt(r2(m-primary(ref.entry.sets,t,rUni)),'s'):'');
     if(loaded) h+=' · Carico <b>'+fmtN(ml)+' kg</b>'+(ref?dlt(r2(ml-rl),'kg'):'');
-    if(loaded){var kk=kgs(cur,t);h+=' · Carico×tempo <b>'+fmtN(kk)+'</b>'+(ref?dlt(r2(kk-kgs(ref.entry.sets,t))):'');}
-    else{var tt=vol(cur,t);h+=' · Totale <b>'+fmtN(tt)+' s</b>'+(ref?dlt(r2(tt-vol(ref.entry.sets,t))):'');}
-    return h;
-  }
-  if(t==='bw'){
-    var mlb=maxKg(cur,t), rlb=ref?maxKg(ref.entry.sets,t):0, loadedB=mlb>0||rlb>0;
-    h='REP max <b>'+fmtN(m)+' rip</b>'+(ref?dlt(r2(m-primary(ref.entry.sets,t)),'rip'):'');
+    if(loaded){var kk=kgs(cur,t,uni);h+=' · Carico×tempo <b>'+fmtN(kk)+'</b>'+(ref?dlt(r2(kk-kgs(ref.entry.sets,t,rUni))):'');}
+    else{var tt=vol(cur,t,uni);h+=' · Tot. <b>'+fmtN(tt)+' s</b>'+(ref?dlt(r2(tt-vol(ref.entry.sets,t,rUni))):'');}
+  }else if(t==='bw'){
+    var mlb=maxKg(cur,t,uni), rlb=ref?maxKg(ref.entry.sets,t,rUni):0, loadedB=mlb>0||rlb>0;
+    h='REP max <b>'+fmtN(m)+' rip</b>'+(ref?dlt(r2(m-primary(ref.entry.sets,t,rUni)),'rip'):'');
     if(loadedB) h+=' · Zavorra <b>+'+fmtN(mlb)+' kg</b>'+(ref?dlt(r2(mlb-rlb),'kg'):'');
     if(loadedB||bodyW()>0){
-      var vb=bwWeightedVol(cur);
-      h+=' · Vol. <b>'+fmtN(vb)+'</b>'+(ref?dlt(r2(vb-bwWeightedVol(ref.entry.sets))):'');
+      var vb=bwWeightedVol(cur,uni);
+      h+=' · Vol. <b>'+fmtN(vb)+'</b>'+(ref?dlt(r2(vb-bwWeightedVol(ref.entry.sets,rUni))):'');
     }else{
-      var rt=sumVal(cur,'bw');
-      h+=' · Rip. tot. <b>'+rt+'</b>'+(ref?dlt(rt-sumVal(ref.entry.sets,'bw')):'');
+      var rt=sumVal(cur,'bw',uni);
+      h+=' · Tot. <b>'+rt+' rip</b>'+(ref?dlt(rt-sumVal(ref.entry.sets,'bw',rUni)):'');
     }
-    return h;
+  }else{
+    var v=vol(cur,t,uni), rm=maxE1RM(cur,t,uni);
+    h='Max <b>'+fmtN(m)+' '+u+'</b>'+(ref?dlt(r2(m-primary(ref.entry.sets,t,rUni)),u):'');
+    if(rm>0) h+=' · Massimale (1RM) <b>'+fmtN(rm)+' kg</b>'+(ref?dlt(r2(rm-maxE1RM(ref.entry.sets,t,rUni)),'kg'):'');
+    h+=' · Vol. <b>'+fmtN(v)+'</b>'+(ref?dlt(r2(v-vol(ref.entry.sets,t,rUni))):'');
   }
-  var v=vol(cur,t), rm=maxE1RM(cur,t);
-  h='Max <b>'+fmtN(m)+' '+u+'</b>'+(ref?dlt(r2(m-primary(ref.entry.sets,t)),u):'');
-  if(rm>0) h+=' · Massimale (1RM) <b>'+fmtN(rm)+' kg</b>'+(ref?dlt(r2(rm-maxE1RM(ref.entry.sets,t)),'kg'):'');
-  h+=' · Vol. <b>'+fmtN(v)+'</b>'+(ref?dlt(r2(v-vol(ref.entry.sets,t))):'');
+  if(uni){
+    var st=sideTotals(cur,t);
+    h+=' · <span style="color:#62e6cf;font-weight:700">SX '+st.l+' / DX '+st.r+'</span>';
+  }
   return h;
 }
-function exerciseInnerHTML(e,i){
-  var ref=ui.refs[i], t=typeOf(e.type), f=fld(t), editing=!!ui.exEdit[i];
-  var rsets=ref?validSets(ref.entry.sets,t):[];
-  var h1=t==='bw'?'Zavorra (kg)':'Carico (kg)', h2=t==='iso'?'Tempo (s)':'Ripetizioni';
+function exerciseInnerHTML(e,i,d){
+  var ref=ui.refs[i], t=typeOf(e.type), f=fld(t), uni=!!e.unilateral, editing=!!ui.exEdit[i];
+  var rsets=ref?validSets(ref.entry.sets,t,!!ref.entry.unilateral):[];
+  var h1=t==='bw'?(uni?'Zav.':'Zavorra (kg)'):(uni?'kg':'Carico (kg)');
+  var h2=t==='iso'?'Tempo (s)':'Ripetizioni';
   var kgHint=t==='weights'?'kg':'0', vHint=t==='iso'?'sec':'rip';
   var h='<div class="ex-head"><div class="ex-head-l"><h3>'+esc(e.name)+'</h3>'+
     '<div class="ex-subline">'+
       '<span class="muted small">'+(e.oneOff?'Solo oggi':esc(e.targetSets)+(e.targetReps?' × '+esc(e.targetReps)+(t==='iso'?' s':''):' serie'))+'</span>'+
-      '<span class="pill '+e.mode+'">'+(e.mode==='peak'?'Picco':'Settimanale')+'</span>'+
+      (!d.abs?'<span class="pill '+e.mode+'">'+(e.mode==='peak'?'Picco':'Settimanale')+'</span>':'')+
       (t!=='weights'?'<span class="pill type">'+typeName(t)+'</span>':'')+
+      (uni?'<span class="pill uni">SX/DX</span>':'')+
       (e.oneOff?'<span class="pill oneoff">Extra</span>':'')+
     '</div></div>'+
     '<button class="iconbtn '+(editing?'active-edit':'subtle')+'" data-act="toggle-ex-edit" data-ex="'+i+'" aria-label="Modifica serie e note">'+ic(editing?'check':'edit',17)+'</button></div>';
 
-  if(e.mode==='peak'){
+  if(!d.abs&&e.mode==='peak'){
     h+='<button class="peak-toggle '+(e.isPeak?'on':'')+'" data-act="toggle-peak" data-ex="'+i+'">'+ic(e.isPeak?'starFill':'star',14)+'<span>'+(e.isPeak?'Settimana di Picco attiva':'Segna come Settimana di Picco')+'</span></button>';
   }
-  h+=refHTML(ref,t);
-  h+='<div class="setgrid-h"><span></span><span>'+h1+'</span><span>'+h2+'</span><span>vs rif.</span>'+(editing?'<span></span>':'')+'</div>';
-  e.sets.forEach(function(s,j){
-    var r=rsets[j];
-    h+='<div class="setrow'+(s.done?' done':'')+'">'+
-      '<button class="sn" data-act="toggle-done" data-ex="'+i+'" data-set="'+j+'" aria-label="Serie '+(j+1)+' completata">'+(s.done?ic('check',15):(j+1))+'</button>'+
-      '<input class="in" type="text" inputmode="decimal" autocomplete="off" data-ex="'+i+'" data-set="'+j+'" data-f="kg" value="'+esc(s.kg)+'" placeholder="'+(r&&Number(r.kg)>0?esc(fmtN(r.kg)):kgHint)+'">'+
-      '<input class="in" type="text" inputmode="numeric" autocomplete="off" data-ex="'+i+'" data-set="'+j+'" data-f="'+f+'" value="'+esc(s[f])+'" placeholder="'+(r?esc(sv(r,t)):vHint)+'">'+
-      '<div class="dcell" id="d-'+i+'-'+j+'">'+deltaHTML(i,j)+'</div>'+
-      (editing?'<button class="rmrow" data-act="rm-set-row" data-ex="'+i+'" data-set="'+j+'" '+(e.sets.length<=1?'disabled':'')+' aria-label="Rimuovi serie">'+ic('x',15)+'</button>':'')+
-    '</div>';
-  });
-  h+='<div class="exsum" id="sum-'+i+'">'+sumHTML(i)+'</div>';
-  if(!editing&&e.note){
-    h+='<div class="ex-note-pill">'+ic('note',13)+'<span>'+esc(e.note)+'</span></div>';
+  h+=refHTML(ref,t,uni,d);
+
+  if(uni){
+    h+='<div class="setgrid-h uni"><span></span><span>'+h1+'</span><span>SX</span><span>DX</span><span>vs rif.</span>'+(editing?'<span></span>':'')+'</div>';
+    e.sets.forEach(function(s,j){
+      var r=rsets[j];
+      var rL=r?(isUniSet(r,t)?svL(r,t):Number(r[f])):'';
+      var rR=r?(isUniSet(r,t)?svR(r,t):Number(r[f])):'';
+      h+='<div class="setrow uni'+(s.done?' done':'')+'">'+
+        '<button class="sn" data-act="toggle-done" data-ex="'+i+'" data-set="'+j+'" aria-label="Serie '+(j+1)+' completata">'+(s.done?ic('check',14):(j+1))+'</button>'+
+        '<input class="in uni-in" type="text" inputmode="decimal" autocomplete="off" data-ex="'+i+'" data-set="'+j+'" data-f="kg" value="'+esc(s.kg)+'" placeholder="'+(r&&Number(r.kg)>0?esc(fmtN(r.kg)):kgHint)+'">'+
+        '<input class="in uni-in" type="text" inputmode="numeric" autocomplete="off" data-ex="'+i+'" data-set="'+j+'" data-f="'+f+'L" value="'+esc(s[f+'L'])+'" placeholder="'+(rL!==''?esc(rL):'SX')+'">'+
+        '<input class="in uni-in" type="text" inputmode="numeric" autocomplete="off" data-ex="'+i+'" data-set="'+j+'" data-f="'+f+'R" value="'+esc(s[f+'R'])+'" placeholder="'+(rR!==''?esc(rR):'DX')+'">'+
+        '<div class="dcell" id="d-'+i+'-'+j+'">'+deltaHTML(i,j)+'</div>'+
+        (editing?'<button class="rmrow" data-act="rm-set-row" data-ex="'+i+'" data-set="'+j+'" '+(e.sets.length<=1?'disabled':'')+' aria-label="Rimuovi serie">'+ic('x',14)+'</button>':'')+
+      '</div>';
+    });
+  }else{
+    h+='<div class="setgrid-h"><span></span><span>'+h1+'</span><span>'+h2+'</span><span>vs rif.</span>'+(editing?'<span></span>':'')+'</div>';
+    e.sets.forEach(function(s,j){
+      var r=rsets[j];
+      h+='<div class="setrow'+(s.done?' done':'')+'">'+
+        '<button class="sn" data-act="toggle-done" data-ex="'+i+'" data-set="'+j+'" aria-label="Serie '+(j+1)+' completata">'+(s.done?ic('check',14):(j+1))+'</button>'+
+        '<input class="in" type="text" inputmode="decimal" autocomplete="off" data-ex="'+i+'" data-set="'+j+'" data-f="kg" value="'+esc(s.kg)+'" placeholder="'+(r&&Number(r.kg)>0?esc(fmtN(r.kg)):kgHint)+'">'+
+        '<input class="in" type="text" inputmode="numeric" autocomplete="off" data-ex="'+i+'" data-set="'+j+'" data-f="'+f+'" value="'+esc(s[f])+'" placeholder="'+(r?esc(sv(r,t)):vHint)+'">'+
+        '<div class="dcell" id="d-'+i+'-'+j+'">'+deltaHTML(i,j)+'</div>'+
+        (editing?'<button class="rmrow" data-act="rm-set-row" data-ex="'+i+'" data-set="'+j+'" '+(e.sets.length<=1?'disabled':'')+' aria-label="Rimuovi serie">'+ic('x',15)+'</button>':'')+
+      '</div>';
+    });
   }
+  h+='<div class="exsum" id="sum-'+i+'">'+sumHTML(i)+'</div>';
+  if(!editing&&e.note) h+='<div class="ex-note-pill">'+ic('note',13)+'<span>'+esc(e.note)+'</span></div>';
   if(editing){
     h+='<div class="ex-tools">'+
       '<input class="in note-in" type="text" maxlength="140" data-note-ex="'+i+'" placeholder="Nota esercizio (es. RPE 8, presa larga…)" value="'+esc(e.note||'')+'">'+
@@ -1306,76 +1684,101 @@ function exerciseInnerHTML(e,i){
   return h;
 }
 function rerenderEx(i){
+  var d=curDraft(); if(!d) return;
   var card=$('section[data-ex="'+i+'"]');
   if(!card){render(true);return;}
   card.classList.toggle('ex-editing',!!ui.exEdit[i]);
-  card.innerHTML=exerciseInnerHTML(ui.draft.entries[i],i);
+  card.innerHTML=exerciseInnerHTML(d.entries[i],i,d);
 }
-function viewSession(){
-  var d=ui.draft;
-  ui.refs=d.entries.map(function(e){return getReference(e.name,e.mode,d.date,d.id,e.type);});
+function viewActiveDraft(d,isAbs){
+  ui.refs=d.entries.map(function(e){
+    return isAbs?getAbsReference(e.name,d.date,d.id,e.type):getReference(e.name,e.mode,d.date,d.id,e.type);
+  });
   var h='<div class="sesshead"><button class="btn small" data-act="close-session">'+ic('arrowL',16)+'Indietro</button><div class="sh-title">'+esc(d.dayName)+'</div></div>'+
-    '<div id="timerBar" class="timerbar" style="display:'+(timer.open?'flex':'none')+'">'+
-      '<div class="t-disp" id="timerDisp">'+fmtClock(timer.remMs)+'</div>'+
-      '<div class="t-btns">'+
-        '<button class="t-chip" data-act="t-set" data-s="60">1:00</button>'+
-        '<button class="t-chip" data-act="t-set" data-s="90">1:30</button>'+
-        '<button class="t-chip" data-act="t-set" data-s="120">2:00</button>'+
-        '<button class="t-chip" data-act="t-set" data-s="180">3:00</button>'+
-        '<button class="t-chip" data-act="t-adj" data-s="-15">−15s</button>'+
-        '<button class="t-chip" data-act="t-adj" data-s="15">+15s</button>'+
-        '<button class="t-chip primary" id="timerPlay" data-act="t-play">'+(timer.running?'Pausa':'Avvia')+'</button>'+
-        '<button class="t-chip" data-act="t-reset" aria-label="Reset">'+ic('refresh',14)+'</button>'+
-      '</div></div>'+
+    timerBarHTML()+
     '<div class="card compact"><div class="lbl-row"><label class="lbl" for="sDate">Data seduta</label>'+
       '<button class="btn small ghost" data-act="toggle-sess-note" style="min-height:28px;padding:0 6px">'+ic('note',14)+(ui.sessNoteOpen?'Nascondi nota':'Nota')+'</button></div>'+
       '<input id="sDate" type="date" class="in date" value="'+esc(d.date)+'">'+
       (ui.sessNoteOpen?'<input id="sNote" class="in note-in" type="text" maxlength="160" placeholder="Nota generale seduta (facoltativa)" value="'+esc(d.note||'')+'">':'')+
+      (isAbs?'<p class="note" style="margin-top:6px">Compila solo gli esercizi che esegui oggi: quelli lasciati vuoti non verranno salvati.</p>':'')+
     '</div>';
-  if(!d.entries.length) h+='<div class="empty">Questo giorno non ha esercizi.<br>Aggiungine uno qui sotto o dalla sezione Scheda.</div>';
+  if(!d.entries.length) h+='<div class="empty">Nessun esercizio configurato.<br>Aggiungine uno qui sotto.</div>';
   d.entries.forEach(function(e,i){
-    h+='<section class="card compact'+(ui.exEdit[i]?' ex-editing':'')+'" data-ex="'+i+'">'+exerciseInnerHTML(e,i)+'</section>';
+    h+='<section class="card compact'+(ui.exEdit[i]?' ex-editing':'')+'" data-ex="'+i+'">'+exerciseInnerHTML(e,i,d)+'</section>';
   });
   h+='<button class="btn full" data-act="add-oneoff">'+ic('plus',17)+'Aggiungi esercizio (solo oggi)</button>';
-  h+='<div class="savebar"><button class="btn primary big" data-act="save-session">'+ic('check',20)+'Salva allenamento</button></div>';
+  h+='<div class="savebar"><button class="btn primary big" data-act="save-session">'+ic('check',20)+(isAbs?'Salva seduta Addominali':'Salva allenamento')+'</button></div>';
   return h;
 }
-function commitSession(entries,conflictId){
-  var d=ui.draft, id=d.id||uid();
+function commitSession(entries,conflictId,isAbs){
+  var d=isAbs?ui.absDraft:ui.draft, id=d.id||uid();
+  if(isAbs){
+    ensureAbs(db);
+    var prevA=findAbsLog(id);
+    var recA={id:id,date:d.date,entries:entries};
+    if(d.note&&d.note.trim()) recA.note=d.note.trim();
+    if(prevA) db.abs.logs[db.abs.logs.indexOf(prevA)]=recA; else db.abs.logs.push(recA);
+    sortSessions(); save(); clearDraft(true); resetTimer(); timer.open=false;
+    toast('Seduta Addominali salvata'); render(false);
+    return;
+  }
   if(conflictId) db.sessions=db.sessions.filter(function(s){return s.id!==conflictId;});
   var prev=findSession(id);
   var rec={id:id,date:d.date,dayId:d.dayId,dayName:d.dayName,entries:entries,demo:false};
   if(d.note&&d.note.trim()) rec.note=d.note.trim();
   if(prev) db.sessions[db.sessions.indexOf(prev)]=rec; else db.sessions.push(rec);
-  sortSessions(); save(); clearDraft(); resetTimer(); timer.open=false;
+  sortSessions(); save(); clearDraft(false); resetTimer(); timer.open=false;
   toast('Allenamento salvato'); render(false);
 }
 function saveSession(){
-  var d=ui.draft, entries=[], firstErr=null;
+  var isAbs=(ui.tab==='abs'&&!!ui.absDraft);
+  var d=isAbs?ui.absDraft:ui.draft; if(!d) return;
+  var entries=[], firstErr=null;
   var prevErrs=document.querySelectorAll('.in.err');
   for(var x=0;x<prevErrs.length;x++) prevErrs[x].classList.remove('err');
 
   d.entries.forEach(function(e,i){
-    var t=typeOf(e.type), f=fld(t), sets=[];
+    var t=typeOf(e.type), f=fld(t), uni=!!e.unilateral, sets=[];
     e.sets.forEach(function(s,j){
-      var hasK=String(s.kg||'').trim()!=='', hasV=String(s[f]||'').trim()!=='';
-      if(!hasK&&!hasV) return;
-      var k=num(s.kg), v=num(s[f]), badK=false, badV=false;
-      if(isNaN(v)||v<=0) badV=true;
-      if(t==='weights'){ if(isNaN(k)||k<0) badK=true; }
-      else { if(!hasK) k=0; else if(isNaN(k)||k<0) badK=true; }
-      if(badK||badV){
-        var elK=$('input[data-ex="'+i+'"][data-set="'+j+'"][data-f="kg"]');
-        var elV=$('input[data-ex="'+i+'"][data-set="'+j+'"][data-f="'+f+'"]');
-        if(badK&&elK){elK.classList.add('err');if(!firstErr)firstErr=elK;}
-        if(badV&&elV){elV.classList.add('err');if(!firstErr)firstErr=elV;}
-        return;
+      var hasK=String(s.kg||'').trim()!=='';
+      if(uni){
+        var hasL=String(s[f+'L']||'').trim()!=='', hasR=String(s[f+'R']||'').trim()!=='';
+        if(!hasK&&!hasL&&!hasR) return;
+        var k=num(s.kg), l=num(s[f+'L']), r=num(s[f+'R']);
+        var badK=false, badL=(isNaN(l)||l<=0), badR=(isNaN(r)||r<=0);
+        if(t==='weights'){ if(isNaN(k)||k<0) badK=true; }
+        else{ if(!hasK) k=0; else if(isNaN(k)||k<0) badK=true; }
+        if(badK||badL||badR){
+          var eK=$('input[data-ex="'+i+'"][data-set="'+j+'"][data-f="kg"]');
+          var eL=$('input[data-ex="'+i+'"][data-set="'+j+'"][data-f="'+f+'L"]');
+          var eR=$('input[data-ex="'+i+'"][data-set="'+j+'"][data-f="'+f+'R"]');
+          if(badK&&eK){eK.classList.add('err');if(!firstErr)firstErr=eK;}
+          if(badL&&eL){eL.classList.add('err');if(!firstErr)firstErr=eL;}
+          if(badR&&eR){eR.classList.add('err');if(!firstErr)firstErr=eR;}
+          return;
+        }
+        var ou={kg:r2(k)}; ou[f+'L']=Math.round(l); ou[f+'R']=Math.round(r); ou[f]=r2((ou[f+'L']+ou[f+'R'])/2);
+        sets.push(ou);
+      }else{
+        var hasV=String(s[f]||'').trim()!=='';
+        if(!hasK&&!hasV) return;
+        var k2=num(s.kg), v=num(s[f]), badK2=false, badV=(isNaN(v)||v<=0);
+        if(t==='weights'){ if(isNaN(k2)||k2<0) badK2=true; }
+        else{ if(!hasK) k2=0; else if(isNaN(k2)||k2<0) badK2=true; }
+        if(badK2||badV){
+          var elK=$('input[data-ex="'+i+'"][data-set="'+j+'"][data-f="kg"]');
+          var elV=$('input[data-ex="'+i+'"][data-set="'+j+'"][data-f="'+f+'"]');
+          if(badK2&&elK){elK.classList.add('err');if(!firstErr)firstErr=elK;}
+          if(badV&&elV){elV.classList.add('err');if(!firstErr)firstErr=elV;}
+          return;
+        }
+        var o={kg:r2(k2)}; o[f]=Math.round(v); sets.push(o);
       }
-      var o={kg:r2(k)}; o[f]=Math.round(v); sets.push(o);
     });
     if(sets.length){
       var recE={name:e.name,mode:e.mode,type:t,sets:sets};
-      if(e.mode==='peak') recE.isPeak=!!e.isPeak;
+      if(uni) recE.unilateral=true;
+      if(!isAbs&&e.mode==='peak') recE.isPeak=!!e.isPeak;
       if(e.note&&e.note.trim()) recE.note=e.note.trim();
       if(e.oneOff) recE.oneOff=true;
       entries.push(recE);
@@ -1388,6 +1791,7 @@ function saveSession(){
     return;
   }
   if(!entries.length){toast('Inserisci almeno una serie');return;}
+  if(isAbs){commitSession(entries,null,true);return;}
   var id=d.id||uid();
   var conflict=db.sessions.filter(function(s){return s.id!==id&&s.dayId===d.dayId&&s.date===d.date;})[0];
   if(conflict){
@@ -1397,20 +1801,18 @@ function saveSession(){
       message:'Esiste già una seduta registrata per questo giorno in questa data. Vuoi sostituirla?',
       confirmText:'Sostituisci',
       danger:false,
-      onConfirm:function(){closeSheet();commitSession(entries,conflict.id);}
+      onConfirm:function(){closeSheet();commitSession(entries,conflict.id,false);}
     });
     return;
   }
-  commitSession(entries,null);
+  commitSession(entries,null,false);
 }
 
-/* ============ Tab SCHEDA (Compatta: modifica/elimina solo dopo aver cliccato sul giorno + icona modifica) ============ */
+/* ============ Tab SCHEDA ============ */
 function modeLabel(m){return m==='peak'?'Picco':'Settimanale';}
 function viewPlan(){
-  var h='';
-  if(!db.plan.length){
-    h+='<div class="card empty"><p style="margin-bottom:12px">Nessun giorno in scheda.</p></div>';
-  }
+  var h=updateBannerHTML();
+  if(!db.plan.length) h+='<div class="card empty"><p>Nessun giorno in scheda.</p></div>';
   db.plan.forEach(function(d){
     var isOpen=ui.openPlanDay===d.id;
     var isEdit=isOpen&&ui.editPlanDay===d.id;
@@ -1435,21 +1837,20 @@ function viewPlan(){
       if(!d.exercises.length){
         h+='<div class="muted small" style="padding:8px 0">Nessun esercizio in questo giorno.</div>';
       }else if(!isEdit){
-        /* Vista compatta di sola lettura */
         d.exercises.forEach(function(e){
           h+='<div class="ex-compact">'+
             '<span class="ex-c-name">'+esc(e.name)+'</span>'+
             '<span class="ex-c-meta">'+
               '<span class="ex-target">'+esc(e.sets)+' × '+esc(e.reps||'—')+(typeOf(e.type)==='iso'&&e.reps?' s':'')+'</span>'+
+              (e.unilateral?'<span class="pill uni">SX/DX</span>':'')+
               (e.mode==='peak'?'<span class="pill peak">Picco</span>':'')+
               (typeOf(e.type)!=='weights'?'<span class="pill type">'+typeName(e.type)+'</span>':'')+
             '</span></div>';
         });
       }else{
-        /* Modalità modifica esplicita per questo giorno */
         d.exercises.forEach(function(e,k){
           h+='<div class="exrow-edit"><div class="exinfo"><div class="exn">'+esc(e.name)+'</div>'+
-            '<div class="muted small">'+esc(e.sets)+' × '+esc(e.reps||'—')+(typeOf(e.type)==='iso'&&e.reps?' s':'')+' · <span class="pill '+e.mode+'">'+modeLabel(e.mode)+'</span>'+(typeOf(e.type)!=='weights'?' <span class="pill type">'+typeName(e.type)+'</span>':'')+'</div></div>'+
+            '<div class="muted small">'+esc(e.sets)+' × '+esc(e.reps||'—')+(typeOf(e.type)==='iso'&&e.reps?' s':'')+' · <span class="pill '+e.mode+'">'+modeLabel(e.mode)+'</span>'+(typeOf(e.type)!=='weights'?' <span class="pill type">'+typeName(e.type)+'</span>':'')+(e.unilateral?' <span class="pill uni">SX/DX</span>':'')+'</div></div>'+
             '<div class="ibtns">'+
               '<button class="iconbtn" data-act="mv-ex" data-day="'+esc(d.id)+'" data-id="'+esc(e.id)+'" data-dir="-1" '+(k===0?'disabled':'')+' aria-label="Sposta su">'+ic('chevU',15)+'</button>'+
               '<button class="iconbtn" data-act="mv-ex" data-day="'+esc(d.id)+'" data-id="'+esc(e.id)+'" data-dir="1" '+(k===d.exercises.length-1?'disabled':'')+' aria-label="Sposta giù">'+ic('chevD',15)+'</button>'+
@@ -1472,95 +1873,193 @@ function dayForm(id){
     '<div class="field"><label class="lbl" for="fName">Nome</label><input id="fName" class="in txt" type="text" maxlength="40" placeholder="Es. Giorno A · Petto/Tricipiti" value="'+esc(d?d.name:'')+'"></div>'+
     '<div class="sheet-actions"><button type="button" class="btn" data-act="close-sheet">Annulla</button><button type="submit" class="btn primary">Salva</button></div></form>');
 }
-function hasHistoryFor(name){
-  var n=norm(name);
-  return db.sessions.some(function(s){return s.entries.some(function(e){return norm(e.name)===n;});});
+function hasHistoryFor(name,isAbs){
+  var n=norm(name), list=isAbs?db.abs.logs:db.sessions;
+  return list.some(function(s){return s.entries.some(function(e){return norm(e.name)===n;});});
 }
-function exForm(dayId,exId,isOneOff){
-  var day=dayId?findDay(dayId):null, ex=null;
-  if(day&&exId) day.exercises.forEach(function(e){if(e.id===exId) ex=e;});
+function exForm(dayId,exId,opts){
+  opts=opts||{};
+  var isOneOff=!!opts.oneOff, isAbs=!!opts.abs;
+  var ex=null;
+  if(isAbs&&exId){db.abs.exercises.forEach(function(e){if(e.id===exId)ex=e;});}
+  else if(dayId&&exId){var day=findDay(dayId);if(day) day.exercises.forEach(function(e){if(e.id===exId)ex=e;});}
   var mode=ex?ex.mode:'weekly';
-  var type=typeOf(ex?ex.type:'weights');
-  var hasHist=ex&&hasHistoryFor(ex.name);
-  var allNames=statsNames();
+  var type=typeOf(ex?ex.type:(isAbs?'bw':'weights'));
+  var uni=!!(ex&&ex.unilateral);
+  var hasHist=ex&&hasHistoryFor(ex.name,isAbs);
+  var allNames=statsCatalog().items;
   var dl='<datalist id="exCatalog">'+allNames.map(function(n){return '<option value="'+esc(n.name)+'">';}).join('')+'</datalist>';
-  openSheet('<form data-submit="'+(isOneOff?'save-oneoff':'save-ex')+'" data-day="'+esc(dayId||'')+'" data-id="'+esc(exId||'')+'">'+
-    '<h3>'+(isOneOff?'Aggiungi esercizio (solo oggi)':(ex?'Modifica esercizio':'Nuovo esercizio'))+'</h3>'+dl+
-    '<div class="field"><label class="lbl" for="fName">Nome esercizio</label><input id="fName" class="in txt" type="text" list="exCatalog" maxlength="50" placeholder="Es. Panca piana" value="'+esc(ex?ex.name:'')+'"></div>'+
+  var submitKind=isOneOff?'save-oneoff':(isAbs?'save-abs-ex':'save-ex');
+  var title=isOneOff?'Aggiungi esercizio (solo oggi)':(isAbs?(ex?'Modifica esercizio Core':'Nuovo esercizio Core'):(ex?'Modifica esercizio':'Nuovo esercizio'));
+
+  openSheet('<form data-submit="'+submitKind+'" data-day="'+esc(dayId||'')+'" data-id="'+esc(exId||'')+'">'+
+    '<h3>'+title+'</h3>'+dl+
+    '<div class="field"><label class="lbl" for="fName">Nome esercizio</label><input id="fName" class="in txt" type="text" list="exCatalog" maxlength="50" placeholder="'+(isAbs?'Es. Plank, Leg Raise, Side Plank':'Es. Panca piana, Affondi bulgari')+'" value="'+esc(ex?ex.name:'')+'"></div>'+
     '<div class="field" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><label class="lbl" for="fSets">Serie target</label><input id="fSets" class="in" type="text" inputmode="numeric" value="'+esc(ex?ex.sets:3)+'"></div>'+
-    '<div><label class="lbl" for="fReps">Rip. o secondi target</label><input id="fReps" class="in" type="text" placeholder="8-10" value="'+esc(ex?ex.reps:'')+'"></div></div>'+
-    (hasHist?'<div class="warnbox">Questo esercizio ha già uno storico: cambiare <b>tipo</b> separerà le nuove sessioni dai vecchi grafici.</div>':'')+
+    '<div><label class="lbl" for="fReps">Rip. o secondi target</label><input id="fReps" class="in" type="text" placeholder="'+(isAbs?'12-15 / 45s':'8-10')+'" value="'+esc(ex?ex.reps:'')+'"></div></div>'+
+    (hasHist?'<div class="warnbox">Questo esercizio ha già uno storico: cambiare <b>tipo</b> separerà le nuove sedute dai vecchi grafici.</div>':'')+
     '<div class="field"><label class="lbl">Tipo di esercizio</label><div class="seg seg3">'+
     '<label><input type="radio" name="fType" value="weights" '+(type==='weights'?'checked':'')+'><span>Con carico<small>kg × rip</small></span></label>'+
     '<label><input type="radio" name="fType" value="bw" '+(type==='bw'?'checked':'')+'><span>Corpo libero<small>rip, zavorra fac.</small></span></label>'+
     '<label><input type="radio" name="fType" value="iso" '+(type==='iso'?'checked':'')+'><span>Isometria<small>secondi, carico fac.</small></span></label></div></div>'+
-    '<div class="field"><label class="lbl">Modalità di confronto</label><div class="seg">'+
-    '<label><input type="radio" name="fMode" value="weekly" '+(mode==='weekly'?'checked':'')+'><span>Settimanale<small>vs settimana scorsa</small></span></label>'+
-    '<label><input type="radio" name="fMode" value="peak" '+(mode==='peak'?'checked':'')+'><span>Ciclo di Picco<small>confronto -3 sett. + Picco</small></span></label></div></div>'+
+    '<div class="field"><label class="switch" style="margin-top:0"><input type="checkbox" id="fUni" '+(uni?'checked':'')+'>'+
+    '<span>Monopodalico / Unilaterale (SX e DX)<small>Due caselle separate per lato sinistro e destro</small></span></label></div>'+
+    (!isAbs?'<div class="field"><label class="lbl">Modalità di confronto</label><div class="seg">'+
+      '<label><input type="radio" name="fMode" value="weekly" '+(mode==='weekly'?'checked':'')+'><span>Settimanale<small>vs settimana scorsa</small></span></label>'+
+      '<label><input type="radio" name="fMode" value="peak" '+(mode==='peak'?'checked':'')+'><span>Ciclo di Picco<small>confronto -3 sett. + Picco</small></span></label></div></div>':'')+
     '<div class="sheet-actions"><button type="button" class="btn" data-act="close-sheet">Annulla</button><button type="submit" class="btn primary">Salva</button></div></form>');
 }
 
-/* ============ Tab STATISTICHE (Massimale stimato 1RM, guida "?", grafici corpo libero completi) ============ */
+/* ============ Tab STATISTICHE (Picker raggruppato con ricerca, niente testo superfluo, Unilaterale & Addominali) ============ */
 function openStatsHelp(){
   openSheet('<h3>Guida a metriche e grafici</h3>'+
     '<div class="help-list">'+
-      '<div class="help-item"><b>Massimale stimato (1RM)</b><p>Stima il carico massimo che potresti sollevare per 1 singola ripetizione sulla serie migliore della seduta (formula di Epley).</p><code>1RM = Carico × (1 + Ripetizioni / 30)</code></div>'+
+      '<div class="help-item"><b>Massimale stimato (1RM)</b><p>Stima il carico massimo per 1 ripetizione sulla serie migliore della seduta (formula di Epley).</p><code>1RM = Carico × (1 + Ripetizioni / 30)</code></div>'+
       '<div class="help-item"><b>Carico max</b><p>Il peso più alto sollevato in almeno una serie valida durante l\'allenamento.</p></div>'+
-      '<div class="help-item"><b>Volume</b><p><b>Con carico:</b> somma di <code>kg × ripetizioni</code> di tutte le serie.<br><b>Corpo libero:</b> si attiva quando inserisci una zavorra (o imposti il peso corporeo): somma di <code>ripetizioni × (peso corporeo + zavorra)</code> oppure <code>ripetizioni × zavorra</code> se il peso corporeo non è impostato.<br><b>Isometria:</b> tempo totale di tenuta in secondi.</p></div>'+
-      '<div class="help-item"><b>Ripetizioni max (REP max)</b><p>Il numero massimo di ripetizioni eseguite in una singola serie durante la seduta (dedicato agli esercizi a corpo libero).</p></div>'+
-      '<div class="help-item"><b>Legenda del grafico</b><p><b>Pallino verde:</b> settimana marcata come Picco.<br><b>Pallino blu:</b> seduta ordinaria.<br><b>Banda e linea rossa tratteggiata:</b> settimana senza allenamento registrato.</p></div>'+
+      '<div class="help-item"><b>Volume</b><p><b>Con carico:</b> somma di <code>kg × ripetizioni</code>.<br><b>Corpo libero:</b> attivo con zavorra o peso corporeo: <code>rip × (PC + zavorra)</code> o <code>rip × zavorra</code>.<br><b>Isometria:</b> secondi totali di tenuta.</p></div>'+
+      '<div class="help-item"><b>Ripetizioni max (REP max)</b><p>Numero massimo di ripetizioni eseguite in una singola serie (corpo libero).</p></div>'+
+      '<div class="help-item"><b>Esercizi Monopodalici (SX / DX)</b><p>Il volume e le ripetizioni totali sommano entrambi i lati (SX + DX). Il massimale stimato e la media per serie usano la media tra SX e DX, con dettaglio separato in tabella.</p></div>'+
+      '<div class="help-item"><b>Addominali e Legenda grafico</b><p>Per gli <b>Addominali</b> il grafico mostra ogni singola seduta (anche più volte nella stessa settimana).<br><b>Pallino verde:</b> Picco · <b>Blu:</b> seduta ordinaria · <b>Rosso tratteggiato:</b> settimana saltata.</p></div>'+
     '</div>'+
     '<button class="btn primary full" data-act="close-sheet">Chiudi</button>');
 }
-function statsNames(){
-  var m={},order=[];
-  function add(n){var k=norm(n);if(k&&!m[k]){m[k]=n;order.push(k);}}
-  db.plan.forEach(function(d){d.exercises.forEach(function(e){add(e.name);});});
-  db.sessions.forEach(function(s){s.entries.forEach(function(e){add(e.name);});});
-  return order.map(function(k){return {key:k,name:m[k]};}).sort(function(a,b){return a.name.localeCompare(b.name,'it');});
+/* Catalogo esercizi raggruppato per Giorno / Addominali / Altro */
+function statsCatalog(){
+  ensureAbs(db);
+  var groups=[], items=[], seenMain={}, seenAbs={};
+  function countSess(list,name,t){
+    var n=0;
+    list.forEach(function(s){if(findEntry(s,name,t)) n++;});
+    return n;
+  }
+  db.plan.forEach(function(d){
+    var gItems=[];
+    d.exercises.forEach(function(e){
+      var k=norm(e.name); if(!k||seenMain[k]) return;
+      seenMain[k]=true;
+      var it={key:k,src:'main',name:e.name,type:typeOf(e.type),unilateral:!!e.unilateral,group:d.name,
+        count:countSess(db.sessions,e.name,typeOf(e.type))};
+      gItems.push(it); items.push(it);
+    });
+    if(gItems.length) groups.push({title:d.name,items:gItems});
+  });
+  var otherMain=[];
+  db.sessions.forEach(function(s){
+    s.entries.forEach(function(e){
+      var k=norm(e.name); if(!k||seenMain[k]) return;
+      seenMain[k]=true;
+      var t=curType(e.name,'main');
+      var it={key:k,src:'main',name:e.name,type:t,unilateral:!!e.unilateral,group:'Storico',
+        count:countSess(db.sessions,e.name,t)};
+      otherMain.push(it); items.push(it);
+    });
+  });
+  if(otherMain.length){
+    otherMain.sort(function(a,b){return a.name.localeCompare(b.name,'it');});
+    groups.push({title:'Storico / Altri esercizi',items:otherMain});
+  }
+  var absItems=[];
+  db.abs.exercises.forEach(function(e){
+    var k=norm(e.name); if(!k||seenAbs[k]) return;
+    seenAbs[k]=true;
+    var it={key:k,src:'abs',name:e.name,type:typeOf(e.type),unilateral:!!e.unilateral,group:'Addominali',
+      count:countSess(db.abs.logs,e.name,typeOf(e.type))};
+    absItems.push(it); items.push(it);
+  });
+  db.abs.logs.forEach(function(s){
+    s.entries.forEach(function(e){
+      var k=norm(e.name); if(!k||seenAbs[k]) return;
+      seenAbs[k]=true;
+      var t=curType(e.name,'abs');
+      var it={key:k,src:'abs',name:e.name,type:t,unilateral:!!e.unilateral,group:'Addominali',
+        count:countSess(db.abs.logs,e.name,t)};
+      absItems.push(it); items.push(it);
+    });
+  });
+  if(absItems.length) groups.push({title:'Addominali / Core',items:absItems});
+  return {groups:groups,items:items};
 }
-function planEx(name){
+function renderPickerList(query){
+  var q=norm(query||''), cat=statsCatalog(), st=ui.stats, h='', total=0;
+  cat.groups.forEach(function(g){
+    var matches=g.items.filter(function(it){
+      if(!q) return true;
+      return norm(it.name).indexOf(q)>=0||norm(g.title).indexOf(q)>=0;
+    });
+    if(!matches.length) return;
+    total+=matches.length;
+    h+='<div class="pk-group"><div class="pk-group-h">'+esc(g.title)+'</div>';
+    matches.forEach(function(it){
+      var sel=(it.key===st.key&&it.src===st.src);
+      h+='<button class="pk-item'+(sel?' sel':'')+'" data-act="pick-ex" data-key="'+esc(it.key)+'" data-src="'+it.src+'">'+
+        '<div class="pk-item-l"><span class="pk-item-n">'+esc(it.name)+'</span>'+
+        '<div class="picker-tags">'+
+          (it.type!=='weights'?'<span class="pill type">'+typeName(it.type)+'</span>':'')+
+          (it.unilateral?'<span class="pill uni">SX/DX</span>':'')+
+          (it.src==='abs'?'<span class="pill abs-tag">Core</span>':'')+
+        '</div></div>'+
+        '<div class="pk-item-r"><span>'+it.count+' sed.</span>'+(sel?ic('check',16):'')+'</div>'+
+      '</button>';
+    });
+    h+='</div>';
+  });
+  if(!total) h='<div class="empty">Nessun esercizio trovato.</div>';
+  return h;
+}
+function openExPicker(){
+  openSheet('<h3>Seleziona esercizio</h3>'+
+    '<div class="search-box">'+ic('search',17)+'<input id="exSearch" class="in txt" type="text" placeholder="Cerca esercizio o giorno…"></div>'+
+    '<div id="pkList">'+renderPickerList('')+'</div>'+
+    '<button class="btn full" data-act="close-sheet" style="margin-top:12px">Chiudi</button>');
+}
+function planEx(name,src){
   var found=null;
+  if(src==='abs'){
+    db.abs.exercises.forEach(function(e){if(norm(e.name)===norm(name)) found=e;});
+    return found;
+  }
   db.plan.forEach(function(d){d.exercises.forEach(function(e){if(norm(e.name)===norm(name)) found=e;});});
   return found;
 }
-function curType(name){
-  var pe=planEx(name);
+function curType(name,src){
+  var pe=planEx(name,src);
   if(pe) return typeOf(pe.type);
-  var t=null;
-  db.sessions.forEach(function(s){s.entries.forEach(function(e){
-    if(norm(e.name)===norm(name)&&validSets(e.sets,e.type).length) t=typeOf(e.type);
+  var t=null, list=src==='abs'?db.abs.logs:db.sessions;
+  list.forEach(function(s){s.entries.forEach(function(e){
+    if(norm(e.name)===norm(name)&&validSets(e.sets,e.type,!!e.unilateral).length) t=typeOf(e.type);
   });});
   return t||'weights';
 }
-function exerciseRows(name,t){
-  var rows=[];
-  db.sessions.forEach(function(s){
+function exerciseRows(name,t,src){
+  var rows=[], list=src==='abs'?db.abs.logs:db.sessions;
+  list.forEach(function(s){
     var e=findEntry(s,name,t); if(!e) return;
-    var sets=validSets(e.sets,t);
-    rows.push({s:s,e:e,date:s.date,w:wIdx(s.date),n:sets.length,
-      max:primary(sets,t),maxKg:maxKg(sets,t),e1rm:maxE1RM(sets,t),
-      repsTot:sumVal(sets,t),vol:vol(sets,t),bwVol:bwWeightedVol(sets),kgs:kgs(sets,t),
+    var uni=!!e.unilateral;
+    var sets=validSets(e.sets,t,uni);
+    var st=uni?sideTotals(sets,t):null;
+    rows.push({s:s,e:e,date:s.date,w:wIdx(s.date),n:sets.length,uni:uni,sides:st,
+      max:primary(sets,t,uni),maxKg:maxKg(sets,t,uni),e1rm:maxE1RM(sets,t,uni),
+      repsTot:sumVal(sets,t,uni),vol:vol(sets,t,uni),bwVol:bwWeightedVol(sets,uni),kgs:kgs(sets,t,uni),
       mode:e.mode||'weekly',isPeak:e.isPeak===true});
   });
   rows.sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);});
   rows.forEach(function(r){
-    r.ref=getReference(name,r.mode,r.date,r.s.id,t);
+    r.ref=(src==='abs')?getAbsReference(name,r.date,r.s.id,t):getReference(name,r.mode,r.date,r.s.id,t);
     if(r.ref){
-      var rs=r.ref.entry.sets;
-      var rm=primary(rs,t);
+      var rs=r.ref.entry.sets, rUni=!!r.ref.entry.unilateral;
+      var rm=primary(rs,t,rUni);
       r.dkg=r2(r.max-rm);
       r.pct=rm>0?(r.dkg/rm*100):null;
-      r.dReps=r.repsTot-sumVal(rs,t);
-      var rl=maxKg(rs,t);
+      r.dReps=r.repsTot-sumVal(rs,t,rUni);
+      var rl=maxKg(rs,t,rUni);
       r.dl=r2(r.maxKg-rl);
       r.pctL=rl>0?(r.dl/rl*100):null;
     }
   });
   return rows;
 }
-function buildSVGChart(pts,mval,munit,isPk,selIdx){
-  var W=560, H=240, pL=48, pR=16, pT=18, pB=34;
+function buildSVGChart(pts,mval,isPk,selIdx,isPerSession){
+  var W=560, H=235, pL=48, pR=16, pT=18, pB=32;
   var cW=W-pL-pR, cH=H-pT-pB;
   var vals=pts.filter(function(p){return p.r;}).map(function(p){return mval(p.r);});
   var minV=Math.min.apply(null,vals), maxV=Math.max.apply(null,vals);
@@ -1577,21 +2076,23 @@ function buildSVGChart(pts,mval,munit,isPk,selIdx){
     svg+='<line x1="'+pL+'" y1="'+gy.toFixed(1)+'" x2="'+(W-pR)+'" y2="'+gy.toFixed(1)+'" stroke="#272a31" stroke-width="1"/>';
     svg+='<text x="'+(pL-6)+'" y="'+(gy+4).toFixed(1)+'" text-anchor="end" fill="#8d93a0" font-size="11">'+esc(fmtN(gv))+'</text>';
   }
-  pts.forEach(function(p,i){
-    if(p.r) return;
-    var cx=xAt(i);
-    var l=Math.max(pL,cx-stepX/2), r=Math.min(W-pR,cx+stepX/2);
-    svg+='<rect x="'+l.toFixed(1)+'" y="'+pT+'" width="'+(r-l).toFixed(1)+'" height="'+cH+'" fill="rgba(255,90,95,.15)"/>';
-    svg+='<line x1="'+cx.toFixed(1)+'" y1="'+pT+'" x2="'+cx.toFixed(1)+'" y2="'+(pT+cH)+'" stroke="rgba(255,90,95,.5)" stroke-width="1" stroke-dasharray="4 4"/>';
-  });
-  var prev=-1;
-  pts.forEach(function(p,i){
-    if(!p.r) return;
-    if(prev>=0&&i-prev>1){
-      svg+='<line x1="'+xAt(prev).toFixed(1)+'" y1="'+yAt(mval(pts[prev].r)).toFixed(1)+'" x2="'+xAt(i).toFixed(1)+'" y2="'+yAt(mval(p.r)).toFixed(1)+'" stroke="#ff5a5f" stroke-width="2.8" stroke-dasharray="7 5" stroke-linecap="round"/>';
-    }
-    prev=i;
-  });
+  if(!isPerSession){
+    pts.forEach(function(p,i){
+      if(p.r) return;
+      var cx=xAt(i);
+      var l=Math.max(pL,cx-stepX/2), r=Math.min(W-pR,cx+stepX/2);
+      svg+='<rect x="'+l.toFixed(1)+'" y="'+pT+'" width="'+(r-l).toFixed(1)+'" height="'+cH+'" fill="rgba(255,90,95,.15)"/>';
+      svg+='<line x1="'+cx.toFixed(1)+'" y1="'+pT+'" x2="'+cx.toFixed(1)+'" y2="'+(pT+cH)+'" stroke="rgba(255,90,95,.5)" stroke-width="1" stroke-dasharray="4 4"/>';
+    });
+    var prev=-1;
+    pts.forEach(function(p,i){
+      if(!p.r) return;
+      if(prev>=0&&i-prev>1){
+        svg+='<line x1="'+xAt(prev).toFixed(1)+'" y1="'+yAt(mval(pts[prev].r)).toFixed(1)+'" x2="'+xAt(i).toFixed(1)+'" y2="'+yAt(mval(p.r)).toFixed(1)+'" stroke="#ff5a5f" stroke-width="2.8" stroke-dasharray="7 5" stroke-linecap="round"/>';
+      }
+      prev=i;
+    });
+  }
   var seg='';
   pts.forEach(function(p,i){
     if(p.r){
@@ -1608,7 +2109,8 @@ function buildSVGChart(pts,mval,munit,isPk,selIdx){
   var every=Math.max(1,Math.ceil(pts.length/maxLbls));
   pts.forEach(function(p,i){
     if(i%every!==0&&i!==pts.length-1) return;
-    svg+='<text x="'+xAt(i).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" fill="#8d93a0" font-size="11">'+esc(fmtShort(wStart(p.w)))+'</text>';
+    var lbl=isPerSession?fmtShort(p.r.date):fmtShort(wStart(p.w));
+    svg+='<text x="'+xAt(i).toFixed(1)+'" y="'+(H-10)+'" text-anchor="middle" fill="#8d93a0" font-size="11">'+esc(lbl)+'</text>';
   });
 
   pts.forEach(function(p,i){
@@ -1624,20 +2126,19 @@ function buildSVGChart(pts,mval,munit,isPk,selIdx){
 }
 
 function viewStats(){
-  var names=statsNames();
-  if(!names.length) return {html:'<div class="empty">Nessun esercizio disponibile.<br>Crea la scheda e registra un allenamento.</div>',after:null};
+  var cat=statsCatalog(), items=cat.items;
+  if(!items.length) return {html:updateBannerHTML()+'<div class="empty">Nessun esercizio disponibile.<br>Crea la scheda o aggiungi esercizi Addominali.</div>',after:null};
   var st=ui.stats;
-  if(!st.key||!names.some(function(n){return n.key===st.key;})){
-    var latest=null;
-    db.sessions.forEach(function(s){if(s.entries.length&&(!latest||s.date>=latest.date)) latest=s;});
-    st.key=latest?norm(latest.entries[0].name):names[0].key;
-    st.tipIdx=null;
+  var cur=items.filter(function(n){return n.key===st.key&&n.src===st.src;})[0];
+  if(!cur){
+    cur=items.filter(function(n){return n.count>0;})[0]||items[0];
+    st.key=cur.key; st.src=cur.src; st.tipIdx=null;
   }
-  var cur=names.filter(function(n){return n.key===st.key;})[0];
-  var ct=curType(cur.name);
-  var rows=exerciseRows(cur.name,ct);
-  var pe=planEx(cur.name);
-  var peakEx=pe?(pe.mode==='peak'):(rows.length?rows[rows.length-1].mode==='peak':false);
+  var isAbs=(cur.src==='abs');
+  var ct=curType(cur.name,cur.src);
+  var rows=exerciseRows(cur.name,ct,cur.src);
+  var pe=planEx(cur.name,cur.src);
+  var peakEx=!isAbs&&(pe?(pe.mode==='peak'):(rows.length?rows[rows.length-1].mode==='peak':false));
   var peakOnly=peakEx&&st.peakOnly;
 
   var hasLoad=(ct==='iso'||ct==='bw')&&rows.some(function(r){return r.maxKg>0;});
@@ -1645,13 +2146,11 @@ function viewStats(){
   var avail=[];
   if(ct==='weights') avail=['max','e1rm','vol'];
   else if(ct==='bw'){
-    /* Corpo libero: REP max + Volume (attivo con zavorra/peso corporeo) + Zavorra max (se presente) + Ripetizioni totali */
     avail=['max','bwVol'];
     if(hasLoad) avail.push('load');
     avail.push('repsTot');
-  }else{
-    avail=hasLoad?['max','load','vol','kgs']:['max','vol'];
-  }
+  }else avail=hasLoad?['max','load','vol','kgs']:['max','vol'];
+
   var metric=avail.indexOf(st.metric)<0?'max':st.metric;
   if(metric==='bwVol'&&!bwVolActive) metric='max';
 
@@ -1687,10 +2186,17 @@ function viewStats(){
     return unitP(ct);
   }
 
-  var h='<div class="card"><div class="lbl-row"><label class="lbl" for="stEx">Esercizio</label>'+
+  var h=updateBannerHTML()+'<div class="card"><div class="lbl-row"><span class="lbl">Esercizio</span>'+
     '<button class="iconbtn subtle" data-act="stats-help" aria-label="Guida metriche e formule" style="width:32px;height:32px">'+ic('help',18)+'</button></div>'+
-    '<select id="stEx" class="select">'+
-    names.map(function(n){return '<option value="'+esc(n.key)+'"'+(n.key===st.key?' selected':'')+'>'+esc(n.name)+'</option>';}).join('')+'</select>'+
+    '<button class="picker-btn" data-act="open-ex-picker">'+
+      '<div class="picker-main"><span class="picker-name">'+esc(cur.name)+'</span>'+
+      '<div class="picker-tags"><span class="muted small">'+esc(cur.group)+'</span>'+
+        (cur.type!=='weights'?'<span class="pill type">'+typeName(cur.type)+'</span>':'')+
+        (cur.unilateral?'<span class="pill uni">SX/DX</span>':'')+
+        (isAbs?'<span class="pill abs-tag">Core</span>':'')+
+      '</div></div>'+
+      '<span class="muted">'+ic('chevD',18)+'</span>'+
+    '</button>'+
     '<div class="metric">'+metricBtns+'</div>';
   if(peakEx){
     h+='<label class="switch"><input type="checkbox" id="peakOnly" '+(peakOnly?'checked':'')+'><span>Mostra solo settimane di picco</span></label>';
@@ -1698,59 +2204,66 @@ function viewStats(){
   h+='</div>';
 
   if(!rows.length){
-    h+='<div class="card empty">Nessun dato registrato per questo esercizio (tipo: <b>'+typeName(ct)+'</b>).</div>';
+    h+='<div class="card empty">Nessun dato registrato per questo esercizio.</div>';
     return {html:h,after:null};
   }
 
-  var hasExplicitPeaks=rows.some(function(r){return r.isPeak;});
-  var byW={},sessW={};
-  rows.forEach(function(r){byW[r.w]=r;(sessW[r.w]=sessW[r.w]||[]).push(r);});
-  var firstW=rows[0].w, lastW=rows[rows.length-1].w, w, weeks=[], peakW={};
-  if(peakEx){
-    if(hasExplicitPeaks) rows.forEach(function(r){if(r.isPeak) peakW[r.w]=true;});
-    else for(w=lastW;w>=firstW;w-=3) peakW[w]=true;
-  }
-  if(peakOnly){
-    var pWeeks=Object.keys(peakW).map(Number).sort(function(a,b){return a-b;});
-    if(pWeeks.length){
-      var anchor=pWeeks[pWeeks.length-1], pFirst=pWeeks[0], wSet={};
-      pWeeks.forEach(function(pw){wSet[pw]=true;});
-      for(w=anchor;w>=pFirst;w-=3) wSet[w]=true;
-      weeks=Object.keys(wSet).map(Number).sort(function(a,b){return a-b;});
-    }
+  /* Addominali: punti per singola seduta (multifrequenza). Scheda principale: asse a settimane lun–dom */
+  var pts, sessW={}, peakW={}, hasExplicitPeaks=false, hasGap=false;
+  if(isAbs){
+    pts=rows.map(function(r){return {w:r.w,r:r};});
   }else{
-    for(w=firstW;w<=lastW;w++) weeks.push(w);
+    hasExplicitPeaks=rows.some(function(r){return r.isPeak;});
+    var byW={};
+    rows.forEach(function(r){byW[r.w]=r;(sessW[r.w]=sessW[r.w]||[]).push(r);});
+    var firstW=rows[0].w, lastW=rows[rows.length-1].w, w, weeks=[];
+    if(peakEx){
+      if(hasExplicitPeaks) rows.forEach(function(r){if(r.isPeak) peakW[r.w]=true;});
+      else for(w=lastW;w>=firstW;w-=3) peakW[w]=true;
+    }
+    if(peakOnly){
+      var pWeeks=Object.keys(peakW).map(Number).sort(function(a,b){return a-b;});
+      if(pWeeks.length){
+        var anchor=pWeeks[pWeeks.length-1], pFirst=pWeeks[0], wSet={};
+        pWeeks.forEach(function(pw){wSet[pw]=true;});
+        for(w=anchor;w>=pFirst;w-=3) wSet[w]=true;
+        weeks=Object.keys(wSet).map(Number).sort(function(a,b){return a-b;});
+      }
+    }else{
+      for(w=firstW;w<=lastW;w++) weeks.push(w);
+    }
+    pts=weeks.map(function(wk){
+      var r=byW[wk]||null;
+      if(peakOnly&&r&&!peakW[wk]) r=null;
+      return {w:wk,r:r};
+    });
   }
-  var pts=weeks.map(function(wk){
-    var r=byW[wk]||null;
-    if(peakOnly&&r&&!peakW[wk]) r=null;
-    return {w:wk,r:r};
-  });
   var present=pts.filter(function(p){return p.r;});
   if(!present.length){
-    h+='<div class="card empty">Nessuna settimana di picco registrata.<br>Durante l\'allenamento attiva <b>"Segna come Settimana di Picco"</b>.</div>';
+    h+='<div class="card empty">Nessuna settimana di picco registrata.</div>';
     return {html:h,after:null};
   }
-  var hasGap=present.length<pts.length;
+  hasGap=!isAbs&&(present.length<pts.length);
   var best=Math.max.apply(null,present.map(function(p){return mval(p.r);}));
   var lastIdx=-1;
   pts.forEach(function(p,i){if(p.r) lastIdx=i;});
   var selIdx=(st.tipIdx!=null&&pts[st.tipIdx]&&pts[st.tipIdx].r)?st.tipIdx:lastIdx;
   var selPt=pts[selIdx];
-  function isPk(r){return peakEx&&(hasExplicitPeaks?r.isPeak:(peakW[r.w]&&byW[r.w]===r));}
+  function isPk(r){return !isAbs&&peakEx&&(hasExplicitPeaks?r.isPeak:(peakW[r.w]&&sessW[r.w]&&sessW[r.w][sessW[r.w].length-1]===r));}
 
   h+='<div class="card">'+
-    '<div class="chart-tip" id="chartTip"><span><b>'+fmtDate(selPt.r.date)+'</b> ('+dow(selPt.r.date)+')'+(isPk(selPt.r)?' <span class="pk">'+ic('starFill',12)+'</span><span style="color:var(--acc);font-weight:700">Picco</span>':'')+'</span>'+
-    '<span><b>'+fmtN(mval(selPt.r))+' '+munit()+'</b></span></div>'+
-    '<div class="chartbox">'+buildSVGChart(pts,mval,munit,isPk,selIdx)+'</div>';
+    '<div class="chart-tip" id="chartTip"><span><b>'+fmtDate(selPt.r.date)+'</b> ('+dow(selPt.r.date)+')'+
+      (isPk(selPt.r)?' <span class="pk">'+ic('starFill',12)+'</span><span style="color:var(--acc);font-weight:700">Picco</span>':'')+
+      (selPt.r.uni&&selPt.r.sides?' <span style="color:#62e6cf;font-weight:700">· SX '+selPt.r.sides.l+' / DX '+selPt.r.sides.r+'</span>':'')+
+    '</span><span><b>'+fmtN(mval(selPt.r))+' '+munit()+'</b></span></div>'+
+    '<div class="chartbox">'+buildSVGChart(pts,mval,isPk,selIdx,isAbs)+'</div>';
   var lg='';
   if(peakEx&&!peakOnly) lg+='<span><i class="dot" style="background:#c6ff3d"></i>Picco</span><span><i class="dot" style="background:#4da3ff"></i>Altre sedute</span>';
   if(hasGap) lg+='<span><i class="dot" style="background:#ff5a5f"></i>'+(peakOnly?'Picco saltato':'Settimana senza allenamento')+'</span>';
   if(lg) h+='<div class="legend">'+lg+'</div>';
   h+='<div class="kpis"><div class="kpi"><b>'+(peakOnly?present.length:rows.length)+'</b><span>Sedute</span></div>'+
     '<div class="kpi"><b>'+fmtN(best)+' '+munit()+'</b><span>Record</span></div>'+
-    '<div class="kpi"><b>'+fmtN(mval(pts[lastIdx].r))+' '+munit()+'</b><span>Ultima</span></div></div>'+
-    '<p class="note">Tocca un punto del grafico per leggere il valore. Tocca l\'icona <b>?</b> in alto per la legenda delle metriche.</p></div>';
+    '<div class="kpi"><b>'+fmtN(mval(pts[lastIdx].r))+' '+munit()+'</b><span>Ultima</span></div></div></div>';
 
   function sessRow(r){
     var dl='<span class="muted">—</span>';
@@ -1765,14 +2278,15 @@ function viewStats(){
         dl='<span class="delta '+c+'">'+txt+'</span>';
       }else if(r.dReps!==0){
         dl='<span class="delta '+cls(r.dReps)+'">'+(r.dReps>0?'+':'')+r.dReps+' rip</span>';
-      }else{
-        dl='<span class="delta eq">=</span>';
-      }
+      }else dl='<span class="delta eq">=</span>';
     }
-    return '<tr class="clickrow" data-act="open-session" data-id="'+esc(r.s.id)+'">'+
+    var subInfo='';
+    if(ct!=='weights'&&r.maxKg>0) subInfo+='<div class="muted small">'+(ct==='bw'?'+':'')+fmtN(r.maxKg)+' kg</div>';
+    if(r.uni&&r.sides) subInfo+='<div class="small" style="color:#62e6cf">SX '+r.sides.l+'/DX '+r.sides.r+'</div>';
+    return '<tr class="clickrow" data-act="'+(isAbs?'open-abs-log':'open-session')+'" data-id="'+esc(r.s.id)+'">'+
       '<td>'+(isPk(r)?'<span class="pk">'+ic('starFill',12)+'</span>':'')+fmtDate(r.date)+' <span class="muted small">'+dow(r.date)+'</span></td>'+
       '<td class="r">'+r.n+'</td>'+
-      '<td class="r"><b>'+fmtN(r.max)+'</b> '+unitP(ct)+(ct!=='weights'&&r.maxKg>0?'<div class="muted small">'+(ct==='bw'?'+':'')+fmtN(r.maxKg)+' kg</div>':'')+'</td>'+
+      '<td class="r"><b>'+fmtN(r.max)+'</b> '+unitP(ct)+subInfo+'</td>'+
       '<td class="r">'+dl+'</td></tr>';
   }
   var body='',gHi=null,gLo=null,gN=0;
@@ -1784,104 +2298,99 @@ function viewStats(){
     body+='<tr class="gap"><td colspan="4">'+ic('alert',13)+' '+txt+'</td></tr>';
     gHi=gLo=null;gN=0;
   }
-  for(var i=pts.length-1;i>=0;i--){
-    var p=pts[i];
-    if(p.r){
-      flushGap();
-      if(peakOnly) body+=sessRow(p.r);
-      else sessW[p.w].slice().reverse().forEach(function(r){body+=sessRow(r);});
-    }else{
-      if(gHi===null) gHi=p.w;
-      gLo=p.w;gN++;
+  if(isAbs){
+    for(var j=rows.length-1;j>=0;j--) body+=sessRow(rows[j]);
+  }else{
+    for(var i=pts.length-1;i>=0;i--){
+      var p=pts[i];
+      if(p.r){
+        flushGap();
+        if(peakOnly) body+=sessRow(p.r);
+        else sessW[p.w].slice().reverse().forEach(function(r){body+=sessRow(r);});
+      }else{
+        if(gHi===null) gHi=p.w;
+        gLo=p.w;gN++;
+      }
     }
+    flushGap();
   }
-  flushGap();
-  h+='<div class="card"><label class="lbl">Cronologia (tocca una riga per aprire)</label><table class="tbl"><thead><tr><th>Data</th><th class="r">Serie</th><th class="r">Max</th><th class="r">Δ vs rif.</th></tr></thead><tbody>'+body+'</tbody></table></div>';
+  h+='<div class="card"><label class="lbl">Cronologia</label><table class="tbl"><thead><tr><th>Data</th><th class="r">Serie</th><th class="r">Max</th><th class="r">Δ vs rif.</th></tr></thead><tbody>'+body+'</tbody></table></div>';
   return {html:h,after:null};
 }
 
-/* ============ Tab IMPOSTAZIONI (Riorganizzata per categorie con gerarchia chiara) ============ */
+/* ============ Tab IMPOSTAZIONI (Compatta ad Accordion come Scheda) ============ */
 var importMode='replace';
 function openCloudSetup(){
   var cfg=getSyncCfg();
   openSheet('<form data-submit="save-cloud"><h3>Backup automatico su Cloud (GitHub)</h3>'+
-    '<p class="muted small" style="margin-bottom:10px">Salva automaticamente ogni allenamento su un tuo <b>Gist privato GitHub</b> (gratis, nessun server esterno) e sincronizza tra iPhone, Android e PC.</p>'+
+    '<p class="muted small" style="margin-bottom:10px">Salva automaticamente ogni allenamento su un tuo <b>Gist privato GitHub</b> (gratis) e sincronizza tra iPhone, Android e PC.</p>'+
     '<ol class="steps">'+
       '<li><span class="step-n">1</span><div>Apri <b>github.com/settings/tokens</b> e scegli <b>Generate new token (classic)</b>.</div></li>'+
-      '<li><span class="step-n">2</span><div>Spunta solo la casella <b><code>gist</code></b>, imposta <i>No expiration</i> e genera il token.</div></li>'+
+      '<li><span class="step-n">2</span><div>Spunta solo <b><code>gist</code></b>, imposta <i>No expiration</i> e genera il token.</div></li>'+
       '<li><span class="step-n">3</span><div>Incolla il token qui sotto: da quel momento sincronizza tutto in automatico.</div></li>'+
     '</ol>'+
     '<div class="field"><label class="lbl" for="fToken">GitHub Personal Access Token</label>'+
     '<input id="fToken" class="in code-in" type="password" autocomplete="off" placeholder="ghp_..." value="'+esc(cfg?cfg.token:'')+'"></div>'+
     '<div class="sheet-actions"><button type="button" class="btn" data-act="close-sheet">Annulla</button><button type="submit" class="btn primary">Collega e sincronizza</button></div></form>');
 }
+function settingsAcc(key,icon,title,preview,body,isDanger){
+  var isOpen=ui.openSetSec===key;
+  return '<section class="plan-card'+(isDanger?' danger-acc':'')+'">'+
+    '<button class="plan-head" data-act="toggle-set-sec" data-sec="'+key+'" aria-expanded="'+(isOpen?'true':'false')+'">'+
+      '<div class="plan-head-l"><span class="acc-ic'+(isDanger?' danger':'')+'">'+ic(icon,17)+'</span>'+
+      '<div class="plan-head-info"><h3>'+esc(title)+'</h3><div class="plan-preview">'+preview+'</div></div></div>'+
+      '<span class="muted">'+ic(isOpen?'chevU':'chevD',18)+'</span>'+
+    '</button>'+
+    (isOpen?'<div class="plan-body">'+body+'</div>':'')+
+  '</section>';
+}
 function viewSettings(){
   var env=envInfo(), cfg=getSyncCfg();
-  var syncStatusPill=cfg
-    ?'<span class="sync-pill ok">'+ic('cloudCheck',13)+'Attivo</span>'
-    :'<span class="sync-pill">'+ic('cloudOff',13)+'Locale</span>';
-  var syncSub=cfg
-    ?(cfg.lastSync?'Ultimo sync: '+fmtDate(cfg.lastSync.slice(0,10))+' alle '+cfg.lastSync.slice(11,16):'In attesa del primo invio al cloud')
-    :'Doppio salvataggio automatico locale attivo. Collega GitHub per sincronizzare tra più dispositivi.';
+  var bwPreview=bodyW()?('Peso corporeo: '+fmtN(bodyW())+' kg'):'Peso corporeo non impostato';
+  var syncPreview=(cfg?'Cloud attivo':'Solo locale')+' · '+db.plan.length+' giorni, '+db.sessions.length+' sedute, '+db.abs.logs.length+' core';
+  var appPreview='GymLog v'+APP_VER+' · '+(env.isStandalone?'Installata':'Browser')+(updateReady.avail?' · Aggiornamento pronto':'');
 
-  var h='';
-  /* 1. PROFILO */
-  h+='<div class="set-group"><div class="set-group-h">'+ic('user',14)+'<span>Profilo</span></div>'+
-    '<div class="set-card"><div class="set-row">'+
-      '<h3>Peso corporeo (kg)</h3>'+
-      '<p>Facoltativo. Usato per calcolare il volume negli esercizi a corpo libero insieme all\'eventuale zavorra.</p>'+
-      '<div style="display:flex;gap:8px;margin-top:10px"><input id="bwInput" class="in" type="text" inputmode="decimal" placeholder="es. 75" value="'+(bodyW()?esc(fmtN(bodyW())):'')+'"><button class="btn primary" data-act="save-bw" style="flex-shrink:0">Salva</button></div>'+
-    '</div></div></div>';
+  var bodyProfile='<div class="set-sub"><h4>Peso corporeo (kg)</h4>'+
+    '<p>Facoltativo. Usato per calcolare il volume negli esercizi a corpo libero insieme alla zavorra.</p>'+
+    '<div style="display:flex;gap:8px;margin-top:10px"><input id="bwInput" class="in" type="text" inputmode="decimal" placeholder="es. 75" value="'+(bodyW()?esc(fmtN(bodyW())):'')+'"><button class="btn primary" data-act="save-bw" style="flex-shrink:0">Salva</button></div></div>';
 
-  /* 2. SINCRONIZZAZIONE E DATI */
-  h+='<div class="set-group"><div class="set-group-h">'+ic('cloud',14)+'<span>Sincronizzazione e dati</span></div>'+
-    '<div class="set-card">'+
-      '<div class="set-row">'+
-        '<div class="set-row-head"><h3>Backup automatico Cloud</h3>'+syncStatusPill+'</div>'+
-        '<p>'+syncSub+' · <b>'+db.plan.length+' giorni, '+db.sessions.length+' sedute</b>.</p>'+
-        '<div class="set-actions">'+
-          (cfg
-            ?'<button class="btn primary small" data-act="cloud-sync">'+ic('refresh',14)+'Sincronizza</button>'+
-             '<button class="btn small" data-act="cloud-pull">'+ic('download',14)+'Ripristina</button>'+
-             '<button class="btn ghost small" data-act="cloud-disconnect" style="flex:0 0 100%">Scollega Cloud</button>'
-            :'<button class="btn primary small" data-act="cloud-setup">'+ic('cloud',15)+'Attiva Cloud automatico (GitHub)</button>')+
-        '</div>'+
-      '</div>'+
-      '<div class="set-row">'+
-        '<h3>Gestione file JSON (manuale)</h3>'+
-        '<p>Esporta una copia locale oppure importa dati da un file salvato in precedenza.</p>'+
-        '<div class="set-actions">'+
-          '<button class="btn small" data-act="export">'+ic('download',14)+'Esporta</button>'+
-          '<button class="btn small" data-act="import-merge">'+ic('upload',14)+'Unisci</button>'+
-          '<button class="btn small" data-act="import">'+ic('upload',14)+'Sostituisci</button>'+
-        '</div>'+
-      '</div>'+
+  var bodySync='<div class="set-sub"><h4>Backup automatico Cloud (GitHub)</h4>'+
+    '<p>'+(cfg?(cfg.lastSync?'Ultimo sync: '+fmtDate(cfg.lastSync.slice(0,10))+' alle '+cfg.lastSync.slice(11,16):'In attesa del primo invio'):'Doppio salvataggio automatico locale attivo (localStorage + IndexedDB).')+'</p>'+
+    '<div class="set-actions">'+
+      (cfg
+        ?'<button class="btn primary small" data-act="cloud-sync">'+ic('refresh',14)+'Sincronizza</button>'+
+         '<button class="btn small" data-act="cloud-pull">'+ic('download',14)+'Ripristina</button>'+
+         '<button class="btn ghost small" data-act="cloud-disconnect" style="flex:0 0 100%">Scollega Cloud</button>'
+        :'<button class="btn primary small" data-act="cloud-setup">'+ic('cloud',15)+'Attiva Cloud automatico</button>')+
+    '</div></div>'+
+    '<div class="set-sub"><h4>File JSON (manuale)</h4>'+
+    '<p>Esporta una copia locale oppure importa un file salvato in precedenza.</p>'+
+    '<div class="set-actions">'+
+      '<button class="btn small" data-act="export">'+ic('download',14)+'Esporta</button>'+
+      '<button class="btn small" data-act="import-merge">'+ic('upload',14)+'Unisci</button>'+
+      '<button class="btn small" data-act="import">'+ic('upload',14)+'Sostituisci</button>'+
     '</div></div>';
 
-  /* 3. APPLICAZIONE */
-  h+='<div class="set-group"><div class="set-group-h">'+ic('phone',14)+'<span>Applicazione</span></div>'+
-    '<div class="set-card">'+
-      '<div class="set-row">'+
-        '<div class="set-row-head"><h3>Installa su dispositivo</h3>'+
-        (env.isStandalone?'<span class="sync-pill ok">'+ic('check',13)+'Installata</span>':'')+
-        '</div>'+
-        '<p>'+(env.isStandalone?'GymLog è installata a schermo intero e pronta per l\'uso offline.':'Aggiungi GymLog alla schermata Home su iPhone o Android per usarla offline come un\'app nativa.')+'</p>'+
-        '<div class="set-actions"><button class="btn small" data-act="install-guide">'+ic('phone',14)+(env.isStandalone?'Stato installazione':(env.canPrompt?'Installa ora':'Guida installazione'))+'</button></div>'+
-      '</div>'+
-      '<div class="set-row">'+
-        '<div class="set-row-head"><h3>Versione</h3><span class="muted small">GymLog v4</span></div>'+
-        '<p>Archiviazione locale protetta (localStorage + IndexedDB) · 100% offline.</p>'+
-      '</div>'+
-    '</div></div>';
+  var bodyApp='<div class="set-sub"><h4>Aggiornamenti app</h4>'+
+    '<p>Versione installata: <b>GymLog v'+APP_VER+'</b>. Verifica se è disponibile una nuova versione su GitHub.</p>'+
+    '<div class="set-actions">'+
+      (updateReady.avail
+        ?'<button class="btn primary small" data-act="apply-update">'+ic('refresh',14)+'Aggiorna ora</button>'
+        :'<button class="btn small" data-act="check-update">'+ic('refresh',14)+'Controlla aggiornamenti</button>')+
+    '</div></div>'+
+    '<div class="set-sub"><h4>Installa su dispositivo (iOS / Android)</h4>'+
+    '<p>'+(env.isStandalone?'App già installata a schermo intero e pronta offline.':'Aggiungi GymLog alla schermata Home per usarla a schermo intero e offline.')+'</p>'+
+    '<div class="set-actions"><button class="btn small" data-act="install-guide">'+ic('phone',14)+(env.isStandalone?'Stato installazione':(env.canPrompt?'Installa ora':'Guida installazione'))+'</button></div></div>';
 
-  /* 4. ZONA PERICOLOSA */
-  h+='<div class="set-group"><div class="set-group-h" style="color:#ff8a8e">'+ic('alert',14)+'<span>Zona pericolosa</span></div>'+
-    '<div class="set-card danger-zone"><div class="set-row">'+
-      '<h3>Elimina tutti i dati</h3>'+
-      '<p>Cancella definitivamente la scheda e tutto lo storico salvato su questo dispositivo.</p>'+
-      '<div class="set-actions"><button class="btn danger small" data-act="wipe">'+ic('trash',14)+'Elimina tutto</button></div>'+
-    '</div></div></div>';
-  return h;
+  var bodyDanger='<div class="set-sub"><h4>Elimina tutti i dati</h4>'+
+    '<p>Cancella definitivamente scheda, storico allenamenti e sezione Addominali su questo dispositivo.</p>'+
+    '<div class="set-actions"><button class="btn danger small" data-act="wipe">'+ic('trash',14)+'Elimina tutto</button></div></div>';
+
+  return updateBannerHTML()+
+    settingsAcc('profile','user','Profilo',bwPreview,bodyProfile,false)+
+    settingsAcc('sync','cloud','Sincronizzazione e dati',syncPreview,bodySync,false)+
+    settingsAcc('app','phone','Applicazione',appPreview,bodyApp,false)+
+    settingsAcc('danger','alert','Zona pericolosa','Cancellazione completa dati',bodyDanger,true);
 }
 async function exportData(){
   var nowIso=new Date().toISOString();
@@ -1902,32 +2411,39 @@ async function exportData(){
   setTimeout(function(){URL.revokeObjectURL(url);},3000);
   toast('File scaricato');
 }
+function sanitizeEx(e){
+  if(!e.id) e.id=uid();
+  e.name=String(e.name||'Esercizio').slice(0,50);
+  e.mode=e.mode==='peak'?'peak':'weekly';
+  e.type=typeOf(e.type);
+  e.unilateral=!!e.unilateral;
+  e.sets=Math.max(1,Math.min(20,parseInt(e.sets,10)||3));
+  e.reps=String(e.reps||'');
+}
+function sanitizeLog(s){
+  if(!s.id) s.id=uid();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(s.date||'')) throw new Error('data');
+  if(!Array.isArray(s.entries)) s.entries=[];
+  s.entries.forEach(function(e){
+    e.type=typeOf(e.type);
+    e.mode=e.mode==='peak'?'peak':'weekly';
+    e.unilateral=!!e.unilateral;
+    if(!Array.isArray(e.sets)) e.sets=[];
+    e.sets=e.sets.filter(function(st){return st&&typeof st==='object';});
+  });
+}
 function sanitizeImport(o){
   if(!o||!Array.isArray(o.plan)||!Array.isArray(o.sessions)) throw new Error('formato');
   o.plan.forEach(function(d){
     if(!d.id) d.id=uid();
     d.name=String(d.name||'Giorno').slice(0,40);
     if(!Array.isArray(d.exercises)) d.exercises=[];
-    d.exercises.forEach(function(e){
-      if(!e.id) e.id=uid();
-      e.name=String(e.name||'Esercizio').slice(0,50);
-      e.mode=e.mode==='peak'?'peak':'weekly';
-      e.type=typeOf(e.type);
-      e.sets=Math.max(1,Math.min(20,parseInt(e.sets,10)||3));
-      e.reps=String(e.reps||'');
-    });
+    d.exercises.forEach(sanitizeEx);
   });
-  o.sessions.forEach(function(s){
-    if(!s.id) s.id=uid();
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(s.date||'')) throw new Error('data');
-    if(!Array.isArray(s.entries)) s.entries=[];
-    s.entries.forEach(function(e){
-      e.type=typeOf(e.type);
-      e.mode=e.mode==='peak'?'peak':'weekly';
-      if(!Array.isArray(e.sets)) e.sets=[];
-      e.sets=e.sets.filter(function(st){return st&&typeof st==='object';});
-    });
-  });
+  o.sessions.forEach(sanitizeLog);
+  ensureAbs(o);
+  o.abs.exercises.forEach(sanitizeEx);
+  o.abs.logs.forEach(sanitizeLog);
 }
 function importData(file,mode){
   var fr=new FileReader();
@@ -1938,17 +2454,21 @@ function importData(file,mode){
       if(mode==='merge'){
         openConfirm({
           title:'Unire il backup ai dati attuali?',
-          summary:o.plan.length+' giorni · '+o.sessions.length+' sedute nel file selezionato',
-          message:'I giorni e gli allenamenti mancanti verranno aggiunti senza cancellare quelli esistenti.',
+          summary:o.plan.length+' giorni · '+o.sessions.length+' sedute · '+o.abs.logs.length+' core',
+          message:'I dati mancanti verranno aggiunti senza cancellare quelli esistenti.',
           confirmText:'Unisci dati',
           danger:false,
           onConfirm:function(){
-            var pIds={}, sIds={};
+            var pIds={}, sIds={}, aeIds={}, alIds={};
             db.plan.forEach(function(d){pIds[d.id]=true;});
             db.sessions.forEach(function(s){sIds[s.id]=true;});
+            db.abs.exercises.forEach(function(e){aeIds[e.id]=true;});
+            db.abs.logs.forEach(function(l){alIds[l.id]=true;});
             o.plan.forEach(function(d){if(!pIds[d.id]) db.plan.push(d);});
             var added=0;
             o.sessions.forEach(function(s){if(!sIds[s.id]){db.sessions.push(s);added++;}});
+            o.abs.exercises.forEach(function(e){if(!aeIds[e.id]) db.abs.exercises.push(e);});
+            o.abs.logs.forEach(function(l){if(!alIds[l.id]){db.abs.logs.push(l);added++;}});
             sortSessions(); db.onboarded=true; save(); ui.stats.key=null;
             closeSheet(); toast('Backup unito (+'+added+' sedute)'); render(false);
           }
@@ -1956,7 +2476,7 @@ function importData(file,mode){
       }else{
         openConfirm({
           title:'Sostituire tutti i dati attuali?',
-          summary:o.plan.length+' giorni · '+o.sessions.length+' sedute nel file selezionato',
+          summary:o.plan.length+' giorni · '+o.sessions.length+' sedute · '+o.abs.logs.length+' core',
           message:'Tutti i dati attualmente presenti su questo dispositivo verranno sostituiti dal file.',
           confirmText:'Sostituisci tutto',
           danger:true,
@@ -1964,8 +2484,9 @@ function importData(file,mode){
             var keepSync=getSyncCfg();
             var newSets=(o.settings&&typeof o.settings==='object')?Object.assign({},o.settings):{};
             if(keepSync) newSets.sync=keepSync;
-            db={version:4,demo:false,onboarded:true,updatedAt:new Date().toISOString(),settings:newSets,plan:o.plan,sessions:o.sessions};
-            sortSessions(); save(); clearDraft(); ui.stats.key=null;
+            db=ensureAbs({version:APP_VER,demo:false,onboarded:true,updatedAt:new Date().toISOString(),
+              settings:newSets,plan:o.plan,sessions:o.sessions,abs:o.abs});
+            sortSessions(); save(); clearDraft(false); clearDraft(true); ui.stats.key=null;
             closeSheet(); toast('Dati importati'); render(false);
           }
         });
@@ -1978,46 +2499,49 @@ function importData(file,mode){
 
 /* ============ Azioni ============ */
 var actions={
-  'confirm-ok':function(){
-    var fn=pendingConfirm;
-    pendingConfirm=null;
-    if(fn) fn();
-  },
+  'confirm-ok':function(){var fn=pendingConfirm;pendingConfirm=null;if(fn)fn();},
+  'apply-update':applyAppUpdate,
+  'dismiss-update':function(){updateReady.dismissed=true;render(true);},
+  'check-update':function(){checkForUpdate(true);},
   'tab':function(t){
-    if(ui.tab===t.dataset.tab&&ui.tab==='train'&&ui.draft) return;
-    ui.tab=t.dataset.tab; render(false);
+    var nt=t.dataset.tab;
+    if(ui.tab===nt&&((nt==='train'&&ui.draft)||(nt==='abs'&&ui.absDraft))) return;
+    ui.tab=nt; ui.exEdit={}; render(false);
   },
   'toggle-settings':function(){
     if(ui.tab==='settings') ui.tab=ui.prev||'train';
     else{ui.prev=ui.tab; ui.tab='settings';}
     render(false);
   },
-  'install-guide':openInstallGuide,
-  'dismiss-install':function(){
-    try{localStorage.setItem(INST_DISMISS,'1');}catch(e){}
+  'toggle-set-sec':function(t){
+    var s=t.dataset.sec;
+    ui.openSetSec=(ui.openSetSec===s)?null:s;
     render(true);
   },
+  'install-guide':openInstallGuide,
+  'dismiss-install':function(){try{localStorage.setItem(INST_DISMISS,'1');}catch(e){}render(true);},
   /* Timer */
   'toggle-timer':function(){timer.open=!timer.open;updateTimerUI();},
   't-set':function(t){startTimer(+t.dataset.s);},
   't-adj':function(t){adjustTimer(+t.dataset.s);},
   't-play':pauseTimer,
   't-reset':resetTimer,
-  /* Allenati & Storico settimanale */
+  /* Allenati & Storico */
   'toggle-week':function(t){
-    var w=+t.dataset.w;
-    var cur=ui.openWeeks[w];
-    /* se era undefined, era aperto solo se prima settimana (idx 0) */
-    var wasOpen=cur!==undefined?cur:(t.getAttribute('aria-expanded')==='true');
-    ui.openWeeks[w]=!wasOpen;
+    var w=+t.dataset.w, cur=ui.openWeeks[w];
+    ui.openWeeks[w]=!(cur!==undefined?cur:(t.getAttribute('aria-expanded')==='true'));
+    render(true);
+  },
+  'toggle-abs-week':function(t){
+    var w=+t.dataset.w, cur=ui.openAbsWeeks[w];
+    ui.openAbsWeeks[w]=!(cur!==undefined?cur:(t.getAttribute('aria-expanded')==='true'));
     render(true);
   },
   'hist-day':function(t){ui.histDay=t.dataset.v;ui.openWeeks={};render(true);},
-  'session-menu':function(t){openSessionMenu(t.dataset.id);},
-  'menu-open-session':function(t){
-    closeSheet();
-    actions['open-session'](t);
-  },
+  'session-menu':function(t){openSessionMenu(t.dataset.id,false);},
+  'abs-log-menu':function(t){openSessionMenu(t.dataset.id,true);},
+  'menu-open-session':function(t){closeSheet();actions['open-session'](t);},
+  'menu-open-abs':function(t){closeSheet();actions['open-abs-log'](t);},
   'menu-del-session':function(t){
     var s=findSession(t.dataset.id); if(!s) return;
     openConfirm({
@@ -2026,111 +2550,129 @@ var actions={
       message:'Questa azione rimuove definitivamente la seduta dallo storico e dai grafici.',
       confirmText:'Elimina allenamento',
       danger:true,
-      onConfirm:function(){
-        db.sessions=db.sessions.filter(function(x){return x.id!==s.id;});
-        save(); closeSheet(); render(true); toast('Allenamento eliminato');
-      }
+      onConfirm:function(){db.sessions=db.sessions.filter(function(x){return x.id!==s.id;});save();closeSheet();render(true);toast('Allenamento eliminato');}
+    });
+  },
+  'menu-del-abs':function(t){
+    var s=findAbsLog(t.dataset.id); if(!s) return;
+    openConfirm({
+      title:'Eliminare seduta Addominali?',
+      summary:'<b>Seduta Addominali</b><div class="muted small" style="margin-top:2px">'+fmtDate(s.date)+' ('+dow(s.date)+') · '+s.entries.length+' esercizi</div>',
+      message:'Questa azione rimuove definitivamente la seduta dallo storico Core e dai grafici.',
+      confirmText:'Elimina seduta',
+      danger:true,
+      onConfirm:function(){db.abs.logs=db.abs.logs.filter(function(x){return x.id!==s.id;});save();closeSheet();render(true);toast('Seduta eliminata');}
     });
   },
   'open-day':function(t){
     var day=findDay(t.dataset.id); if(!day) return;
     var date=todayStr();
     var ex=db.sessions.filter(function(s){return s.dayId===day.id&&s.date===date;})[0]||null;
-    ui.draft=buildDraft(day,ex,date); persistDraft(); render(false);
+    ui.draft=buildDraft(day,ex,date); persistDraft(false); render(false);
   },
   'open-session':function(t){
     var s=findSession(t.dataset.id); if(!s) return;
-    var go=function(){
-      ui.tab='train';
-      ui.draft=buildDraft(findDay(s.dayId),s,s.date); persistDraft(); render(false);
-    };
-    if(ui.draft&&ui.draft.id!==s.id&&draftHasData()){
-      openConfirm({
-        title:'Abbandonare l\'allenamento in corso?',
-        message:'Hai un allenamento aperto non ancora salvato. Aprirne un altro cancellerà la bozza attuale.',
-        confirmText:'Apri l\'altro',
-        danger:true,
-        onConfirm:function(){closeSheet();go();}
-      });
+    var go=function(){ui.tab='train';ui.draft=buildDraft(findDay(s.dayId),s,s.date);persistDraft(false);render(false);};
+    if(ui.draft&&ui.draft.id!==s.id&&draftHasData(ui.draft)){
+      openConfirm({title:'Abbandonare l\'allenamento in corso?',message:'Hai un allenamento aperto non salvato. Aprirne un altro cancellerà la bozza.',
+        confirmText:'Apri l\'altro',danger:true,onConfirm:function(){closeSheet();go();}});
       return;
     }
     go();
   },
+  /* Addominali */
+  'start-abs':function(){
+    ensureAbs(db);
+    if(!db.abs.exercises.length){exForm(null,null,{abs:true});return;}
+    ui.absDraft=buildAbsDraft(null,todayStr()); persistDraft(true); render(false);
+  },
+  'open-abs-log':function(t){
+    var s=findAbsLog(t.dataset.id); if(!s) return;
+    var go=function(){ui.tab='abs';ui.absDraft=buildAbsDraft(s,s.date);persistDraft(true);render(false);};
+    if(ui.absDraft&&ui.absDraft.id!==s.id&&draftHasData(ui.absDraft)){
+      openConfirm({title:'Abbandonare la seduta Core in corso?',message:'Hai una seduta aperta non salvata.',
+        confirmText:'Apri l\'altra',danger:true,onConfirm:function(){closeSheet();go();}});
+      return;
+    }
+    go();
+  },
+  'toggle-abs-edit':function(){ui.absEditPlan=!ui.absEditPlan;render(true);},
+  'add-abs-ex':function(){exForm(null,null,{abs:true});},
+  'edit-abs-ex':function(t){exForm(null,t.dataset.id,{abs:true});},
+  'del-abs-ex':function(t){
+    var ex=db.abs.exercises.filter(function(e){return e.id===t.dataset.id;})[0]; if(!ex) return;
+    openConfirm({
+      title:'Eliminare esercizio Core?',
+      summary:'<b>'+esc(ex.name)+'</b>',
+      message:'Lo storico delle sedute già registrate resta salvato nelle statistiche.',
+      confirmText:'Elimina',danger:true,
+      onConfirm:function(){db.abs.exercises=db.abs.exercises.filter(function(e){return e.id!==ex.id;});save();closeSheet();render(true);toast('Esercizio eliminato');}
+    });
+  },
+  'mv-abs-ex':function(t){
+    var list=db.abs.exercises, idx=-1;
+    list.forEach(function(e,i){if(e.id===t.dataset.id)idx=i;});
+    var to=idx+parseInt(t.dataset.dir,10);
+    if(idx<0||to<0||to>=list.length) return;
+    var tmp=list[idx]; list[idx]=list[to]; list[to]=tmp;
+    save(); render(true);
+  },
+  /* Controlli comuni sessione attiva */
   'close-session':function(){
-    var exit=function(){clearDraft();resetTimer();timer.open=false;render(false);};
-    if(draftHasData()){
-      openConfirm({
-        title:'Uscire senza salvare?',
-        message:'I dati inseriti in questa seduta andranno persi.',
-        confirmText:'Esci senza salvare',
-        danger:true,
-        onConfirm:function(){closeSheet();exit();}
-      });
+    var isAbs=(ui.tab==='abs'&&!!ui.absDraft), d=isAbs?ui.absDraft:ui.draft;
+    var exit=function(){clearDraft(isAbs);resetTimer();timer.open=false;render(false);};
+    if(draftHasData(d)){
+      openConfirm({title:'Uscire senza salvare?',message:'I dati inseriti in questa seduta andranno persi.',
+        confirmText:'Esci senza salvare',danger:true,onConfirm:function(){closeSheet();exit();}});
       return;
     }
     exit();
   },
   'save-session':saveSession,
   'toggle-sess-note':function(){ui.sessNoteOpen=!ui.sessNoteOpen;render(true);},
-  'toggle-ex-edit':function(t){
-    var i=+t.dataset.ex;
-    ui.exEdit[i]=!ui.exEdit[i];
-    rerenderEx(i);
-  },
+  'toggle-ex-edit':function(t){var i=+t.dataset.ex;ui.exEdit[i]=!ui.exEdit[i];rerenderEx(i);},
   'toggle-peak':function(t){
-    var i=+t.dataset.ex;
-    ui.draft.entries[i].isPeak=!ui.draft.entries[i].isPeak;
-    persistDraft(); rerenderEx(i);
+    var d=curDraft(), i=+t.dataset.ex; if(!d) return;
+    d.entries[i].isPeak=!d.entries[i].isPeak;
+    persistDraft(!!d.abs); rerenderEx(i);
   },
   'toggle-done':function(t){
-    var i=+t.dataset.ex, j=+t.dataset.set;
-    var s=ui.draft.entries[i].sets[j];
-    s.done=!s.done;
-    persistDraft(); rerenderEx(i);
+    var d=curDraft(), i=+t.dataset.ex, j=+t.dataset.set; if(!d) return;
+    d.entries[i].sets[j].done=!d.entries[i].sets[j].done;
+    persistDraft(!!d.abs); rerenderEx(i);
   },
   'add-set':function(t){
-    var i=+t.dataset.ex, e=ui.draft.entries[i];
-    e.sets.push(newSet(e.type));
-    persistDraft(); rerenderEx(i);
+    var d=curDraft(), i=+t.dataset.ex; if(!d) return;
+    var e=d.entries[i]; e.sets.push(newSet(e.type,!!e.unilateral));
+    persistDraft(!!d.abs); rerenderEx(i);
   },
   'rm-set-row':function(t){
-    var i=+t.dataset.ex, j=+t.dataset.set, e=ui.draft.entries[i], f=fld(e.type);
-    if(e.sets.length<=1) return;
+    var d=curDraft(), i=+t.dataset.ex, j=+t.dataset.set; if(!d) return;
+    var e=d.entries[i], f=fld(e.type); if(e.sets.length<=1) return;
     var s=e.sets[j];
-    var doRm=function(){e.sets.splice(j,1);persistDraft();rerenderEx(i);};
-    if(s.kg!==''||s[f]!==''){
-      openConfirm({
-        title:'Rimuovere la serie '+(j+1)+'?',
-        summary:esc(e.name)+' · Serie '+(j+1),
-        confirmText:'Rimuovi',
-        danger:true,
-        onConfirm:function(){closeSheet();doRm();}
-      });
+    var filled=e.unilateral?(s.kg!==''||s[f+'L']!==''||s[f+'R']!==''):(s.kg!==''||s[f]!=='');
+    var doRm=function(){e.sets.splice(j,1);persistDraft(!!d.abs);rerenderEx(i);};
+    if(filled){
+      openConfirm({title:'Rimuovere la serie '+(j+1)+'?',summary:esc(e.name)+' · Serie '+(j+1),
+        confirmText:'Rimuovi',danger:true,onConfirm:function(){closeSheet();doRm();}});
       return;
     }
     doRm();
   },
   'copy-ref':function(t){
-    var i=+t.dataset.ex, e=ui.draft.entries[i], ref=ui.refs[i]; if(!ref) return;
-    var et=typeOf(e.type), rs=validSets(ref.entry.sets,et);
-    while(e.sets.length<rs.length) e.sets.push(newSet(et));
-    rs.forEach(function(s,j){e.sets[j]=toStrSet(s,et);});
-    persistDraft(); rerenderEx(i); toast('Valori di riferimento copiati');
+    var d=curDraft(), i=+t.dataset.ex, ref=ui.refs[i]; if(!d||!ref) return;
+    var e=d.entries[i], et=typeOf(e.type), uni=!!e.unilateral;
+    var rs=validSets(ref.entry.sets,et,!!ref.entry.unilateral);
+    while(e.sets.length<rs.length) e.sets.push(newSet(et,uni));
+    rs.forEach(function(s,j){e.sets[j]=toStrSet(s,et,uni);});
+    persistDraft(!!d.abs); rerenderEx(i); toast('Valori di riferimento copiati');
   },
-  'add-oneoff':function(){exForm(null,null,true);},
+  'add-oneoff':function(){exForm(null,null,{oneOff:true,abs:(ui.tab==='abs')});},
   'rm-oneoff':function(t){
-    var i=+t.dataset.ex, nm=ui.draft.entries[i].name;
-    openConfirm({
-      title:'Rimuovere esercizio dalla seduta?',
-      summary:esc(nm),
-      confirmText:'Rimuovi',
-      danger:true,
-      onConfirm:function(){
-        ui.draft.entries.splice(i,1);
-        delete ui.exEdit[i];
-        persistDraft(); closeSheet(); render(true);
-      }
-    });
+    var d=curDraft(), i=+t.dataset.ex; if(!d) return;
+    openConfirm({title:'Rimuovere esercizio dalla seduta?',summary:esc(d.entries[i].name),
+      confirmText:'Rimuovi',danger:true,
+      onConfirm:function(){d.entries.splice(i,1);delete ui.exEdit[i];persistDraft(!!d.abs);closeSheet();render(true);}});
   },
   /* Scheda */
   'toggle-plan-day':function(t){
@@ -2153,8 +2695,7 @@ var actions={
       title:'Eliminare questo giorno?',
       summary:'<b>'+esc(d.name)+'</b><div class="muted small" style="margin-top:2px">'+d.exercises.length+' esercizi nella scheda</div>',
       message:'Il giorno sarà rimosso dalla scheda. Lo storico degli allenamenti già salvati resta intatto.',
-      confirmText:'Elimina giorno',
-      danger:true,
+      confirmText:'Elimina giorno',danger:true,
       onConfirm:function(){
         db.plan=db.plan.filter(function(x){return x.id!==d.id;});
         if(ui.openPlanDay===d.id){ui.openPlanDay=null;ui.editPlanDay=null;}
@@ -2162,8 +2703,8 @@ var actions={
       }
     });
   },
-  'add-ex':function(t){exForm(t.dataset.day,null,false);},
-  'edit-ex':function(t){exForm(t.dataset.day,t.dataset.id,false);},
+  'add-ex':function(t){exForm(t.dataset.day,null,{});},
+  'edit-ex':function(t){exForm(t.dataset.day,t.dataset.id,{});},
   'del-ex':function(t){
     var d=findDay(t.dataset.day); if(!d) return;
     var ex=d.exercises.filter(function(e){return e.id===t.dataset.id;})[0]; if(!ex) return;
@@ -2171,12 +2712,8 @@ var actions={
       title:'Eliminare esercizio dalla scheda?',
       summary:'<b>'+esc(ex.name)+'</b><div class="muted small" style="margin-top:2px">'+esc(d.name)+'</div>',
       message:'Lo storico degli allenamenti già registrati resta salvato nelle statistiche.',
-      confirmText:'Elimina',
-      danger:true,
-      onConfirm:function(){
-        d.exercises=d.exercises.filter(function(e){return e.id!==ex.id;});
-        save(); closeSheet(); render(true); toast('Esercizio eliminato');
-      }
+      confirmText:'Elimina',danger:true,
+      onConfirm:function(){d.exercises=d.exercises.filter(function(e){return e.id!==ex.id;});save();closeSheet();render(true);toast('Esercizio eliminato');}
     });
   },
   'mv-ex':function(t){
@@ -2189,6 +2726,13 @@ var actions={
   },
   'close-sheet':closeSheet,
   /* Statistiche */
+  'open-ex-picker':openExPicker,
+  'pick-ex':function(t){
+    ui.stats.key=t.dataset.key;
+    ui.stats.src=t.dataset.src||'main';
+    ui.stats.tipIdx=null;
+    closeSheet(); render(false);
+  },
   'metric':function(t){ui.stats.metric=t.dataset.v;render(true);},
   'bw-vol-hint':function(){toast('Aggiungi una zavorra (o imposta il peso corporeo) per attivare il grafico Volume');},
   'chart-pt':function(t){ui.stats.tipIdx=+t.dataset.idx;render(true);},
@@ -2209,38 +2753,26 @@ var actions={
   'cloud-setup':openCloudSetup,
   'cloud-sync':function(){cloudPush(false);},
   'cloud-pull':function(){
-    openConfirm({
-      title:'Ripristinare dal Cloud?',
-      message:'I dati salvati sul tuo GitHub Gist sostituiranno quelli attuali su questo dispositivo.',
-      confirmText:'Ripristina',
-      danger:false,
-      onConfirm:function(){closeSheet();cloudPull(false);}
-    });
+    openConfirm({title:'Ripristinare dal Cloud?',message:'I dati sul tuo GitHub Gist sostituiranno quelli attuali su questo dispositivo.',
+      confirmText:'Ripristina',danger:false,onConfirm:function(){closeSheet();cloudPull(false);}});
   },
   'cloud-disconnect':function(){
-    openConfirm({
-      title:'Scollegare il Cloud GitHub?',
-      message:'I dati salvati su questo dispositivo e sul tuo GitHub Gist non verranno cancellati.',
-      confirmText:'Scollega',
-      danger:false,
-      onConfirm:function(){
-        if(db.settings) delete db.settings.sync;
-        save(true); closeSheet(); toast('Cloud scollegato'); render(true);
-      }
-    });
+    openConfirm({title:'Scollegare il Cloud GitHub?',message:'I dati locali e sul tuo Gist non verranno cancellati.',
+      confirmText:'Scollega',danger:false,
+      onConfirm:function(){if(db.settings)delete db.settings.sync;save(true);closeSheet();toast('Cloud scollegato');render(true);}});
   },
   'wipe':function(){
     openConfirm({
       title:'Eliminare tutti i dati?',
-      summary:db.plan.length+' giorni di scheda · '+db.sessions.length+' allenamenti salvati',
+      summary:db.plan.length+' giorni · '+db.sessions.length+' allenamenti · '+db.abs.logs.length+' sedute Core',
       message:'Questa azione cancella definitivamente tutto su questo dispositivo e non può essere annullata.',
-      confirmText:'Elimina tutto',
-      danger:true,
+      confirmText:'Elimina tutto',danger:true,
       onConfirm:function(){
         var keepSync=getSyncCfg();
         db=makeEmpty();
         if(keepSync) db.settings.sync=keepSync;
-        clearDraft(); ui.stats.key=null; ui.obStep=1; ui.openPlanDay=null; ui.editPlanDay=null;
+        clearDraft(false); clearDraft(true);
+        ui.stats.key=null; ui.obStep=1; ui.openPlanDay=null; ui.editPlanDay=null; ui.openSetSec=null;
         save(true); closeSheet(); toast('Tutti i dati eliminati'); render(false);
       }
     });
@@ -2261,15 +2793,11 @@ function handleFormSubmit(form){
     var dayName=$('#obDay').value.trim();
     if(!dayName){toast('Inserisci un nome per il primo giorno');return;}
     var newDay={id:uid(),name:dayName,exercises:[]};
-    db.plan.push(newDay);
-    db.onboarded=true;
-    ui.openPlanDay=newDay.id;
-    ui.editPlanDay=newDay.id;
-    save();
-    ui.tab='plan';
-    render(false);
+    db.plan.push(newDay); db.onboarded=true;
+    ui.openPlanDay=newDay.id; ui.editPlanDay=newDay.id;
+    save(); ui.tab='plan'; render(false);
     toast('Giorno creato! Aggiungi il primo esercizio');
-    setTimeout(function(){exForm(newDay.id,null,false);},120);
+    setTimeout(function(){exForm(newDay.id,null,{});},120);
   }else if(kind==='save-cloud'){
     cloudConnect($('#fToken').value);
   }else if(kind==='save-day'){
@@ -2281,17 +2809,15 @@ function handleFormSubmit(form){
       if(d){
         d.name=name;
         db.sessions.forEach(function(s){if(s.dayId===id)s.dayName=name;});
-        if(ui.draft&&ui.draft.dayId===id){ui.draft.dayName=name;persistDraft();}
+        if(ui.draft&&ui.draft.dayId===id){ui.draft.dayName=name;persistDraft(false);}
       }
     }else{
       var nd={id:uid(),name:name,exercises:[]};
       db.plan.push(nd);
-      ui.openPlanDay=nd.id;
-      ui.editPlanDay=nd.id;
-      ui.tab='plan';
+      ui.openPlanDay=nd.id; ui.editPlanDay=nd.id; ui.tab='plan';
     }
     save(); closeSheet(); render(true);
-  }else if(kind==='save-ex'||kind==='save-oneoff'){
+  }else if(kind==='save-ex'||kind==='save-oneoff'||kind==='save-abs-ex'){
     var exName=$('#fName').value.trim();
     var sets=parseInt($('#fSets').value,10);
     var reps=$('#fReps').value.trim();
@@ -2299,13 +2825,33 @@ function handleFormSubmit(form){
     var mode=modeEl&&modeEl.value==='peak'?'peak':'weekly';
     var typeEl=document.querySelector('input[name=fType]:checked');
     var type=typeEl?typeOf(typeEl.value):'weights';
+    var uniEl=$('#fUni'), uni=!!(uniEl&&uniEl.checked);
     if(!exName){toast('Inserisci il nome dell\'esercizio');return;}
     if(!(sets>=1&&sets<=20)){toast('Serie target: da 1 a 20');return;}
-    if(kind==='save-oneoff'&&ui.draft){
-      var newSets=[]; for(var k=0;k<sets;k++) newSets.push(newSet(type));
-      ui.draft.entries.push({name:exName,mode:mode,type:type,isPeak:mode==='peak'?suggestPeak(exName,ui.draft.date,ui.draft.id,type):false,
+    if(kind==='save-oneoff'){
+      var ad=curDraft(); if(!ad) return;
+      var newSets=[]; for(var k=0;k<sets;k++) newSets.push(newSet(type,uni));
+      ad.entries.push({name:exName,mode:ad.abs?'weekly':mode,type:type,unilateral:uni,
+        isPeak:(!ad.abs&&mode==='peak')?suggestPeak(exName,ad.date,ad.id,type):false,
         note:'',targetSets:sets,targetReps:reps,oneOff:true,sets:newSets});
-      persistDraft(); closeSheet(); render(true); toast('Esercizio aggiunto alla seduta');
+      persistDraft(!!ad.abs); closeSheet(); render(true); toast('Esercizio aggiunto alla seduta');
+      return;
+    }
+    if(kind==='save-abs-ex'){
+      ensureAbs(db);
+      if(form.dataset.id){
+        var aex=db.abs.exercises.filter(function(e){return e.id===form.dataset.id;})[0];
+        if(aex){
+          var oldN=norm(aex.name);
+          if(oldN!==norm(exName)){
+            db.abs.logs.forEach(function(s){s.entries.forEach(function(e){if(norm(e.name)===oldN)e.name=exName;});});
+          }
+          aex.name=exName; aex.sets=sets; aex.reps=reps; aex.type=type; aex.unilateral=uni;
+        }
+      }else{
+        db.abs.exercises.push({id:uid(),name:exName,sets:sets,reps:reps,mode:'weekly',type:type,unilateral:uni});
+      }
+      save(); closeSheet(); render(true);
       return;
     }
     var day=findDay(form.dataset.day); if(!day) return;
@@ -2314,18 +2860,13 @@ function handleFormSubmit(form){
       if(ex){
         var oldNorm=norm(ex.name);
         if(oldNorm!==norm(exName)){
-          db.sessions.forEach(function(s){
-            s.entries.forEach(function(e){if(norm(e.name)===oldNorm) e.name=exName;});
-          });
-          if(ui.draft){
-            ui.draft.entries.forEach(function(e){if(norm(e.name)===oldNorm) e.name=exName;});
-            persistDraft();
-          }
+          db.sessions.forEach(function(s){s.entries.forEach(function(e){if(norm(e.name)===oldNorm)e.name=exName;});});
+          if(ui.draft){ui.draft.entries.forEach(function(e){if(norm(e.name)===oldNorm)e.name=exName;});persistDraft(false);}
         }
-        ex.name=exName; ex.sets=sets; ex.reps=reps; ex.mode=mode; ex.type=type;
+        ex.name=exName; ex.sets=sets; ex.reps=reps; ex.mode=mode; ex.type=type; ex.unilateral=uni;
       }
     }else{
-      day.exercises.push({id:uid(),name:exName,sets:sets,reps:reps,mode:mode,type:type});
+      day.exercises.push({id:uid(),name:exName,sets:sets,reps:reps,mode:mode,type:type,unilateral:uni});
     }
     save(); closeSheet(); render(true);
   }
@@ -2348,25 +2889,29 @@ document.addEventListener('keydown',function(e){
 });
 document.addEventListener('input',function(e){
   var el=e.target;
-  if(!ui.draft) return;
-  if(el.id==='sNote'){ui.draft.note=el.value;persistDraft();return;}
-  if(el.dataset.noteEx!==undefined){ui.draft.entries[+el.dataset.noteEx].note=el.value;persistDraft();return;}
+  if(el.id==='exSearch'){
+    var list=$('#pkList'); if(list) list.innerHTML=renderPickerList(el.value);
+    return;
+  }
+  var d=curDraft(); if(!d) return;
+  if(el.id==='sNote'){d.note=el.value;persistDraft(!!d.abs);return;}
+  if(el.dataset.noteEx!==undefined){d.entries[+el.dataset.noteEx].note=el.value;persistDraft(!!d.abs);return;}
   if(!el.classList||!el.classList.contains('in')||el.dataset.f===undefined) return;
   el.classList.remove('err');
-  var clean=el.value.replace((el.dataset.f==='reps'||el.dataset.f==='secs')?/[^0-9]/g:/[^0-9.,]/g,'');
+  var isInt=(el.dataset.f!=='kg');
+  var clean=el.value.replace(isInt?/[^0-9]/g:/[^0-9.,]/g,'');
   if(clean!==el.value) el.value=clean;
   var i=+el.dataset.ex, j=+el.dataset.set;
-  ui.draft.entries[i].sets[j][el.dataset.f]=clean;
-  var d=$('#d-'+i+'-'+j); if(d) d.innerHTML=deltaHTML(i,j);
-  var s=$('#sum-'+i); if(s) s.innerHTML=sumHTML(i);
-  persistDraft();
+  d.entries[i].sets[j][el.dataset.f]=clean;
+  var dc=$('#d-'+i+'-'+j); if(dc) dc.innerHTML=deltaHTML(i,j);
+  var sc=$('#sum-'+i); if(sc) sc.innerHTML=sumHTML(i);
+  persistDraft(!!d.abs);
 });
 document.addEventListener('change',function(e){
   var el=e.target;
-  if(el.id==='sDate'&&ui.draft){
-    if(/^\d{4}-\d{2}-\d{2}$/.test(el.value)){ui.draft.date=el.value;persistDraft();render(true);}
-  }else if(el.id==='stEx'){
-    ui.stats.key=el.value; ui.stats.tipIdx=null; render(false);
+  if(el.id==='sDate'){
+    var d=curDraft();
+    if(d&&/^\d{4}-\d{2}-\d{2}$/.test(el.value)){d.date=el.value;persistDraft(!!d.abs);render(true);}
   }else if(el.id==='peakOnly'){
     ui.stats.peakOnly=el.checked; ui.stats.tipIdx=null; render(true);
   }else if(el.id==='importFile'){
@@ -2375,6 +2920,32 @@ document.addEventListener('change',function(e){
   }
 });
 
+/* ============ Service Worker & Rilevamento Aggiornamenti ============ */
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
+  var hadCtrl=!!navigator.serviceWorker.controller, reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(!hadCtrl||reloaded) return;
+    reloaded=true;
+    location.reload();
+  });
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(reg){
+      swReg=reg;
+      if(reg.waiting) markUpdateAvailable(null);
+      reg.addEventListener('updatefound',function(){
+        var nw=reg.installing; if(!nw) return;
+        nw.addEventListener('statechange',function(){
+          if(nw.state==='installed'&&navigator.serviceWorker.controller) markUpdateAvailable(null);
+        });
+      });
+      checkForUpdate(false);
+      document.addEventListener('visibilitychange',function(){
+        if(document.visibilityState==='visible') checkForUpdate(false);
+      });
+    }).catch(function(){});
+  });
+}
+
 /* ============ Avvio ============ */
 initStaticIcons();
 load();
@@ -2382,16 +2953,21 @@ reqPersistStorage();
 try{
   var dr=localStorage.getItem(DKEY);
   if(dr){var o=JSON.parse(dr);if(o&&Array.isArray(o.entries)&&o.date) ui.draft=o;}
+  var adr=localStorage.getItem(ADKEY);
+  if(adr){var ao=JSON.parse(adr);if(ao&&Array.isArray(ao.entries)&&ao.date) ui.absDraft=ao;}
 }catch(e){}
 render(false);
-if(!db.onboarded&&!db.plan.length&&!db.sessions.length){
+if(!db.onboarded&&!db.plan.length&&!db.sessions.length&&!db.abs.exercises.length&&!db.abs.logs.length){
   idbLoad().then(function(saved){
-    if(saved&&Array.isArray(saved.plan)&&Array.isArray(saved.sessions)&&(saved.onboarded||saved.plan.length||saved.sessions.length)){
-      db=saved; db.onboarded=true;
-      try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}
-      render(false);
-      toast('Dati ripristinati automaticamente');
-      if(getSyncCfg()) cloudPull(true);
+    if(saved&&Array.isArray(saved.plan)&&Array.isArray(saved.sessions)){
+      ensureAbs(saved);
+      if(saved.onboarded||saved.plan.length||saved.sessions.length||saved.abs.exercises.length||saved.abs.logs.length){
+        db=saved; db.onboarded=true;
+        try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){}
+        render(false);
+        toast('Dati ripristinati automaticamente');
+        if(getSyncCfg()) cloudPull(true);
+      }
     }
   });
 }else{
@@ -2402,24 +2978,6 @@ if(!db.onboarded&&!db.plan.length&&!db.sessions.length){
   }
 }
 })();
-</script>
-<script>
-if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
-  var hadCtrl=!!navigator.serviceWorker.controller, reloaded=false;
-  navigator.serviceWorker.addEventListener('controllerchange',function(){
-    if(!hadCtrl||reloaded) return;
-    reloaded=true;
-    location.reload();
-  });
-  window.addEventListener('load',function(){
-    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(reg){
-      reg.update().catch(function(){});
-      document.addEventListener('visibilitychange',function(){
-        if(document.visibilityState==='visible') reg.update().catch(function(){});
-      });
-    }).catch(function(){});
-  });
-}
 </script>
 </body>
 </html>

@@ -1,11 +1,12 @@
-const CACHE_NAME = 'gymlog-cache-v4';
+const CACHE_NAME = 'gymlog-cache-v5';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json',
-  './apple-touch-icon.png?v=4',
-  './icon-192.png?v=4',
-  './icon-512.png?v=4'
+  './manifest.json?v=5',
+  './apple-touch-icon-v5.png',
+  './icon-192-v5.png',
+  './icon-512-v5.png',
+  './icon-maskable-512-v5.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -18,8 +19,13 @@ self.addEventListener('install', (event) => {
             .catch(() => null)
         )
       ))
-      .then(() => self.skipWaiting())
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (event) => {
@@ -38,6 +44,22 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  /* manifest.json sempre fresh da rete quando online per rilevare nuove versioni e icone */
+  if (url.pathname.endsWith('/manifest.json')) {
+    event.respondWith(
+      fetch(req, { cache: 'no-cache' })
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./manifest.json?v=5', copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true }))
+    );
+    return;
+  }
 
   if (req.mode === 'navigate') {
     event.respondWith(

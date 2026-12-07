@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "version": 5,
+  "version": 6,
   "name": "GymLog",
   "short_name": "GymLog",
   "description": "Diario di allenamento offline con confronti settimanali, esercizi unilaterali, area addominali e statistiche.",

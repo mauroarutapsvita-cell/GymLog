@@ -397,7 +397,7 @@ body.onboarding .bottomnav,body.onboarding #gear,body.onboarding #timerTop{displ
 (function(){
 'use strict';
 
-var APP_VER=5;
+var APP_VER=6;
 
 /* ============ Icone SVG vettoriali minimal (stile Lucide) ============ */
 var ICONS={
@@ -1057,9 +1057,9 @@ function volUnit(t){t=typeOf(t);return t==='iso'?'s':'kg·rip';}
 function primLabel(t){t=typeOf(t);return t==='iso'?'Tempo max':(t==='bw'?'Ripetizioni max (REP max)':'Carico max');}
 function volName(t){t=typeOf(t);return t==='iso'?'Tempo totale':'Volume';}
 function typeName(t){t=typeOf(t);return t==='iso'?'Isometria':(t==='bw'?'Corpo libero':'Con carico');}
-function setText(s,t,uni){
+function setText(s,t){
   t=typeOf(t); var k=Number(s.kg);
-  if(uni||isUniSet(s,t)){
+  if(isUniSet(s,t)){
     var l=svL(s,t), r=svR(s,t);
     var side=l+'/'+r;
     if(t==='iso') return side+' s'+(k>0?' · '+fmtN(k)+' kg':'');
@@ -1070,6 +1070,20 @@ function setText(s,t,uni){
   if(t==='iso') return v+' s'+(k>0?' · '+fmtN(k)+' kg':'');
   if(t==='bw') return v+' rip'+(k>0?' · +'+fmtN(k)+' kg':'');
   return fmtN(k)+' kg × '+v;
+}
+function convertDraftSets(sets,t,uni){
+  var f=fld(typeOf(t));
+  return (sets||[]).map(function(s){
+    var o={kg:s.kg!=null?String(s.kg):'',done:!!s.done};
+    if(uni){
+      var v=s[f]!=null?String(s[f]):'';
+      o[f+'L']=s[f+'L']!=null?String(s[f+'L']):v;
+      o[f+'R']=s[f+'R']!=null?String(s[f+'R']):v;
+    }else{
+      o[f]=s[f]!=null?String(s[f]):(s[f+'L']!=null?String(s[f+'L']):'');
+    }
+    return o;
+  });
 }
 function toStrSet(s,t,uni){
   t=typeOf(t); var k=Number(s.kg), f=fld(t), o={done:false};
@@ -1445,7 +1459,7 @@ function buildDraft(day,session,date){
       var se=null;
       if(session) session.entries.forEach(function(e){if(norm(e.name)===norm(ex.name)) se=e;});
       var t=typeOf(se?se.type:ex.type);
-      var uni=se?(se.unilateral!==undefined?!!se.unilateral:!!ex.unilateral):!!ex.unilateral;
+      var uni=!!ex.unilateral||!!(se&&se.unilateral);
       var sets=se?se.sets.map(function(x){return toStrSet(x,t,uni);}):[];
       while(sets.length<ex.sets) sets.push(newSet(t,uni));
       var isPeak=se?(!!se.isPeak):(ex.mode==='peak'?suggestPeak(ex.name,date,session?session.id:null,t):false);
@@ -1524,7 +1538,8 @@ function draftHasData(d){
 
 function refHTML(ref,t,uni,d){
   if(!ref) return '<div class="ref none">Nessun dato di riferimento precedente.</div>';
-  var rs=validSets(ref.entry.sets,t,uni||!!ref.entry.unilateral);
+  var rUni=!!ref.entry.unilateral;
+  var rs=validSets(ref.entry.sets,t,rUni);
   var when;
   if(ref.abs){
     var da=ref.daysAgo;
@@ -1539,7 +1554,10 @@ function refHTML(ref,t,uni,d){
     var tw=wStart(wIdx(d.date)-ref.gap);
     h+='<div class="refdate" style="margin-top:3px">Nessun dato nella sett. dal '+fmtShort(tw)+': uso l\'ultimo disponibile.</div>';
   }
-  h+='<div class="chips">'+rs.map(function(s){return '<span class="chip">'+esc(setText(s,t,uni))+'</span>';}).join('')+'</div>';
+  if(uni&&!rUni){
+    h+='<div class="refdate" style="margin-top:3px">Seduta precedente a valore singolo: confrontata su entrambi i lati.</div>';
+  }
+  h+='<div class="chips">'+rs.map(function(s){return '<span class="chip">'+esc(setText(s,t))+'</span>';}).join('')+'</div>';
   if(ref.entry.note) h+='<div class="refnote">'+ic('note',13)+'<span>'+esc(ref.entry.note)+'</span></div>';
   h+='</div>';
   return h;
@@ -1678,6 +1696,7 @@ function exerciseInnerHTML(e,i,d){
       '<div class="row-btns">'+
         '<button class="btn small" data-act="add-set" data-ex="'+i+'">'+ic('plus',15)+'Serie</button>'+
         (ref?'<button class="btn small" data-act="copy-ref" data-ex="'+i+'">'+ic('copy',14)+'Copia rif.</button>':'')+
+        '<button class="btn small" data-act="toggle-ex-uni" data-ex="'+i+'">'+(uni?'1 valore':'SX/DX')+'</button>'+
         (e.oneOff?'<button class="btn small danger" data-act="rm-oneoff" data-ex="'+i+'">'+ic('trash',14)+'Rimuovi</button>':'')+
       '</div></div>';
   }
@@ -1877,6 +1896,67 @@ function hasHistoryFor(name,isAbs){
   var n=norm(name), list=isAbs?db.abs.logs:db.sessions;
   return list.some(function(s){return s.entries.some(function(e){return norm(e.name)===n;});});
 }
+function countNonUniHistory(name,isAbs,type){
+  var n=norm(name), list=isAbs?db.abs.logs:db.sessions, cnt=0;
+  list.forEach(function(s){
+    s.entries.forEach(function(e){
+      if(norm(e.name)!==n) return;
+      if(type!==undefined&&typeOf(e.type)!==typeOf(type)) return;
+      if(!e.unilateral&&validSets(e.sets,typeOf(e.type),false).length) cnt++;
+    });
+  });
+  return cnt;
+}
+function convertHistoryToUni(name,isAbs,type,splitMode){
+  var n=norm(name), list=isAbs?db.abs.logs:db.sessions, changed=0;
+  list.forEach(function(s){
+    s.entries.forEach(function(e){
+      if(norm(e.name)!==n) return;
+      var et=typeOf(e.type);
+      if(type!==undefined&&et!==typeOf(type)) return;
+      if(e.unilateral) return;
+      var f=fld(et);
+      e.sets=e.sets.map(function(st){
+        if(!st||typeof st!=='object') return st;
+        if(isUniSet(st,et)) return st;
+        var v=Number(st[f]);
+        if(!isFinite(v)||v<=0) return st;
+        var l, r;
+        if(splitMode==='half'){
+          l=Math.max(1,Math.ceil(v/2));
+          r=Math.max(1,Math.floor(v/2));
+        }else{
+          l=Math.round(v);
+          r=Math.round(v);
+        }
+        var o={kg:Number(st.kg)||0};
+        o[f+'L']=l; o[f+'R']=r; o[f]=r2((l+r)/2);
+        return o;
+      });
+      e.unilateral=true;
+      changed++;
+    });
+  });
+  return changed;
+}
+var pendingMigrate=null;
+function openUniMigrateSheet(name,isAbs,type,count){
+  pendingMigrate={name:name,isAbs:!!isAbs,type:typeOf(type)};
+  openSheet('<h3>Convertire lo storico in SX / DX?</h3>'+
+    '<p class="muted small" style="margin-bottom:12px"><b>'+esc(name)+'</b> ha <b>'+count+'</b> '+(count===1?'seduta precedente':'sedute precedenti')+' con un solo valore. Come erano registrate quelle ripetizioni?</p>'+
+    '<div class="menu-list">'+
+      '<button class="menu-item" data-act="migrate-uni-same" style="flex-direction:column;align-items:flex-start;gap:3px">'+
+        '<span>Era per singolo lato (Consigliato)</span>'+
+        '<span class="muted small" style="font-weight:500">Es. 10 → 10 SX / 10 DX · mantiene il carico e il confronto coerenti</span>'+
+      '</button>'+
+      '<button class="menu-item" data-act="migrate-uni-half" style="flex-direction:column;align-items:flex-start;gap:3px">'+
+        '<span>Era il totale di entrambi i lati</span>'+
+        '<span class="muted small" style="font-weight:500">Es. 20 → 10 SX / 10 DX · divide a metà il vecchio valore</span>'+
+      '</button>'+
+    '</div>'+
+    '<p class="note">Dopo la conversione puoi aprire la seduta della settimana scorsa dallo storico e ritoccare eventuali differenze tra SX e DX.</p>'+
+    '<button class="btn full" data-act="close-sheet">Non convertire (solo da oggi)</button>');
+}
 function exForm(dayId,exId,opts){
   opts=opts||{};
   var isOneOff=!!opts.oneOff, isAbs=!!opts.abs;
@@ -1887,6 +1967,7 @@ function exForm(dayId,exId,opts){
   var type=typeOf(ex?ex.type:(isAbs?'bw':'weights'));
   var uni=!!(ex&&ex.unilateral);
   var hasHist=ex&&hasHistoryFor(ex.name,isAbs);
+  var nonUniCount=(ex&&uni)?countNonUniHistory(ex.name,isAbs,type):0;
   var allNames=statsCatalog().items;
   var dl='<datalist id="exCatalog">'+allNames.map(function(n){return '<option value="'+esc(n.name)+'">';}).join('')+'</datalist>';
   var submitKind=isOneOff?'save-oneoff':(isAbs?'save-abs-ex':'save-ex');
@@ -1903,7 +1984,9 @@ function exForm(dayId,exId,opts){
     '<label><input type="radio" name="fType" value="bw" '+(type==='bw'?'checked':'')+'><span>Corpo libero<small>rip, zavorra fac.</small></span></label>'+
     '<label><input type="radio" name="fType" value="iso" '+(type==='iso'?'checked':'')+'><span>Isometria<small>secondi, carico fac.</small></span></label></div></div>'+
     '<div class="field"><label class="switch" style="margin-top:0"><input type="checkbox" id="fUni" '+(uni?'checked':'')+'>'+
-    '<span>Monopodalico / Unilaterale (SX e DX)<small>Due caselle separate per lato sinistro e destro</small></span></label></div>'+
+    '<span>Monopodalico / Unilaterale (SX e DX)<small>Due caselle separate per lato sinistro e destro</small></span></label>'+
+    (nonUniCount>0?'<button type="button" class="btn small full" data-act="open-uni-migrate" data-name="'+esc(ex.name)+'" data-abs="'+(isAbs?'1':'0')+'" data-type="'+type+'" data-cnt="'+nonUniCount+'">'+ic('refresh',14)+'Converti '+nonUniCount+' '+(nonUniCount===1?'seduta precedente':'sedute precedenti')+' in SX/DX</button>':'')+
+    '</div>'+
     (!isAbs?'<div class="field"><label class="lbl">Modalità di confronto</label><div class="seg">'+
       '<label><input type="radio" name="fMode" value="weekly" '+(mode==='weekly'?'checked':'')+'><span>Settimanale<small>vs settimana scorsa</small></span></label>'+
       '<label><input type="radio" name="fMode" value="peak" '+(mode==='peak'?'checked':'')+'><span>Ciclo di Picco<small>confronto -3 sett. + Picco</small></span></label></div></div>':'')+
@@ -2667,6 +2750,31 @@ var actions={
     rs.forEach(function(s,j){e.sets[j]=toStrSet(s,et,uni);});
     persistDraft(!!d.abs); rerenderEx(i); toast('Valori di riferimento copiati');
   },
+  'toggle-ex-uni':function(t){
+    var d=curDraft(), i=+t.dataset.ex; if(!d) return;
+    var e=d.entries[i];
+    e.unilateral=!e.unilateral;
+    e.sets=convertDraftSets(e.sets,e.type,e.unilateral);
+    persistDraft(!!d.abs); rerenderEx(i);
+    toast(e.unilateral?'Convertito in SX / DX per questa seduta':'Convertito in valore singolo');
+  },
+  'open-uni-migrate':function(t){
+    openUniMigrateSheet(t.dataset.name,t.dataset.abs==='1',t.dataset.type,+t.dataset.cnt);
+  },
+  'migrate-uni-same':function(){
+    if(!pendingMigrate) return;
+    var pm=pendingMigrate; pendingMigrate=null;
+    var n=convertHistoryToUni(pm.name,pm.isAbs,pm.type,'same');
+    save(); closeSheet(); render(true);
+    toast(n+' '+(n===1?'seduta convertita':'sedute convertite')+' in SX/DX');
+  },
+  'migrate-uni-half':function(){
+    if(!pendingMigrate) return;
+    var pm=pendingMigrate; pendingMigrate=null;
+    var n=convertHistoryToUni(pm.name,pm.isAbs,pm.type,'half');
+    save(); closeSheet(); render(true);
+    toast(n+' '+(n===1?'seduta convertita':'sedute convertite')+' in SX/DX');
+  },
   'add-oneoff':function(){exForm(null,null,{oneOff:true,abs:(ui.tab==='abs')});},
   'rm-oneoff':function(t){
     var d=curDraft(), i=+t.dataset.ex; if(!d) return;
@@ -2839,36 +2947,67 @@ function handleFormSubmit(form){
     }
     if(kind==='save-abs-ex'){
       ensureAbs(db);
+      var switchedUniA=false;
       if(form.dataset.id){
         var aex=db.abs.exercises.filter(function(e){return e.id===form.dataset.id;})[0];
         if(aex){
           var oldN=norm(aex.name);
+          switchedUniA=(!aex.unilateral&&uni);
           if(oldN!==norm(exName)){
             db.abs.logs.forEach(function(s){s.entries.forEach(function(e){if(norm(e.name)===oldN)e.name=exName;});});
+            if(ui.absDraft){ui.absDraft.entries.forEach(function(e){if(norm(e.name)===oldN)e.name=exName;});persistDraft(true);}
           }
           aex.name=exName; aex.sets=sets; aex.reps=reps; aex.type=type; aex.unilateral=uni;
+          if(ui.absDraft){
+            ui.absDraft.entries.forEach(function(e){
+              if(norm(e.name)===norm(exName)&&!!e.unilateral!==uni){
+                e.unilateral=uni;
+                e.sets=convertDraftSets(e.sets,type,uni);
+              }
+            });
+            persistDraft(true);
+          }
         }
       }else{
         db.abs.exercises.push({id:uid(),name:exName,sets:sets,reps:reps,mode:'weekly',type:type,unilateral:uni});
       }
       save(); closeSheet(); render(true);
+      if(switchedUniA){
+        var cntA=countNonUniHistory(exName,true,type);
+        if(cntA>0) openUniMigrateSheet(exName,true,type,cntA);
+      }
       return;
     }
     var day=findDay(form.dataset.day); if(!day) return;
+    var switchedUni=false;
     if(form.dataset.id){
       var ex=day.exercises.filter(function(e){return e.id===form.dataset.id;})[0];
       if(ex){
         var oldNorm=norm(ex.name);
+        switchedUni=(!ex.unilateral&&uni);
         if(oldNorm!==norm(exName)){
           db.sessions.forEach(function(s){s.entries.forEach(function(e){if(norm(e.name)===oldNorm)e.name=exName;});});
           if(ui.draft){ui.draft.entries.forEach(function(e){if(norm(e.name)===oldNorm)e.name=exName;});persistDraft(false);}
         }
         ex.name=exName; ex.sets=sets; ex.reps=reps; ex.mode=mode; ex.type=type; ex.unilateral=uni;
+        if(ui.draft){
+          ui.draft.entries.forEach(function(e){
+            if(norm(e.name)===norm(exName)&&!!e.unilateral!==uni){
+              e.unilateral=uni;
+              e.sets=convertDraftSets(e.sets,type,uni);
+            }
+          });
+          persistDraft(false);
+        }
       }
     }else{
       day.exercises.push({id:uid(),name:exName,sets:sets,reps:reps,mode:mode,type:type,unilateral:uni});
     }
     save(); closeSheet(); render(true);
+    if(switchedUni){
+      var cnt=countNonUniHistory(exName,false,type);
+      if(cnt>0) openUniMigrateSheet(exName,false,type,cnt);
+    }
   }
 }
 

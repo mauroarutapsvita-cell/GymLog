@@ -397,7 +397,7 @@ body.onboarding .bottomnav,body.onboarding #gear,body.onboarding #timerTop{displ
 (function(){
 'use strict';
 
-var APP_VER=6;
+var APP_VER=7;
 
 /* ============ Icone SVG vettoriali minimal (stile Lucide) ============ */
 var ICONS={
@@ -579,13 +579,14 @@ window.addEventListener('appinstalled',function(){
 });
 function envInfo(){
   var ua=navigator.userAgent||'';
-  var isStandalone=(window.navigator.standalone===true)||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);
+  var isNativeApp=!!(window.GymLogAndroid||/GymLogAndroidApp/i.test(ua));
+  var isStandalone=isNativeApp||(window.navigator.standalone===true)||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);
   var isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   var isIOSSafari=isIOS&&!/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/.test(ua);
   var isHTTP=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
   var dismissed=false;
   try{dismissed=localStorage.getItem(INST_DISMISS)==='1';}catch(e){}
-  return {isStandalone:isStandalone,isIOS:isIOS,isIOSSafari:isIOSSafari,isHTTP:isHTTP,canPrompt:!!deferredPrompt,dismissed:dismissed};
+  return {isNativeApp:isNativeApp,isStandalone:isStandalone,isIOS:isIOS,isIOSSafari:isIOSSafari,isHTTP:isHTTP,canPrompt:!!deferredPrompt&&!isNativeApp,dismissed:dismissed};
 }
 function openInstallGuide(){
   var env=envInfo();
@@ -1211,25 +1212,34 @@ var ui={
   stats:{key:null,src:'main',metric:'max',peakOnly:false,tipIdx:null}
 };
 
-/* ============ Configurazione iniziale (Onboarding) ============ */
+/* ============ Configurazione iniziale (Onboarding + Guida trasferimento dati) ============ */
 function viewOnboarding(){
-  var step=ui.obStep||1;
+  var step=ui.obStep||1, env=envInfo();
   var dots='<div class="ob-steps"><span class="ob-dot '+(step>=1?'on':'')+'"></span><span class="ob-dot '+(step>=2?'on':'')+'"></span></div>';
   if(step===1){
+    var migrateCard='<div class="card stack">'+
+      '<h3 style="font-size:17px;margin-bottom:4px">'+(env.isNativeApp?'Trasferisci i dati dalla vecchia app':'Hai già dei dati su un altro dispositivo?')+'</h3>'+
+      '<ol class="steps" style="margin:8px 0 10px">'+
+        '<li><span class="step-n">1</span><div>Apri la <b>vecchia GymLog</b> → Impostazioni → <b>Sincronizzazione e dati</b> → tocca <b>"Copia dati"</b>.</div></li>'+
+        '<li><span class="step-n">2</span><div>Torna qui e tocca <b>"Incolla e ripristina dati"</b>: schede, storico e addominali passeranno all\'istante.</div></li>'+
+      '</ol>'+
+      '<button class="btn primary" data-act="paste-transfer">'+ic('copy',16)+'Incolla e ripristina dati</button>'+
+      '<button class="btn" data-act="cloud-setup">'+ic('cloud',16)+'Oppure ripristina da Cloud (GitHub)</button>'+
+      '<button class="btn ghost small" data-act="import">'+ic('upload',15)+'Oppure importa da file JSON</button>'+
+    '</div>';
+    var freshForm='<form class="card" data-submit="ob-step1">'+
+      '<h3 style="font-size:17px;margin-bottom:10px">'+(env.isNativeApp?'Oppure inizia da zero':'Profilo iniziale')+'</h3>'+
+      '<div class="field"><label class="lbl" for="obBw">Peso corporeo attuale (kg)</label>'+
+      '<input id="obBw" class="in" type="text" inputmode="decimal" placeholder="es. 75" value="'+(bodyW()?esc(fmtN(bodyW())):'')+'">'+
+      '<p class="note">Facoltativo. Serve per il calcolo del volume negli esercizi a corpo libero e potrai aggiornarlo in qualsiasi momento.</p></div>'+
+      '<button type="submit" class="btn '+(env.isNativeApp?'':'primary ')+'big full">Continua</button>'+
+    '</form>';
     return '<div class="ob-wrap">'+dots+
       '<div class="ob-hero"><img class="ob-logo" src="icon-192-v5.png" alt="GymLog">'+
       '<h2>Benvenuto in GymLog</h2>'+
-      '<p class="muted">Configura in pochi secondi il tuo diario di allenamento.</p></div>'+
-      '<form class="card" data-submit="ob-step1">'+
-        '<div class="field"><label class="lbl" for="obBw">Peso corporeo attuale (kg)</label>'+
-        '<input id="obBw" class="in" type="text" inputmode="decimal" placeholder="es. 75" value="'+(bodyW()?esc(fmtN(bodyW())):'')+'">'+
-        '<p class="note">Facoltativo. Serve per il calcolo del volume negli esercizi a corpo libero e potrai aggiornarlo in qualsiasi momento.</p></div>'+
-        '<button type="submit" class="btn primary big full">Continua</button>'+
-      '</form>'+
-      '<div class="card stack"><p class="muted small" style="text-align:center">Usi già GymLog su un altro dispositivo?</p>'+
-        '<button class="btn" data-act="cloud-setup">'+ic('cloud',17)+'Ripristina da Cloud automatico</button>'+
-        '<button class="btn ghost small" data-act="import">'+ic('upload',15)+'Oppure importa un file JSON</button>'+
-      '</div></div>';
+      '<p class="muted">'+(env.isNativeApp?'Nuova app Android installata! Scegli se portare i vecchi dati o partire da zero.':'Configura in pochi secondi il tuo diario di allenamento.')+'</p></div>'+
+      (env.isNativeApp?(migrateCard+freshForm):(freshForm+migrateCard))+
+    '</div>';
   }
   return '<div class="ob-wrap">'+dots+
     '<div class="ob-hero"><h2>Vuoi creare la tua scheda?</h2>'+
@@ -2431,20 +2441,26 @@ function viewSettings(){
   var env=envInfo(), cfg=getSyncCfg();
   var bwPreview=bodyW()?('Peso corporeo: '+fmtN(bodyW())+' kg'):'Peso corporeo non impostato';
   var syncPreview=(cfg?'Cloud attivo':'Solo locale')+' · '+db.plan.length+' giorni, '+db.sessions.length+' sedute, '+db.abs.logs.length+' core';
-  var appPreview='GymLog v'+APP_VER+' · '+(env.isStandalone?'Installata':'Browser')+(updateReady.avail?' · Aggiornamento pronto':'');
+  var appPreview='GymLog v'+APP_VER+' · '+(env.isNativeApp?'App Android nativa':(env.isStandalone?'Installata':'Browser'))+(updateReady.avail?' · Aggiornamento pronto':'');
 
   var bodyProfile='<div class="set-sub"><h4>Peso corporeo (kg)</h4>'+
     '<p>Facoltativo. Usato per calcolare il volume negli esercizi a corpo libero insieme alla zavorra.</p>'+
     '<div style="display:flex;gap:8px;margin-top:10px"><input id="bwInput" class="in" type="text" inputmode="decimal" placeholder="es. 75" value="'+(bodyW()?esc(fmtN(bodyW())):'')+'"><button class="btn primary" data-act="save-bw" style="flex-shrink:0">Salva</button></div></div>';
 
-  var bodySync='<div class="set-sub"><h4>Backup automatico Cloud (GitHub)</h4>'+
+  var bodySync='<div class="set-sub"><h4>Trasferimento rapido (Copia e Incolla)</h4>'+
+    '<p>Passa schede, storico e addominali dalla vecchia app alla nuova app nativa in 2 tocchi, senza file.</p>'+
+    '<div class="set-actions">'+
+      '<button class="btn primary small" data-act="copy-transfer">'+ic('copy',14)+'Copia dati</button>'+
+      '<button class="btn small" data-act="paste-transfer">'+ic('download',14)+'Incolla e ripristina</button>'+
+    '</div></div>'+
+    '<div class="set-sub"><h4>Backup automatico Cloud (GitHub)</h4>'+
     '<p>'+(cfg?(cfg.lastSync?'Ultimo sync: '+fmtDate(cfg.lastSync.slice(0,10))+' alle '+cfg.lastSync.slice(11,16):'In attesa del primo invio'):'Doppio salvataggio automatico locale attivo (localStorage + IndexedDB).')+'</p>'+
     '<div class="set-actions">'+
       (cfg
         ?'<button class="btn primary small" data-act="cloud-sync">'+ic('refresh',14)+'Sincronizza</button>'+
          '<button class="btn small" data-act="cloud-pull">'+ic('download',14)+'Ripristina</button>'+
          '<button class="btn ghost small" data-act="cloud-disconnect" style="flex:0 0 100%">Scollega Cloud</button>'
-        :'<button class="btn primary small" data-act="cloud-setup">'+ic('cloud',15)+'Attiva Cloud automatico</button>')+
+        :'<button class="btn small" data-act="cloud-setup">'+ic('cloud',15)+'Attiva Cloud automatico</button>')+
     '</div></div>'+
     '<div class="set-sub"><h4>File JSON (manuale)</h4>'+
     '<p>Esporta una copia locale oppure importa un file salvato in precedenza.</p>'+
@@ -2455,15 +2471,15 @@ function viewSettings(){
     '</div></div>';
 
   var bodyApp='<div class="set-sub"><h4>Aggiornamenti app</h4>'+
-    '<p>Versione installata: <b>GymLog v'+APP_VER+'</b>. Verifica se è disponibile una nuova versione su GitHub.</p>'+
+    '<p>Versione installata: <b>GymLog v'+APP_VER+'</b>'+(env.isNativeApp?' (App Android nativa)':'')+'. Verifica se è disponibile una nuova versione su GitHub.</p>'+
     '<div class="set-actions">'+
       (updateReady.avail
         ?'<button class="btn primary small" data-act="apply-update">'+ic('refresh',14)+'Aggiorna ora</button>'
         :'<button class="btn small" data-act="check-update">'+ic('refresh',14)+'Controlla aggiornamenti</button>')+
     '</div></div>'+
-    '<div class="set-sub"><h4>Installa su dispositivo (iOS / Android)</h4>'+
+    (!env.isNativeApp?'<div class="set-sub"><h4>Installa su dispositivo (iOS / Android)</h4>'+
     '<p>'+(env.isStandalone?'App già installata a schermo intero e pronta offline.':'Aggiungi GymLog alla schermata Home per usarla a schermo intero e offline.')+'</p>'+
-    '<div class="set-actions"><button class="btn small" data-act="install-guide">'+ic('phone',14)+(env.isStandalone?'Stato installazione':(env.canPrompt?'Installa ora':'Guida installazione'))+'</button></div></div>';
+    '<div class="set-actions"><button class="btn small" data-act="install-guide">'+ic('phone',14)+(env.isStandalone?'Stato installazione':(env.canPrompt?'Installa ora':'Guida installazione'))+'</button></div></div>':'');
 
   var bodyDanger='<div class="set-sub"><h4>Elimina tutti i dati</h4>'+
     '<p>Cancella definitivamente scheda, storico allenamenti e sezione Addominali su questo dispositivo.</p>'+
@@ -2481,6 +2497,9 @@ async function exportData(){
   payload.exportedAt=nowIso;
   var json=JSON.stringify(payload,null,2);
   var name='gymlog-backup-'+todayStr()+'.json';
+  if(window.GymLogAndroid&&window.GymLogAndroid.shareJson){
+    try{window.GymLogAndroid.shareJson(name,json);toast('Backup pronto per la condivisione');return;}catch(e){}
+  }
   try{
     var file=new File([json],name,{type:'application/json'});
     if(navigator.canShare&&navigator.canShare({files:[file]})){
@@ -2493,6 +2512,66 @@ async function exportData(){
   var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(url);},3000);
   toast('File scaricato');
+}
+async function copyTransferData(){
+  var payload=cleanPayloadForBackup(db);
+  var text=JSON.stringify(payload);
+  var ok=false;
+  if(window.GymLogAndroid&&window.GymLogAndroid.copyToClipboard){
+    try{window.GymLogAndroid.copyToClipboard(text);ok=true;}catch(e){}
+  }
+  if(!ok&&navigator.clipboard&&navigator.clipboard.writeText){
+    try{await navigator.clipboard.writeText(text);ok=true;}catch(e){}
+  }
+  if(!ok){
+    try{
+      var ta=document.createElement('textarea');
+      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select(); ok=document.execCommand('copy'); ta.remove();
+    }catch(e){}
+  }
+  if(ok) toast('Dati copiati! Ora apri la nuova app e tocca "Incolla e ripristina"');
+  else toast('Impossibile copiare: usa Esporta JSON');
+}
+function applyTransferText(raw){
+  try{
+    var o=JSON.parse(String(raw||'').trim());
+    sanitizeImport(o);
+    openConfirm({
+      title:'Ripristinare i dati copiati?',
+      summary:o.plan.length+' giorni · '+o.sessions.length+' sedute · '+o.abs.logs.length+' addominali',
+      message:'I dati verranno importati subito in questa app.',
+      confirmText:'Ripristina tutto',
+      danger:false,
+      onConfirm:function(){
+        var keepSync=getSyncCfg();
+        var newSets=(o.settings&&typeof o.settings==='object')?Object.assign({},o.settings):{};
+        if(keepSync) newSets.sync=keepSync;
+        db=ensureAbs({version:APP_VER,demo:false,onboarded:true,updatedAt:new Date().toISOString(),
+          settings:newSets,plan:o.plan,sessions:o.sessions,abs:o.abs});
+        sortSessions(); save(); clearDraft(false); clearDraft(true); ui.stats.key=null;
+        closeSheet(); toast('Dati trasferiti con successo'); render(false);
+      }
+    });
+    return true;
+  }catch(e){return false;}
+}
+function openPasteSheet(){
+  openSheet('<form data-submit="apply-paste"><h3>Incolla dati di trasferimento</h3>'+
+    '<p class="muted small" style="margin-bottom:10px">Tieni premuto nel riquadro qui sotto e tocca <b>Incolla</b> (dopo aver premuto "Copia dati" nella vecchia app).</p>'+
+    '<div class="field"><textarea id="fPaste" class="in code-in" rows="5" placeholder="Incolla qui i dati copiati dalla vecchia app…" style="padding:10px;min-height:110px;resize:vertical"></textarea></div>'+
+    '<div class="sheet-actions"><button type="button" class="btn" data-act="close-sheet">Annulla</button><button type="submit" class="btn primary">Ripristina</button></div></form>');
+}
+async function pasteTransferData(){
+  var txt='';
+  if(window.GymLogAndroid&&window.GymLogAndroid.readClipboard){
+    try{txt=String(window.GymLogAndroid.readClipboard()||'');}catch(e){}
+  }
+  if(!txt&&navigator.clipboard&&navigator.clipboard.readText){
+    try{txt=await navigator.clipboard.readText();}catch(e){}
+  }
+  if(txt&&applyTransferText(txt)) return;
+  openPasteSheet();
 }
 function sanitizeEx(e){
   if(!e.id) e.id=uid();
@@ -2855,6 +2934,8 @@ var actions={
     save(); toast(raw===''?'Peso corporeo rimosso':'Peso corporeo salvato'); render(true);
   },
   'export':exportData,
+  'copy-transfer':copyTransferData,
+  'paste-transfer':pasteTransferData,
   'import':function(){importMode='replace';$('#importFile').click();},
   'import-merge':function(){importMode='merge';$('#importFile').click();},
   'ob-skip':function(){db.onboarded=true;save();ui.tab='train';render(false);},
@@ -2908,6 +2989,9 @@ function handleFormSubmit(form){
     setTimeout(function(){exForm(newDay.id,null,{});},120);
   }else if(kind==='save-cloud'){
     cloudConnect($('#fToken').value);
+  }else if(kind==='apply-paste'){
+    var rawP=$('#fPaste').value;
+    if(!applyTransferText(rawP)) toast('Dati non validi: riprova con "Copia dati" dalla vecchia app');
   }else if(kind==='save-day'){
     var name=$('#fName').value.trim();
     if(!name){toast('Inserisci un nome');return;}

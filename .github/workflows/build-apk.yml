@@ -1,0 +1,512 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-apk.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Generate Android WebView project
+        run: |
+          mkdir -p android-app/app/src/main/java/com/mauro/gymlog
+          mkdir -p android-app/app/src/main/res/values
+          mkdir -p android-app/app/src/main/res/xml
+          mkdir -p android-app/app/src/main/res/mipmap-anydpi-v26
+
+          cat << 'EOF' > android-app/settings.gradle
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "GymLog"
+          include(":app")
+          EOF
+
+          cat << 'EOF' > android-app/build.gradle
+          plugins {
+              id 'com.android.application' version '8.5.2' apply false
+          }
+          EOF
+
+          cat << 'EOF' > android-app/gradle.properties
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          android.nonTransitiveRClass=true
+          EOF
+
+          cat << 'EOF' > android-app/app/build.gradle
+          plugins {
+              id 'com.android.application'
+          }
+
+          android {
+              namespace 'com.mauro.gymlog'
+              compileSdk 34
+
+              defaultConfig {
+                  applicationId "com.mauro.gymlog"
+                  minSdk 24
+                  targetSdk 34
+                  versionCode 7
+                  versionName "7.0"
+              }
+
+              buildTypes {
+                  release {
+                      minifyEnabled false
+                  }
+              }
+
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+
+          dependencies {
+              implementation 'androidx.appcompat:appcompat:1.7.0'
+              implementation 'androidx.core:core-splashscreen:1.0.1'
+          }
+          EOF
+
+          cat << 'EOF' > android-app/app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+              <uses-permission android:name="android.permission.VIBRATE" />
+
+              <application
+                  android:allowBackup="true"
+                  android:icon="@mipmap/ic_launcher"
+                  android:roundIcon="@mipmap/ic_launcher_round"
+                  android:label="GymLog"
+                  android:supportsRtl="true"
+                  android:theme="@style/Theme.GymLog.Starting"
+                  android:usesCleartextTraffic="false">
+
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+                      android:windowSoftInputMode="adjustResize"
+                      android:theme="@style/Theme.GymLog.Starting">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+
+                  <provider
+                      android:name="androidx.core.content.FileProvider"
+                      android:authorities="${applicationId}.fileprovider"
+                      android:exported="false"
+                      android:grantUriPermissions="true">
+                      <meta-data
+                          android:name="android.support.FILE_PROVIDER_PATHS"
+                          android:resource="@xml/file_paths" />
+                  </provider>
+              </application>
+          </manifest>
+          EOF
+
+          cat << 'EOF' > android-app/app/src/main/res/xml/file_paths.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <paths>
+              <cache-path name="exports" path="exports/" />
+          </paths>
+          EOF
+
+          cat << 'EOF' > android-app/app/src/main/res/values/colors.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#111214</color>
+              <color name="bg_dark">#111214</color>
+          </resources>
+          EOF
+
+          cat << 'EOF' > android-app/app/src/main/res/values/themes.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="Theme.GymLog" parent="Theme.AppCompat.DayNight.NoActionBar">
+                  <item name="android:windowBackground">@color/bg_dark</item>
+                  <item name="android:statusBarColor">@color/bg_dark</item>
+                  <item name="android:navigationBarColor">@color/bg_dark</item>
+                  <item name="android:windowLightStatusBar">false</item>
+              </style>
+
+              <style name="Theme.GymLog.Starting" parent="Theme.SplashScreen">
+                  <item name="windowSplashScreenBackground">@color/bg_dark</item>
+                  <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+                  <item name="postSplashScreenTheme">@style/Theme.GymLog</item>
+              </style>
+          </resources>
+          EOF
+
+          cat << 'EOF' > android-app/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_launcher_background" />
+              <foreground android:drawable="@mipmap/ic_launcher_foreground" />
+          </adaptive-icon>
+          EOF
+
+          cp android-app/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android-app/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+
+          cat << 'EOF' > android-app/app/src/main/java/com/mauro/gymlog/MainActivity.java
+          package com.mauro.gymlog;
+
+          import android.annotation.SuppressLint;
+          import android.content.ClipData;
+          import android.content.ClipboardManager;
+          import android.content.Context;
+          import android.content.Intent;
+          import android.graphics.Color;
+          import android.net.ConnectivityManager;
+          import android.net.Network;
+          import android.net.NetworkCapabilities;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import android.os.Handler;
+          import android.os.Looper;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.ValueCallback;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+
+          import androidx.activity.OnBackPressedCallback;
+          import androidx.activity.result.ActivityResultLauncher;
+          import androidx.activity.result.contract.ActivityResultContracts;
+          import androidx.appcompat.app.AppCompatActivity;
+          import androidx.core.content.FileProvider;
+          import androidx.core.splashscreen.SplashScreen;
+
+          import java.io.File;
+          import java.io.FileOutputStream;
+          import java.nio.charset.StandardCharsets;
+
+          public class MainActivity extends AppCompatActivity {
+
+              private static final String APP_URL = "https://mauroarutapsvita-cell.github.io/GymLog/";
+              private static final String ALLOWED_HOST = "mauroarutapsvita-cell.github.io";
+
+              private WebView webView;
+              private ValueCallback<Uri[]> filePathCallback;
+              private boolean pageReady = false;
+
+              private final ActivityResultLauncher<Intent> fileChooserLauncher =
+                      registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                          if (filePathCallback == null) return;
+                          Uri[] uris = null;
+                          if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                              Uri dataUri = result.getData().getData();
+                              if (dataUri != null) {
+                                  uris = new Uri[]{dataUri};
+                              }
+                          }
+                          filePathCallback.onReceiveValue(uris);
+                          filePathCallback = null;
+                      });
+
+              @SuppressLint("SetJavaScriptEnabled")
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                  SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
+                  splashScreen.setKeepOnScreenCondition(() -> !pageReady);
+                  new Handler(Looper.getMainLooper()).postDelayed(() -> pageReady = true, 1800);
+
+                  super.onCreate(savedInstanceState);
+
+                  webView = new WebView(this);
+                  webView.setBackgroundColor(Color.parseColor("#111214"));
+                  setContentView(webView);
+
+                  WebSettings settings = webView.getSettings();
+                  settings.setJavaScriptEnabled(true);
+                  settings.setDomStorageEnabled(true);
+                  settings.setDatabaseEnabled(true);
+                  settings.setAllowFileAccess(false);
+                  settings.setMediaPlaybackRequiresUserGesture(false);
+                  settings.setUserAgentString(settings.getUserAgentString() + " GymLogAndroidApp/7.0");
+                  settings.setCacheMode(isOnline() ? WebSettings.LOAD_DEFAULT : WebSettings.LOAD_CACHE_ELSE_NETWORK);
+
+                  webView.addJavascriptInterface(new NativeBridge(), "GymLogAndroid");
+
+                  webView.setWebViewClient(new WebViewClient() {
+                      @Override
+                      public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                          Uri uri = request.getUrl();
+                          if (uri != null && ALLOWED_HOST.equalsIgnoreCase(uri.getHost())) {
+                              return false;
+                          }
+                          try {
+                              startActivity(new Intent(Intent.ACTION_VIEW, uri));
+                          } catch (Exception ignored) {
+                          }
+                          return true;
+                      }
+
+                      @Override
+                      public void onPageFinished(WebView view, String url) {
+                          super.onPageFinished(view, url);
+                          pageReady = true;
+                      }
+                  });
+
+                  webView.setWebChromeClient(new WebChromeClient() {
+                      @Override
+                      public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                          if (filePathCallback != null) {
+                              filePathCallback.onReceiveValue(null);
+                          }
+                          filePathCallback = callback;
+                          Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                          intent.addCategory(Intent.CATEGORY_OPENABLE);
+                          intent.setType("*/*");
+                          intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/json", "text/plain"});
+                          try {
+                              fileChooserLauncher.launch(Intent.createChooser(intent, "Seleziona backup GymLog"));
+                          } catch (Exception e) {
+                              filePathCallback = null;
+                              return false;
+                          }
+                          return true;
+                      }
+                  });
+
+                  getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                      @Override
+                      public void handleOnBackPressed() {
+                          if (webView.canGoBack()) {
+                              webView.goBack();
+                          } else {
+                              setEnabled(false);
+                              getOnBackPressedDispatcher().onBackPressed();
+                          }
+                      }
+                  });
+
+                  if (savedInstanceState != null) {
+                      webView.restoreState(savedInstanceState);
+                  } else {
+                      webView.loadUrl(APP_URL);
+                  }
+              }
+
+              @Override
+              protected void onSaveInstanceState(Bundle outState) {
+                  super.onSaveInstanceState(outState);
+                  if (webView != null) {
+                      webView.saveState(outState);
+                  }
+              }
+
+              private boolean isOnline() {
+                  ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+                  if (cm == null) return true;
+                  Network net = cm.getActiveNetwork();
+                  if (net == null) return false;
+                  NetworkCapabilities caps = cm.getNetworkCapabilities(net);
+                  return caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+              }
+
+              private class NativeBridge {
+                  @JavascriptInterface
+                  public void copyToClipboard(String text) {
+                      runOnUiThread(() -> {
+                          ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                          if (cm != null) {
+                              cm.setPrimaryClip(ClipData.newPlainText("GymLog Backup", text));
+                          }
+                      });
+                  }
+
+                  @JavascriptInterface
+                  public String readClipboard() {
+                      final String[] result = {""};
+                      final Object lock = new Object();
+                      runOnUiThread(() -> {
+                          try {
+                              ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                              if (cm != null && cm.hasPrimaryClip() && cm.getPrimaryClip() != null && cm.getPrimaryClip().getItemCount() > 0) {
+                                  CharSequence cs = cm.getPrimaryClip().getItemAt(0).coerceToText(MainActivity.this);
+                                  if (cs != null) result[0] = cs.toString();
+                              }
+                          } catch (Exception ignored) {
+                          }
+                          synchronized (lock) {
+                              lock.notifyAll();
+                          }
+                      });
+                      synchronized (lock) {
+                          try {
+                              lock.wait(800);
+                          } catch (InterruptedException ignored) {
+                          }
+                      }
+                      return result[0];
+                  }
+
+                  @JavascriptInterface
+                  public void shareJson(String fileName, String content) {
+                      runOnUiThread(() -> {
+                          try {
+                              File dir = new File(getCacheDir(), "exports");
+                              if (!dir.exists()) dir.mkdirs();
+                              String safeName = fileName.replaceAll("[^a-zA-Z0-9._-]", "_");
+                              File out = new File(dir, safeName);
+                              try (FileOutputStream fos = new FileOutputStream(out)) {
+                                  fos.write(content.getBytes(StandardCharsets.UTF_8));
+                              }
+                              Uri uri = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".fileprovider", out);
+                              Intent share = new Intent(Intent.ACTION_SEND);
+                              share.setType("application/json");
+                              share.putExtra(Intent.EXTRA_STREAM, uri);
+                              share.putExtra(Intent.EXTRA_SUBJECT, "Backup GymLog");
+                              share.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                              startActivity(Intent.createChooser(share, "Condividi backup GymLog"));
+                          } catch (Exception ignored) {
+                          }
+                      });
+                  }
+              }
+          }
+          EOF
+
+      - name: Generate Android launcher icons
+        run: |
+          python3 - << 'PYEOF'
+          import os, struct, zlib, math
+
+          def write_png(path, w, h, rgba_bytes):
+              os.makedirs(os.path.dirname(path), exist_ok=True)
+              def chunk(tag, data):
+                  return struct.pack('>I', len(data)) + tag + data + struct.pack('>I', zlib.crc32(tag + data) & 0xffffffff)
+              raw = bytearray()
+              stride = w * 4
+              for y in range(h):
+                  raw.append(0)
+                  raw.extend(rgba_bytes[y*stride:(y+1)*stride])
+              png = b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 6, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(bytes(raw), 9)) + chunk(b'IEND', b'')
+              with open(path, 'wb') as f:
+                  f.write(png)
+
+          def in_rr(x, y, cx, cy, hw, hh, r):
+              dx = max(abs(x - cx) - (hw - r), 0.0)
+              dy = max(abs(y - cy) - (hh - r), 0.0)
+              return dx*dx + dy*dy <= r*r
+
+          def sample(u, v, mode):
+              if mode == 'round' and math.hypot(u, v) > 0.96:
+                  return (0.0, 0.0, 0.0, 0.0)
+              sc = 0.62 if mode == 'fg' else 0.92
+              su, sv = u / sc, v / sc
+              ang = math.radians(28)
+              ca, sa = math.cos(ang), math.sin(ang)
+              rx, ry = su * ca - sv * sa, su * sa + sv * ca
+              bar = in_rr(rx, ry, 0.0, 0.0, 0.56, 0.072, 0.032)
+              plates = (
+                  in_rr(rx, ry, -0.34, 0.0, 0.09, 0.33, 0.056) or
+                  in_rr(rx, ry, 0.34, 0.0, 0.09, 0.33, 0.056) or
+                  in_rr(rx, ry, -0.50, 0.0, 0.072, 0.22, 0.048) or
+                  in_rr(rx, ry, 0.50, 0.0, 0.072, 0.22, 0.048)
+              )
+              if plates:
+                  sh = 1.0 - 0.14 * max(0.0, ry + 0.2)
+                  return (min(255.0, 198.0 * sh), min(255.0, 255.0 * sh), min(255.0, 61.0 * sh), 255.0)
+              if bar:
+                  return (238.0, 255.0, 190.0, 255.0)
+              if mode == 'fg':
+                  return (0.0, 0.0, 0.0, 0.0)
+              glow = max(0.0, 1.0 - math.hypot(u, v) / 0.85) ** 2
+              return (17.0 + glow * 24.0, 18.0 + glow * 34.0, 20.0 + glow * 8.0, 255.0)
+
+          def render(path, size, mode):
+              buf = bytearray(size * size * 4)
+              idx, inv = 0, 2.0 / size
+              for y in range(size):
+                  for x in range(size):
+                      sr = sg = sb = sa = 0.0
+                      for oy in (0.25, 0.75):
+                          v = (y + oy) * inv - 1.0
+                          for ox in (0.25, 0.75):
+                              u = (x + ox) * inv - 1.0
+                              cr, cg, cb, ca = sample(u, v, mode)
+                              w = ca / 255.0
+                              sr += cr * w; sg += cg * w; sb += cb * w; sa += ca
+                      avg_a = sa * 0.25
+                      if avg_a > 0.5:
+                          fac = 255.0 / sa
+                          buf[idx] = min(255, int(sr * fac + 0.5))
+                          buf[idx+1] = min(255, int(sg * fac + 0.5))
+                          buf[idx+2] = min(255, int(sb * fac + 0.5))
+                          buf[idx+3] = min(255, int(avg_a + 0.5))
+                      idx += 4
+              write_png(path, size, size, buf)
+
+          res = 'android-app/app/src/main/res'
+          for folder, lsz, fsz in [('mipmap-mdpi',48,108),('mipmap-hdpi',72,162),('mipmap-xhdpi',96,216),('mipmap-xxhdpi',144,324),('mipmap-xxxhdpi',192,432)]:
+              d = os.path.join(res, folder)
+              render(os.path.join(d, 'ic_launcher.png'), lsz, 'square')
+              render(os.path.join(d, 'ic_launcher_round.png'), lsz, 'round')
+              render(os.path.join(d, 'ic_launcher_foreground.png'), fsz, 'fg')
+          PYEOF
+
+      - name: Build GymLog APK
+        working-directory: android-app
+        run: gradle assembleDebug --no-daemon
+
+      - name: Prepare APK artifact
+        run: cp android-app/app/build/outputs/apk/debug/app-debug.apk GymLog.apk
+
+      - name: Upload GymLog.apk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GymLog-APK
+          path: GymLog.apk
+          retention-days: 90
+
+      - name: Publish GymLog.apk to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete android-apk --yes || true
+          git push origin :refs/tags/android-apk || true
+          gh release create android-apk GymLog.apk \
+            --latest \
+            --title "GymLog Android (APK)" \
+            --notes "App Android nativa GymLog: icona nativa e avvio pulito senza logo Chrome."
